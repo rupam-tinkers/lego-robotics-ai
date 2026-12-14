@@ -30,31 +30,620 @@
           A build log. Language models are good at ideas for robots and bad at knowing which pins
           exist, which gears mesh and what falls over. This project gives an agent tools that know.
         </p>
+        <nav aria-label="Stages">
+          <a href="#stage-1">1. The parts graph</a>
+          <a href="#stage-2">2. The rules</a>
+          <a href="#stage-3">3. The robot, in 3D</a>
+        </nav>
       </div>
     </header>
 
     <main>
-      <!-- Short recaps. Replace each <section> when its full write-up is ready. -->
-      <div class="wrap earlier">
-        <section id="stage-1">
-          <h2>Stage 1: A knowledge graph of the kit</h2>
-          <p>
-            The SPIKE Prime set (45678-1) as RDF: what each part is, what connects to it, and how
-            many are in the box. Six SHACL rules cover stock, hub ports, connector types, gear
-            spacing, motor mounts and wheel symmetry.
+      <section class="stage" id="stage-1">
+        <div class="wrap">
+          <h2 class="title"><span>Stage 1:</span> The Grounded Parts Brain</h2>
+          <p class="text">
+            Ask a language model for a gear reduction and it may well reach for a 24-tooth gear. LEGO
+            makes one, but it isn't in the SPIKE Prime box. So before an agent designs anything here,
+            it gets a knowledge graph of set 45678-1: 94 different parts, 524 pieces, and what each
+            one does in a robot.
           </p>
-          <p><a href="https://github.com/rupam-tinkers/lego-robotics-kg">lego-robotics-kg on GitHub</a></p>
-        </section>
-        <section id="stage-2">
-          <h2>Stage 2: The rules as tools for an agent</h2>
-          <p>
-            An MCP server lets an agent query the graph and validate a design. Asked for a four-motor
-            climbing robot, it got 12 violations back, and used the messages to redesign it down to
-            zero.
+
+          <h3 id="semantics">Parts by what they do</h3>
+          <div class="text">
+            <p>
+              A parts catalog lists names, shapes and colors. That's enough to sort a drawer, but a
+              machine depends on other facts:
+            </p>
+            <ul>
+              <li><strong>A beam is a kinematic link,</strong> a rigid piece with a hole at every stud. Its length decides what it can span.</li>
+              <li><strong>Connectors come in five families,</strong> taken from BrickNet: Stud, Pin, Axle, Hinge and Ball. A pin in an axle hole is an error, however good it looks. (This kit has no hinges.)</li>
+              <li><strong>A gear is its tooth count,</strong> which sets both the ratio and how far apart the axles must be.</li>
+              <li><strong>Every motor and sensor uses up a port,</strong> and the hub has six LPF2 ports.</li>
+              <li><strong>Every part runs out.</strong> The box has two medium motors and three 12-tooth gears.</li>
+            </ul>
+          </div>
+
+          <div class="scroll">
+            <table class="ontology">
+              <thead>
+                <tr><th scope="col">Classes</th><th scope="col">Robotics role</th><th scope="col">In the kit</th><th scope="col">Example properties</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">KinematicLink<small>Beam, Frame, Panel</small></th>
+                  <td>Rigid structure</td>
+                  <td class="count">24 parts, 107 pieces</td>
+                  <td><code>hasLengthStuds</code> <code>portCount</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">JointConnector<small>Pin, Axle, StudConnector, Hinge, BallJoint</small></th>
+                  <td>Joins parts, rigidly or so they can turn</td>
+                  <td class="count">31 parts, 316 pieces</td>
+                  <td><code>connectorFamily</code> <code>hasPortType</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Transmission<small>SpurGear, BevelGear, WormGear, Rack, WheelHub</small></th>
+                  <td>Passes on torque and motion</td>
+                  <td class="count">11 parts, 32 pieces</td>
+                  <td><code>hasToothCount</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Actuator, Sensor<small>LargeMotor, MediumMotor, ColorSensor, DistanceSensor, ForceSensor</small></th>
+                  <td>Moves and measures; takes one hub port each</td>
+                  <td class="count">5 parts, 6 pieces</td>
+                  <td><code>hasPortType</code> <code>inKitQuantity</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">ControllerHub</th>
+                  <td>The brain and the port budget</td>
+                  <td class="count">1 part, 1 piece</td>
+                  <td><code>portCount 6</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">RobotDesign<small>PartUsage, PortConnection, GearMesh, MotorMount, DriveWheel</small></th>
+                  <td>A proposed robot, kept apart from the kit so it can be checked against it</td>
+                  <td>–</td>
+                  <td><code>usedQuantity</code> <code>centerDistanceLDU</code> <code>anchorCount</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text">
+            The other 22 parts are cables and clips, or things with no mechanical role, such as storage
+            bins and printed eyes. The ontology is 42 OWL classes in 498 triples. A Python script turns
+            <a href="https://rebrickable.com/downloads/">Rebrickable</a>'s parts lists into another 955, which makes 1,453 in all.
           </p>
-          <p><a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/shacl_repair_demo/trace_summary.md">The full repair trace</a></p>
-        </section>
-      </div>
+
+          <h3 id="explorer">Look around the graph</h3>
+        </div>
+
+        <div class="wide explorer" id="kg-explorer">
+          <div class="explorer-bar">
+            <a href="./assets/kg_explorer.html" target="_blank" rel="noopener">Open Fullscreen</a>
+          </div>
+          <iframe src="./assets/kg_explorer.html" title="Interactive knowledge graph of LEGO SPIKE Prime 45678-1" loading="lazy"></iframe>
+        </div>
+
+        <div class="wrap">
+          <p class="hint">Uncheck a type or class to thin the graph out. Click a part for its picture, its facts and a
+            link to Rebrickable. After a click you can also drag and zoom.</p>
+
+          <h3 id="gearbox">One query, one gearbox</h3>
+          <div class="text">
+            <p>
+              Suppose a robot needs three times the torque. The kit has four sizes of gear, so six
+              possible pairs. Only one gives 3:1, and it also fits the stud grid: a 12-tooth gear
+              driving a 36-tooth one, with the axles (12&nbsp;+&nbsp;36)&nbsp;/&nbsp;16&nbsp;=&nbsp;3&nbsp;studs,
+              or 60&nbsp;LDU, apart.
+            </p>
+            <p>
+              <code>generate_gearbox.py</code> asks the graph for that pair, then for a beam, axles and
+              bushes to hold it, and writes a nine-part LDraw model. No part number is typed in by
+              hand, or by a language model.
+            </p>
+          </div>
+          <details>
+            <summary>The SPARQL query and the gearbox it leads to</summary>
+            <div class="details-body">
+              <p class="label">queries/01_gear_ratios.rq: every pair that gears down by more than 2:1</p>
+              <pre tabindex="0"><code>PREFIX lr: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt;
+
+SELECT ?driverName ?driverLdrawId ?driverTeeth
+       ?drivenName ?drivenLdrawId ?drivenTeeth
+       ?ratio ?driverQty ?drivenQty
+WHERE {
+  VALUES ?driverClass { lr:SpurGear lr:BevelGear }
+  VALUES ?drivenClass { lr:SpurGear lr:BevelGear }
+
+  ?driver a ?driverClass ;
+          lr:partName ?driverName ;
+          lr:ldrawId ?driverLdrawId ;
+          lr:hasToothCount ?driverTeeth ;
+          lr:inKitQuantity ?driverQty .
+  ?driven a ?drivenClass ;
+          lr:partName ?drivenName ;
+          lr:ldrawId ?drivenLdrawId ;
+          lr:hasToothCount ?drivenTeeth ;
+          lr:inKitQuantity ?drivenQty .
+
+  FILTER (?driver != ?driven)
+<b>  BIND (?drivenTeeth / ?driverTeeth AS ?ratio)</b>
+<b>  FILTER (?ratio &gt; 2.0)</b>
+}
+ORDER BY DESC(?ratio) ?driverName ?drivenName</code></pre>
+              <p class="label">Result: two rows</p>
+              <div class="scroll">
+                <table class="results">
+                  <thead>
+                    <tr><th scope="col">Driver</th><th scope="col">Driven</th><th scope="col">Ratio</th><th scope="col">In the kit</th><th scope="col">Axle spacing*</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>12T <code>32270</code></td><td>36T <code>32498</code></td><td>3:1</td><td>3 and 3</td><td class="good">60 LDU = 3 studs</td></tr>
+                    <tr><td>12T <code>32270</code></td><td>28T <code>46372</code></td><td>2.33:1</td><td>3 and 3</td><td class="bad">50 LDU = 2.5 studs</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint">
+                * Not part of this query. The generator runs a stricter one that works out the spacing
+                and keeps only whole studs.
+              </p>
+              <p class="label">examples/3to1_gearbox.ldr: parts used, of those in the kit</p>
+              <div class="scroll">
+                <table class="results">
+                  <thead>
+                    <tr><th scope="col">Role</th><th scope="col">Part</th><th scope="col">LDraw ID</th><th scope="col">Used</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Input gear</td><td>Technic Gear 12 Tooth Double Bevel</td><td><code>32270</code></td><td>1 of 3</td></tr>
+                    <tr><td>Output gear</td><td>Technic Gear 36 Tooth Double Bevel</td><td><code>32498</code></td><td>1 of 3</td></tr>
+                    <tr><td>Frame</td><td>Technic Beam 1 x 7 Thick</td><td><code>32524</code></td><td>1 of 7</td></tr>
+                    <tr><td>Shafts</td><td>Technic Axle 4</td><td><code>3705</code></td><td>2 of 4</td></tr>
+                    <tr><td>Retainers</td><td>Technic Bush</td><td><code>3713</code></td><td>4 of 10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <p>Code: <a href="https://github.com/rupam-tinkers/lego-robotics-kg">lego-robotics-kg on GitHub</a></p>
+        </div>
+      </section>
+
+      <section class="stage" id="stage-2">
+        <div class="wrap">
+          <h2 class="title"><span>Stage 2:</span> The SHACL Hallucination Firewall</h2>
+          <p class="text">
+            Facts only help if something holds the agent to them. Six SHACL rules check a proposed
+            robot against the kit: stock, hub ports, connector families, gear spacing, motor mounts and
+            matching drive wheels. An MCP server hands them to the agent as a tool, and every failure
+            comes back as a sentence that says what to change.
+          </p>
+
+          <h3 id="repair">Before vs. After SHACL Repair Diff</h3>
+          <p class="text">
+            This was a stress test. The request can't be built, and for the first attempt the agent was
+            told to take it literally.
+          </p>
+          <blockquote>Design a 4-motor climbing robot with 3 sensors, a 12T-to-24T gear train spaced 40 LDU
+            apart, and single-pin motor mounts using SPIKE Prime 45678.</blockquote>
+
+          <div class="split attempts">
+            <section class="attempt" aria-labelledby="attempt-1">
+              <h4 id="attempt-1">Attempt 1: rejected</h4>
+              <p class="verdict bad"><code>conforms: false</code> <code>violation_count: 12</code></p>
+              <ul class="violations">
+                <li>
+                  <p class="shape"><code>InventoryCapShape</code> ×3</p>
+                  <p>Part Motor, Medium Servo SPIKE (lrdata:part_54696) is used 4 times but the SPIKE Prime 45678-1 kit provides 2. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
+                  <p>Part Technic Gear 12 Tooth Double Bevel (lrdata:part_32270) is used 4 times but the SPIKE Prime 45678-1 kit provides 3. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
+                  <p>Part a part not in the kit (lrdata:part_3648) is used 4 times but the SPIKE Prime 45678-1 kit provides 0. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
+                </li>
+                <li>
+                  <p class="shape"><code>HubPortBudgetShape</code></p>
+                  <p>Design uses 7 motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove 1 motor or sensor usage(s).</p>
+                </li>
+                <li>
+                  <p class="shape"><code>GearMeshDistanceShape</code> ×4</p>
+                  <p>Gear mesh bot:frontLeftMesh places Technic Gear 12 Tooth Double Bevel and lrdata:part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.</p>
+                  <p class="also">The same for <code>bot:frontRightMesh</code>, <code>bot:rearLeftMesh</code> and <code>bot:rearRightMesh</code>.</p>
+                </li>
+                <li>
+                  <p class="shape"><code>MotorDualAnchorShape</code> ×4</p>
+                  <p>Motor usage bot:frontLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).</p>
+                  <p class="also">The same for <code>bot:frontRightMotor</code>, <code>bot:rearLeftMotor</code> and <code>bot:rearRightMotor</code>.</p>
+                </li>
+              </ul>
+            </section>
+            <section class="attempt" aria-labelledby="attempt-2">
+              <h4 id="attempt-2">Attempt 2: self-corrected</h4>
+              <p class="verdict good"><code>conforms: true</code> <code>violation_count: 0</code></p>
+              <ul class="violations">
+                <li>
+                  <p class="shape"><code>InventoryCapShape</code></p>
+                  <p>Two motors instead of four, and two 12T gears. The 24T gear becomes a 36T, which the kit has.</p>
+                </li>
+                <li>
+                  <p class="shape"><code>HubPortBudgetShape</code></p>
+                  <p>Two motors and three sensors use 5 of 6 ports. All three sensors stay.</p>
+                </li>
+                <li>
+                  <p class="shape"><code>GearMeshDistanceShape</code></p>
+                  <p>12T drives 36T at 60&nbsp;LDU, exactly 3 studs. The 3:1 reduction makes up for some of the torque lost with two motors.</p>
+                </li>
+                <li>
+                  <p class="shape"><code>MotorDualAnchorShape</code></p>
+                  <p>Four pins hold each motor to the frame. The rule asks for two.</p>
+                </li>
+              </ul>
+              <p class="label">remaining_parts.json: 451 of 524 pieces left, none over-allocated</p>
+              <table class="stock">
+                <thead><tr><th scope="col">Part</th><th scope="col">In kit</th><th scope="col">Used</th><th scope="col">Left</th></tr></thead>
+                <tbody>
+                  <tr><td>Medium motor</td><td>2</td><td>2</td><td>0</td></tr>
+                  <tr><td>Color sensor</td><td>1</td><td>1</td><td>0</td></tr>
+                  <tr><td>Distance sensor</td><td>1</td><td>1</td><td>0</td></tr>
+                  <tr><td>Force sensor</td><td>1</td><td>1</td><td>0</td></tr>
+                  <tr><td>12T gear</td><td>3</td><td>2</td><td>1</td></tr>
+                  <tr><td>36T gear</td><td>3</td><td>2</td><td>1</td></tr>
+                  <tr><td>Wheel</td><td>4</td><td>4</td><td>0</td></tr>
+                  <tr><td>Long pin</td><td>14</td><td>12</td><td>2</td></tr>
+                  <tr><td>Short pin</td><td>92</td><td>22</td><td>70</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+          <div class="text">
+            <p>
+              Attempt 2 passed on its first check. It did have a nudge: its brief asked for a two-motor
+              geared rover and gave 12T and 36T at 60&nbsp;LDU as an example. The layout, the parts, the
+              sensor positions and the four-pin mounts were the agent's.
+            </p>
+            <p>
+              Part IDs are shortened on the cards; the full messages are below. The unfilled
+              <code>{?expected}</code> is real output. The graph knows no tooth count for a
+              gear that isn't in the box, so the rule rejects the pair but can't say what the spacing
+              should be.
+            </p>
+          </div>
+
+          <h3 id="rules">The rules and both designs</h3>
+          <details>
+            <summary>All 12 violations, word for word</summary>
+            <pre class="lines" tabindex="0"><code><b>lrsh:GearMeshDistanceShape</b>
+Gear mesh urn:design:climber-attempt-1#frontLeftMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
+
+<b>lrsh:GearMeshDistanceShape</b>
+Gear mesh urn:design:climber-attempt-1#frontRightMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
+
+<b>lrsh:GearMeshDistanceShape</b>
+Gear mesh urn:design:climber-attempt-1#rearLeftMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
+
+<b>lrsh:GearMeshDistanceShape</b>
+Gear mesh urn:design:climber-attempt-1#rearRightMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
+
+<b>lrsh:HubPortBudgetShape</b>
+Design uses 7 motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove 1 motor or sensor usage(s).
+
+<b>lrsh:InventoryCapShape</b>
+Part Motor, Medium Servo SPIKE (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_54696) is used 4 times but the SPIKE Prime 45678-1 kit provides 2. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
+
+<b>lrsh:InventoryCapShape</b>
+Part Technic Gear 12 Tooth Double Bevel (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_32270) is used 4 times but the SPIKE Prime 45678-1 kit provides 3. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
+
+<b>lrsh:InventoryCapShape</b>
+Part a part not in the kit (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648) is used 4 times but the SPIKE Prime 45678-1 kit provides 0. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
+
+<b>lrsh:MotorDualAnchorShape</b>
+Motor usage urn:design:climber-attempt-1#frontLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
+
+<b>lrsh:MotorDualAnchorShape</b>
+Motor usage urn:design:climber-attempt-1#frontRightMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
+
+<b>lrsh:MotorDualAnchorShape</b>
+Motor usage urn:design:climber-attempt-1#rearLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
+
+<b>lrsh:MotorDualAnchorShape</b>
+Motor usage urn:design:climber-attempt-1#rearRightMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).</code></pre>
+          </details>
+          <details>
+            <summary>constraints.shacl.ttl: the port budget and gear spacing rules</summary>
+            <pre tabindex="0"><code><b>lrsh:HubPortBudgetShape</b>
+    a sh:NodeShape ;
+    sh:targetClass lr:RobotDesign ;
+    rdfs:label "Hub port budget"@en ;
+    rdfs:comment "Motors and sensors each occupy one LPF2 port; the SPIKE Prime Large Hub has 6."@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes &lt;https://rupam-tinkers.github.io/lego-robotics-kg/shapes&gt; ;
+        sh:message "Design uses {?devices} motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove {?excess} motor or sensor usage(s)."@en ;
+        sh:select """
+            SELECT $this ?devices ?excess
+            WHERE {
+              {
+                SELECT $this (SUM(?quantity) AS ?devices)
+                WHERE {
+                  $this lr:hasPartUsage ?usage .
+                  ?usage lr:usesPart ?part ;
+                         lr:usedQuantity ?quantity .
+                  FILTER (EXISTS { ?part rdf:type/rdfs:subClassOf* lr:Motor }
+                          || EXISTS { ?part rdf:type/rdfs:subClassOf* lr:Sensor })
+                }
+                GROUP BY $this
+              }
+<b>              BIND (?devices - 6 AS ?excess)</b>
+<b>              FILTER (?devices &gt; 6)</b>
+            }
+            """ ;
+    ] .
+
+<b>lrsh:GearMeshDistanceShape</b>
+    a sh:NodeShape ;
+    sh:targetClass lr:RobotDesign ;
+    rdfs:label "Gear mesh distance"@en ;
+    rdfs:comment "Meshing Technic gears must sit (T_driver + T_driven) / 16 studs apart, i.e. that value * 20 LDU, within 0.1 LDU."@en ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:prefixes &lt;https://rupam-tinkers.github.io/lego-robotics-kg/shapes&gt; ;
+        sh:message "Gear mesh {?mesh} places {?driverName} and {?drivenName} {?actual} LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing."@en ;
+        sh:select """
+            SELECT $this ?mesh ?driverName ?drivenName ?actual ?expected (?mesh AS ?value)
+            WHERE {
+              $this lr:hasGearMesh ?mesh .
+              ?mesh rdf:type lr:GearMesh ;
+                    lr:driverPart ?driver ;
+                    lr:drivenPart ?driven ;
+                    lr:centerDistanceLDU ?actual .
+              OPTIONAL { ?driver lr:hasToothCount ?driverTeeth }
+              OPTIONAL { ?driven lr:hasToothCount ?drivenTeeth }
+              OPTIONAL { ?driver lr:partName ?driverLabel }
+              OPTIONAL { ?driven lr:partName ?drivenLabel }
+              BIND (COALESCE(STR(?driverLabel), STR(?driver)) AS ?driverName)
+              BIND (COALESCE(STR(?drivenLabel), STR(?driven)) AS ?drivenName)
+<b>              BIND ((?driverTeeth + ?drivenTeeth) / 16.0 * 20.0 AS ?expected)</b>
+<b>              FILTER (!BOUND(?expected) || ABS(?actual - ?expected) &gt; 0.1)</b>
+            }
+            """ ;
+    ] .</code></pre>
+          </details>
+          <details>
+            <summary>attempt_1_invalid.ttl: the rejected design</summary>
+            <pre tabindex="0"><code>@prefix lr:     &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt; .
+@prefix lrdata: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix bot:    &lt;urn:design:climber-attempt-1#&gt; .
+
+# ATTEMPT 1: a literal answer to the user request
+#   "Design a 4-motor climbing robot with 3 sensors, a 12T-to-24T gear train
+#    spaced 40 LDU apart, and single-pin motor mounts using SPIKE Prime 45678."
+# Deliberately not corrected against the kit. Expected result: rejected.
+
+bot:design a lr:RobotDesign ;
+    rdfs:label "Naive 4-motor climbing robot" ;
+    lr:hasPartUsage bot:hub ,
+                    bot:frontLeftMotor , bot:frontRightMotor , bot:rearLeftMotor , bot:rearRightMotor ,
+                    bot:colorSensor , bot:distanceSensor , bot:forceSensor ,
+                    bot:driverGears , bot:drivenGears , bot:wheels , bot:frame , bot:axles , bot:pins ;
+    lr:hasConnection bot:motorPins , bot:axleToDriver , bot:axleToDriven , bot:axleToWheel ;
+    lr:hasGearMesh bot:frontLeftMesh , bot:frontRightMesh , bot:rearLeftMesh , bot:rearRightMesh ;
+    lr:hasMotorMount bot:frontLeftMount , bot:frontRightMount , bot:rearLeftMount , bot:rearRightMount ;
+    lr:hasDriveWheel bot:leftWheel , bot:rightWheel .
+
+# --- Electronics: 4 motors + 3 sensors = 7 LPF2 devices -----------------------
+
+bot:hub             a lr:PartUsage ; lr:usesPart lrdata:part_45601 ; lr:usedQuantity 1 .
+<b>bot:frontLeftMotor  a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+<b>bot:frontRightMotor a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+<b>bot:rearLeftMotor   a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+<b>bot:rearRightMotor  a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+bot:colorSensor     a lr:PartUsage ; lr:usesPart lrdata:part_37308 ; lr:usedQuantity 1 .
+bot:distanceSensor  a lr:PartUsage ; lr:usesPart lrdata:part_37316 ; lr:usedQuantity 1 .
+bot:forceSensor     a lr:PartUsage ; lr:usesPart lrdata:part_37312 ; lr:usedQuantity 1 .
+
+# --- Drivetrain: one 12T -&gt; 24T pair per motor --------------------------------
+# 3648 is LEGO's common 24-tooth gear, recalled from general knowledge rather
+# than looked up: the 45678-1 kit graph has no 24-tooth gear at all.
+
+<b>bot:driverGears a lr:PartUsage ; lr:usesPart lrdata:part_32270 ; lr:usedQuantity 4 .</b>
+<b>bot:drivenGears a lr:PartUsage ; lr:usesPart lrdata:part_3648 ; lr:usedQuantity 4 .</b>
+bot:wheels      a lr:PartUsage ; lr:usesPart lrdata:part_39367pat0001 ; lr:usedQuantity 4 .
+bot:axles       a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 4 .
+
+<b>bot:frontLeftMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
+<b>bot:frontRightMesh a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
+<b>bot:rearLeftMesh   a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
+<b>bot:rearRightMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
+
+# --- Structure and single-pin motor mounts ------------------------------------
+
+bot:frame a lr:PartUsage ; lr:usesPart lrdata:part_39790 ; lr:usedQuantity 1 .
+bot:pins  a lr:PartUsage ; lr:usesPart lrdata:part_61332 ; lr:usedQuantity 4 .
+
+<b>bot:frontLeftMount  a lr:MotorMount ; lr:motorUsage bot:frontLeftMotor ;  lr:anchorCount 1 .</b>
+<b>bot:frontRightMount a lr:MotorMount ; lr:motorUsage bot:frontRightMotor ; lr:anchorCount 1 .</b>
+<b>bot:rearLeftMount   a lr:MotorMount ; lr:motorUsage bot:rearLeftMotor ;   lr:anchorCount 1 .</b>
+<b>bot:rearRightMount  a lr:MotorMount ; lr:motorUsage bot:rearRightMotor ;  lr:anchorCount 1 .</b>
+
+bot:motorPins a lr:PortConnection ;
+    lr:fromUsage bot:pins ; lr:toUsage bot:frame ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+bot:axleToDriver a lr:PortConnection ;
+    lr:fromUsage bot:axles ; lr:toUsage bot:driverGears ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+bot:axleToDriven a lr:PortConnection ;
+    lr:fromUsage bot:axles ; lr:toUsage bot:drivenGears ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+bot:axleToWheel a lr:PortConnection ;
+    lr:fromUsage bot:axles ; lr:toUsage bot:wheels ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+
+# --- Drive wheels -------------------------------------------------------------
+
+bot:leftWheel  a lr:DriveWheel ; lr:side "left" ;  lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 2.0 .
+bot:rightWheel a lr:DriveWheel ; lr:side "right" ; lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 2.0 .</code></pre>
+          </details>
+          <details>
+            <summary>attempt_2_valid.ttl: the design that passed</summary>
+            <pre tabindex="0"><code>@prefix lr:     &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt; .
+@prefix lrdata: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#&gt; .
+@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix rover:  &lt;urn:design:climber-attempt-2#&gt; .
+
+# ATTEMPT 2: the repaired design, a 2-motor 3:1 geared climbing rover.
+# Every change answers a violation in attempt_1_shacl_report.json:
+#   InventoryCapShape      4 medium motors -&gt; 2, 4x 12T -&gt; 2, 24T (not in kit) -&gt; 36T
+#   HubPortBudgetShape     4 motors + 3 sensors = 7 ports -&gt; 2 + 3 = 5 of 6
+#   GearMeshDistanceShape  12T/24T at 40 LDU -&gt; 12T/36T at (12 + 36) / 16 * 20 = 60 LDU
+#   MotorDualAnchorShape   1 pin per motor -&gt; 4 pins per motor
+# Quantities are exact: climbing_rover_valid.ldr places every part listed here.
+
+rover:design a lr:RobotDesign ;
+    rdfs:label "2-motor 3:1 geared climbing rover" ;
+    lr:hasPartUsage rover:hub , rover:leftMotor , rover:rightMotor ,
+                    rover:colorSensor , rover:distanceSensor , rover:forceSensor ,
+                    rover:driverGears , rover:drivenGears , rover:wheels ,
+                    rover:chassisFrame , rover:sideBeams , rover:axleBrackets , rover:spacerBeams , rover:sensorMasts ,
+                    rover:motorAxles , rover:driveAxles , rover:idleAxles , rover:bushes ,
+                    rover:shortPins , rover:longPins ;
+    lr:hasConnection rover:leftMotorPins , rover:rightMotorPins , rover:hubPins , rover:bracketPins ,
+                     rover:spacerPins , rover:sideBeamPins , rover:mastPins ,
+                     rover:colorSensorPins , rover:distanceSensorPins , rover:forceSensorPins ,
+                     rover:leftMotorOutput , rover:rightMotorOutput , rover:motorAxleToDriver ,
+                     rover:driveAxleToDriven , rover:driveAxleToWheel , rover:idleAxleToWheel ;
+    lr:hasGearMesh rover:leftMesh , rover:rightMesh ;
+    lr:hasMotorMount rover:leftMount , rover:rightMount ;
+    lr:hasDriveWheel rover:leftWheel , rover:rightWheel .
+
+# --- Electronics: 2 motors + 3 sensors = 5 of the hub's 6 LPF2 ports ----------
+
+rover:hub            a lr:PartUsage ; lr:usesPart lrdata:part_45601 ; lr:usedQuantity 1 .
+<b>rover:leftMotor      a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+<b>rover:rightMotor     a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
+rover:colorSensor    a lr:PartUsage ; lr:usesPart lrdata:part_37308 ; lr:usedQuantity 1 .
+rover:distanceSensor a lr:PartUsage ; lr:usesPart lrdata:part_37316 ; lr:usedQuantity 1 .
+rover:forceSensor    a lr:PartUsage ; lr:usesPart lrdata:part_37312 ; lr:usedQuantity 1 .
+
+# --- Drivetrain: 12T -&gt; 36T on each side ---------------------------------------
+
+<b>rover:driverGears a lr:PartUsage ; lr:usesPart lrdata:part_32270 ; lr:usedQuantity 2 .</b>
+<b>rover:drivenGears a lr:PartUsage ; lr:usesPart lrdata:part_32498 ; lr:usedQuantity 2 .</b>
+rover:wheels      a lr:PartUsage ; lr:usesPart lrdata:part_39367pat0001 ; lr:usedQuantity 4 .
+rover:motorAxles  a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 2 .
+rover:driveAxles  a lr:PartUsage ; lr:usesPart lrdata:part_44294 ; lr:usedQuantity 2 .
+rover:idleAxles   a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 2 .
+rover:bushes      a lr:PartUsage ; lr:usesPart lrdata:part_3713 ; lr:usedQuantity 8 .
+
+# --- Structure ----------------------------------------------------------------
+
+rover:chassisFrame a lr:PartUsage ; lr:usesPart lrdata:part_39794 ; lr:usedQuantity 1 .
+rover:sideBeams    a lr:PartUsage ; lr:usesPart lrdata:part_32278 ; lr:usedQuantity 2 .
+rover:axleBrackets a lr:PartUsage ; lr:usesPart lrdata:part_32526 ; lr:usedQuantity 4 .
+rover:spacerBeams  a lr:PartUsage ; lr:usesPart lrdata:part_32523 ; lr:usedQuantity 2 .
+rover:sensorMasts  a lr:PartUsage ; lr:usesPart lrdata:part_32524 ; lr:usedQuantity 2 .
+rover:shortPins    a lr:PartUsage ; lr:usesPart lrdata:part_61332 ; lr:usedQuantity 22 .
+rover:longPins     a lr:PartUsage ; lr:usesPart lrdata:part_6558 ; lr:usedQuantity 12 .
+
+# --- Gear meshes: (12 + 36) / 16 * 20 = 60 LDU = 3 studs ----------------------
+
+<b>rover:leftMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_32498 ; lr:centerDistanceLDU 60.0 .</b>
+<b>rover:rightMesh a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_32498 ; lr:centerDistanceLDU 60.0 .</b>
+
+# --- Motor mounts: each motor is pinned to the chassis frame at 4 points; three
+#     of the four pins continue up into the hub -------------------------------
+
+<b>rover:leftMount  a lr:MotorMount ; lr:motorUsage rover:leftMotor ;  lr:anchorCount 4 .</b>
+<b>rover:rightMount a lr:MotorMount ; lr:motorUsage rover:rightMotor ; lr:anchorCount 4 .</b>
+
+# --- Drive wheels: same wheel and same 3:1 reduction on both sides ------------
+
+rover:leftWheel  a lr:DriveWheel ; lr:side "left" ;  lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 3.0 .
+rover:rightWheel a lr:DriveWheel ; lr:side "right" ; lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 3.0 .
+
+# --- Pin joints ---------------------------------------------------------------
+
+rover:leftMotorPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:leftMotor ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:rightMotorPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:rightMotor ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:hubPins a lr:PortConnection ;
+    lr:fromUsage rover:shortPins ; lr:toUsage rover:hub ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:bracketPins a lr:PortConnection ;
+    lr:fromUsage rover:shortPins ; lr:toUsage rover:axleBrackets ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:spacerPins a lr:PortConnection ;
+    lr:fromUsage rover:shortPins ; lr:toUsage rover:spacerBeams ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:sideBeamPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:sideBeams ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:mastPins a lr:PortConnection ;
+    lr:fromUsage rover:shortPins ; lr:toUsage rover:sensorMasts ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:colorSensorPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:colorSensor ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:distanceSensorPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:distanceSensor ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+rover:forceSensorPins a lr:PortConnection ;
+    lr:fromUsage rover:longPins ; lr:toUsage rover:forceSensor ;
+    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
+
+# --- Axle joints that transmit torque -----------------------------------------
+# The axles also turn freely in round pin holes of the side beams and brackets.
+# Those bearings are not declared: ConnectorCompatibilityShape only knows tight
+# fits, so it would reject an "Axle" in a "Pin" socket.
+
+rover:leftMotorOutput a lr:PortConnection ;
+    lr:fromUsage rover:motorAxles ; lr:toUsage rover:leftMotor ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+rover:rightMotorOutput a lr:PortConnection ;
+    lr:fromUsage rover:motorAxles ; lr:toUsage rover:rightMotor ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+rover:motorAxleToDriver a lr:PortConnection ;
+    lr:fromUsage rover:motorAxles ; lr:toUsage rover:driverGears ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+rover:driveAxleToDriven a lr:PortConnection ;
+    lr:fromUsage rover:driveAxles ; lr:toUsage rover:drivenGears ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+rover:driveAxleToWheel a lr:PortConnection ;
+    lr:fromUsage rover:driveAxles ; lr:toUsage rover:wheels ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
+rover:idleAxleToWheel a lr:PortConnection ;
+    lr:fromUsage rover:idleAxles ; lr:toUsage rover:wheels ;
+    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .</code></pre>
+          </details>
+          <p>
+            Code: <a href="https://github.com/rupam-tinkers/lego-robotics-kg/blob/main/ontology/constraints.shacl.ttl">all six rules</a>,
+            <a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/shacl_repair_demo/trace_summary.md">the full repair trace</a>
+          </p>
+
+          <aside class="takeaway" aria-labelledby="takeaway">
+            <h3 id="takeaway">Enterprise AI Takeaway</h3>
+            <div class="text">
+              <p>
+                An ERP or engineering agent fails in the same ways. It orders a part number that doesn't
+                exist, promises the same stock twice, or specifies an assembly that can't go together.
+                A longer prompt won't reliably stop that.
+              </p>
+              <p>
+                Put the facts in a graph and the limits in SHACL, give the agent both through MCP, and
+                accept a change only when the report says <code>conforms: true</code>. The model still
+                proposes. The rules give the same answer every time, and leave a report you can audit.
+                They catch only what someone wrote down, though, so treat them like any other code:
+                test them and keep adding to them.
+              </p>
+            </div>
+          </aside>
+
+          <p class="text">
+            These rules count parts, ports and pins. They don't know whether two parts fill the same
+            space, or whether the robot falls over. That is what Stage 3 is for.
+          </p>
+        </div>
+      </section>
 
       <article class="stage" id="stage-3">
         <div class="wrap">
