@@ -1,0 +1,339 @@
+/* Layout, filters and popup for the knowledge graph. Ids outrank the styles PyVis puts in the page. */
+:root {
+  color-scheme: light;
+  --ink: #13212e;
+  --muted: #55677a;
+  --line: #d5dee7;
+  --accent: #901f76;
+}
+
+html body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body > center {
+  display: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#kg-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 12px 16px;
+}
+
+#kg-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+#kg-header p {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+html button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 7px 12px;
+  font: 600 0.86rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  border-color: var(--muted);
+}
+
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+body > .card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  min-height: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+body #mynetwork {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+}
+
+/* --- Filters --- */
+
+#kg-filters {
+  flex: none;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  padding: 10px 14px 14px;
+}
+
+#kg-filters[open] {
+  width: 232px;
+}
+
+#kg-filters summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#kg-filters p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+#kg-filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 2px 0 2px 22px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+#kg-filters label.name {
+  padding-left: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+#kg-filters label:has(:disabled) {
+  cursor: default;
+}
+
+#kg-filters input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+#kg-filters .group {
+  margin-bottom: 7px;
+}
+
+#kg-filters .swatch {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+#kg-filters .diamond {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+#kg-filters .count {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Popup --- */
+
+#kg-popup {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 290px;
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(19 33 46 / 0.16);
+  padding: 14px;
+}
+
+#kg-popup[hidden] {
+  display: none;
+}
+
+#kg-popup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #c6c6c6;
+}
+
+/* The generator styles its tooltip inline. */
+#kg-popup div {
+  max-width: none !important;
+  font: inherit !important;
+  overflow-wrap: anywhere;
+}
+
+#kg-popup b {
+  display: inline-block;
+  padding-right: 30px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+#kg-popup img ~ div b {
+  padding-right: 0;
+}
+
+#kg-popup i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+#kg-popup td {
+  padding-block: 2px;
+  color: inherit;
+  vertical-align: top;
+}
+
+#kg-popup a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 650;
+  text-underline-offset: 0.15em;
+}
+
+#kg-popup small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+#kg-popup .no-picture {
+  margin: 0 34px 10px 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+#kg-popup .close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Without a doctype, tables don't inherit their font. */
+table {
+  font: inherit;
+}
+
+.kg-no-tooltip div.vis-tooltip {
+  display: none;
+}
+
+/* --- PyVis's loading bar, as one line of text --- */
+
+body #loadingBar {
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: rgb(255 255 255 / 0.85);
+  pointer-events: none;
+}
+
+body #loadingBar .outerBorder {
+  top: 45%;
+  width: auto;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+body #loadingBar #border {
+  display: none;
+}
+
+body #loadingBar #text {
+  position: static;
+  width: auto;
+  color: var(--muted);
+  font-size: 1rem;
+  text-align: center;
+}
+
+body #loadingBar #text::before {
+  content: "Laying out the graph… ";
+}
+
+@media (max-width: 720px) {
+  body > .card {
+    flex-direction: column;
+  }
+
+  #kg-filters,
+  #kg-filters[open] {
+    width: auto;
+    max-height: 46%;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #kg-filters label {
+    padding-block: 5px;
+  }
+
+  body #mynetwork {
+    height: auto;
+    min-height: 0;
+  }
+
+  #kg-popup {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    width: auto;
+    max-height: 70%;
+  }
+
+  #kg-popup img {
+    width: 180px;
+  }
+}
