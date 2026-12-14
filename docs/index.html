@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Building LEGO robots with AI agents that check their work</title>
+    <meta name="description" content="A build log: knowledge graphs, physics checks and renders keep an AI agent honest while it designs LEGO SPIKE Prime robots. With an interactive 3D viewer." />
+    <meta property="og:title" content="Building LEGO robots with AI agents that check their work" />
+    <meta property="og:description" content="An AI agent snaps tested LEGO SPIKE Prime modules together, and rules, physics and renders decide whether the robot holds up. Explore it in 3D." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://rupam-tinkers.github.io/lego-robotics-ai/" />
+    <meta property="og:image" content="https://rupam-tinkers.github.io/lego-robotics-ai/assets/stage3/v3_render.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23fac80a'/%3E%3Ccircle cx='8' cy='8' r='4' fill='none' stroke='%2313212e' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./assets/css/site.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.185.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.185.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./assets/js/ldraw_viewer.js" onerror="document.querySelector('[data-viewer=message]').textContent = 'The 3D viewer could not be loaded. Check your connection and reload the page.'"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <h1>Building LEGO robots with AI agents that check their work</h1>
+        <p class="text">
+          A build log. Language models are good at ideas for robots and bad at knowing which pins
+          exist, which gears mesh and what falls over. This project gives an agent tools that know.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- Short recaps. Replace each <section> when its full write-up is ready. -->
+      <div class="wrap earlier">
+        <section id="stage-1">
+          <h2>Stage 1: A knowledge graph of the kit</h2>
+          <p>
+            The SPIKE Prime set (45678-1) as RDF: what each part is, what connects to it, and how
+            many are in the box. Six SHACL rules cover stock, hub ports, connector types, gear
+            spacing, motor mounts and wheel symmetry.
+          </p>
+          <p><a href="https://github.com/rupam-tinkers/lego-robotics-kg">lego-robotics-kg on GitHub</a></p>
+        </section>
+        <section id="stage-2">
+          <h2>Stage 2: The rules as tools for an agent</h2>
+          <p>
+            An MCP server lets an agent query the graph and validate a design. Asked for a four-motor
+            climbing robot, it got 12 violations back, and used the messages to redesign it down to
+            zero.
+          </p>
+          <p><a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/shacl_repair_demo/trace_summary.md">The full repair trace</a></p>
+        </section>
+      </div>
+
+      <article class="stage" id="stage-3">
+        <div class="wrap">
+          <h2 class="title"><span>Stage 3:</span> Deterministic Sub&#8209;Assembly Composition, Physics &amp; Closed&#8209;Loop Visual Critique</h2>
+          <p class="text">
+            The agent no longer places single bricks. It picks from five tested modules, names the
+            ports to join, and code works out the geometry. Then the robot has to get past the rules,
+            the physics and a look at its own render. This is the one that did.
+          </p>
+        </div>
+
+        <section class="wide viewer" id="viewer" aria-label="Interactive 3D viewer">
+          <div class="viewer-models" data-viewer="models" role="group" aria-label="Model"></div>
+          <div class="viewer-stage" data-viewer="stage">
+            <div class="telemetry">
+              <span data-viewer="parts">90 parts</span>
+              <span data-viewer="stepCount">Step 18 / 18</span>
+              <span><span data-viewer="checks"></span><span data-viewer="scope" hidden> (complete model)</span></span>
+            </div>
+            <p class="viewer-message" data-viewer="message">Loading the 3D viewer…</p>
+            <noscript>
+              <img src="./assets/stage3/v3_render.png" alt="The finished rover from two sides" style="width: 100%" />
+            </noscript>
+          </div>
+          <div class="viewer-controls">
+            <div class="scrubber">
+              <label for="build-step">Build step</label>
+              <input id="build-step" data-viewer="step" type="range" min="1" max="18" value="18" step="1" />
+              <output for="build-step" data-viewer="stepName">&nbsp;</output>
+            </div>
+            <div class="viewer-buttons">
+              <button type="button" data-viewer="reset">Reset Camera</button>
+              <button type="button" data-viewer="rotate" aria-pressed="false">Auto-Rotate</button>
+              <button type="button" data-viewer="edges" aria-pressed="true">Toggle Edges</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="wrap">
+          <p class="hint">
+            Drag to turn the model. Click it first if you want to zoom by scrolling. One grid square is
+            4 studs (32&nbsp;mm). LDraw draws each cable in one fixed shape, so some hang below the
+            floor here; real ones bend.
+          </p>
+
+          <h3 id="ports">Ports decide where a module goes</h3>
+          <div class="text">
+            <p>
+              Ask a language model for a part's rotation matrix and you get nine plausible numbers.
+              Here it never writes one. Each module lists its free connectors in
+              <code>ports.json</code>: a type (<code>Pin</code> or <code>Axle</code>), a position in
+              LDraw units (20&nbsp;LDU = 1 stud) and the direction it faces.
+            </p>
+            <p>
+              The agent only says <em>this port goes on that port</em>. Two ports mate when they meet
+              at the same point and face each other, which fixes the module's whole pose in
+              <code>SE(3)</code> except the roll about the port's axis. That defaults to zero. The same
+              request gives the same robot every time.
+            </p>
+          </div>
+          <div class="split">
+            <div>
+              <p class="label">ports.json: the two ports that hold the lift</p>
+              <pre><code><b>RackPinionLift.rear_lower_right</b>
+{ "connector_family": "Pin",
+  "position_ldu": [40, 120, -30],
+  "axis": [0, 0, -1] }
+
+<b>DriveBase_2Wheel.rear_hub_upper_left</b>
+{ "connector_family": "Pin",
+  "position_ldu": [-40, -170, -70],
+  "axis": [0, 0, -1] }</code></pre>
+            </div>
+            <div>
+              <p class="label">assembler.py: the pose that makes them meet</p>
+              <pre><code>facing = to_port["axis"]
+turn   = rotation(facing, roll_deg) \
+         @ align(from_port["axis"], -facing)
+move   = to_port["position_ldu"] \
+         - turn @ from_port["position_ldu"]
+
+# Both ports face backwards, so the lift
+# makes a half turn about the vertical:
+turn   = diag(-1, 1, -1)
+move   = <b>(0, -290, -100)</b></code></pre>
+            </div>
+          </div>
+          <p class="label">competition_rover_v3.ldr: where the lift's motor ended up</p>
+          <pre><code>1 15 <b>0 -290 -100</b> -1 0 0 0 0 1 0 1 0 54675c01.dat</code></pre>
+          <p class="text">
+            Any other ports that land on each other get a pin too, as long as the agent asked for the
+            first pair. The finished rover is two requests and five pins.
+          </p>
+
+          <h3 id="checks">Three checks, each blind to something</h3>
+          <p class="text">
+            The request was a rover with a color sensor and a grabber. It took three versions.
+          </p>
+          <div class="scroll">
+            <table class="results">
+              <thead>
+                <tr>
+                  <th scope="col"></th>
+                  <th scope="col">v1: sensor + grabber</th>
+                  <th scope="col">v2: sensor + lift</th>
+                  <th scope="col">v3: lift two studs higher</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">SHACL violations</th><td class="bad">2</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">Colliding part pairs</th><td class="bad">21</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">Gravity check</th><td>Not run</td><td>Stands</td><td>Stands, 25&nbsp;mm from tipping</td></tr>
+                <tr><th scope="row">Space for the lift motor's cable</th><td>–</td><td class="bad">1 stud</td><td>3 studs</td></tr>
+                <tr><th scope="row">Verdict</th><td class="bad">Rejected by the rules</td><td class="bad">Rejected by the render</td><td class="good">Accepted</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ol class="checks">
+            <li>
+              <div>
+                <h4>Rules and collision physics</h4>
+                <div class="text">
+                  <p>
+                    <code>pySHACL</code> validates the whole robot against the kit, BrickNet's convex
+                    colliders look for overlapping parts, and PyBullet drops the robot on a floor for
+                    two simulated seconds. v3 comes back with <code>conforms: true</code>,
+                    <code>collision_count: 0</code> and <code>stable: true</code>. It moved 0.05&nbsp;LDU,
+                    or 0.02&nbsp;mm.
+                  </p>
+                  <p>
+                    v1 looked fine in its render and could not be built. It needs seven 1×5 beams where
+                    the box has five, and 16 long pins where it has 14. The grabber and the sensor also
+                    fill the same space, up to 7.9&nbsp;LDU (3&nbsp;mm) deep. Gravity earned its place too:
+                    a sensor and lift both mounted at the front passed the rules and the collision check,
+                    then tipped over.
+                  </p>
+                </div>
+                <figure class="crop">
+                  <a href="./assets/stage3/v1_render.png"><img src="./assets/stage3/v1_render.png" width="1600" height="800" loading="lazy" alt="First rover version from two sides, with grabber jaws around the color sensor at the front" /></a>
+                  <figcaption>v1. Nothing in the picture says it is four parts short.</figcaption>
+                </figure>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>A look at the render</h4>
+                <div class="text">
+                  <p>
+                    v2 passed every automated check. The agent then rendered it in headless Blender
+                    through <code>ldraw-mcp</code> and went through a list: floating modules, wrong
+                    orientation, wheels on the ground, sensor aim, hub access, cables. The last one
+                    failed. A plug sat where the lift's carriage moves, and a cable coil cut through
+                    the lift motor. The collision check can't see that, because BrickNet has no
+                    collision shapes for cables.
+                  </p>
+                  <p>
+                    The fix was one word in the request, <code>rear_hub_lower</code> to
+                    <code>rear_hub_upper</code>. It costs something: two pins hold the lift now instead
+                    of four.
+                  </p>
+                </div>
+                <div class="split">
+                  <figure>
+                    <a href="./assets/stage3/v2_vs_v3_motor_cable.png"><img src="./assets/stage3/v2_vs_v3_motor_cable.png" width="1240" height="760" loading="lazy" alt="Close-up of the lift motor. In v2 the cable coil cuts through the motor; in v3 it hangs free below it." /></a>
+                    <figcaption>The lift motor's cable in v2 and v3.</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="./assets/stage3/v3_render_angles_30_210.png"><img src="./assets/stage3/v3_render_angles_30_210.png" width="1600" height="800" loading="lazy" alt="The final rover from two opposite corners" /></a>
+                    <figcaption>v3 from two corners. The <a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/closed_loop_demo/visual_critique_log.md">full critique log</a> has every render and report.</figcaption>
+                  </figure>
+                </div>
+                <figure class="crop">
+                  <a href="./assets/stage3/v3_render.png"><img src="./assets/stage3/v3_render.png" width="1600" height="800" loading="lazy" alt="The final rover from behind, showing the lift, and from the front, showing the color sensor" /></a>
+                  <figcaption>v3, the final robot: lift at the back, color sensor at the front.</figcaption>
+                </figure>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h4>Driving it in SimStudio</h4>
+                <div class="text">
+                  <p>
+                    The gravity check treats the robot as one solid lump.
+                    <a href="https://github.com/WorketeWorks/SimStudio-LEGO-Technic-Physics-Simulator">SimStudio</a>,
+                    by WorketeWorks, is a browser simulator built on Rapier3D with moving joints and motors, so wheels turn and modules can
+                    come loose. The pictures show v1, the version the rules had already turned down. It
+                    was the test case for getting any of these robots into the simulator. It stays in one
+                    piece and drives straight, and the overlap shows up here as well: the sensor jams the
+                    grabber.
+                  </p>
+                  <p>
+                    v3 drives too, after a small hop as it settles. Its lift proves nothing here, because
+                    SimStudio has no rack-and-pinion and the carriage slides loose.
+                  </p>
+                </div>
+                <div class="split">
+                  <figure>
+                    <a href="./assets/stage3/simstudio_imported.png"><img src="./assets/stage3/simstudio_imported.png" width="1600" height="1000" loading="lazy" alt="SimStudio with rover v1 imported: 99 parts, 153 connections and three motors listed" /></a>
+                    <figcaption>v1 after import, with each motor split in two: 99 parts, 153 connections, three motors.</figcaption>
+                  </figure>
+                  <figure>
+                    <a href="./assets/stage3/simstudio_simulated.png"><img src="./assets/stage3/simstudio_simulated.png" width="1600" height="1000" loading="lazy" alt="SimStudio running: the same rover has driven forward and is still upright and in one piece" /></a>
+                    <figcaption>About two seconds into the simulation, driving towards the camera.</figcaption>
+                  </figure>
+                </div>
+                <div class="text">
+                  <h4>What it took to get there</h4>
+                  <p>
+                    The first import had no wheels, no castor, cables hanging in the air and no motors. My
+                    first guess was nested <code>.mpd</code> submodels. The exporter now flattens those,
+                    but these files were already flat. The real causes:
+                  </p>
+                  <ul>
+                    <li>
+                      <strong>Files skipped in silence.</strong> LDraw parts are built from shared
+                      primitives. One online mirror keeps them in a different folder, and the loader carried
+                      on without them. It now tries each source for each file and reports what is missing.
+                    </li>
+                    <li>
+                      <strong>Motors with a cable moulded on.</strong> <code>54696p01c01.dat</code> is a
+                      shortcut for a body, a drive hub and a coiled cable. To a physics engine that is one
+                      stiff lump. The exporter splits it into <code>u9364c01</code> and
+                      <code>u9363p01</code>, so the hub can turn, and drops the cable. The sensor's
+                      <code>37308c01</code> gets the same treatment.
+                    </li>
+                  </ul>
+                  <p>
+                    The viewer above needed care with files too. Three.js looks in <code>parts/</code> first and
+                    gets a 404 for everything that lives in <code>p/</code>, so this page ships an index of
+                    the 347 LDraw files it needs and asks for each one once, in the right place.
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <h3 id="parts">Bill of materials</h3>
+          <p class="text">
+            90 parts of 26 kinds, all from one SPIKE Prime set (45678-1). It uses every blue
+            long pin (<code>6558</code>) and every 1×5 beam (<code>32316</code>) in the box.
+          </p>
+          <div class="bom scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">LDraw ID</th><th scope="col">Part</th><th scope="col">Color</th><th scope="col">Qty</th></tr>
+              </thead>
+              <tbody>
+              <tr>
+                <td><code>61332</code></td>
+                <td>Technic Pin with Friction Type 2</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>33</td>
+              </tr>
+              <tr>
+                <td><code>6558</code></td>
+                <td>Technic Pin Long with Friction and Slot</td>
+                <td class="colour"><span class="swatch" style="background: #1E5AA8"></span>Blue</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td><code>3713</code></td>
+                <td>Technic Bush with Two Flanges</td>
+                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td><code>32316</code></td>
+                <td>Technic Beam 5</td>
+                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td><code>32523</code></td>
+                <td>Technic Beam 3</td>
+                <td class="colour"><span class="swatch" style="background: #FAC80A"></span>Yellow</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td><code>23948</code></td>
+                <td>Technic Axle 11</td>
+                <td class="colour"><span class="swatch" style="background: #FAC80A"></span>Yellow</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>32062</code></td>
+                <td>Technic Axle 2 Notched</td>
+                <td class="colour"><span class="swatch" style="background: #B40000"></span>Red</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>39367p01</code></td>
+                <td>Wheel 14 x 48 with 4 Spokes with Integral Medium Azure Tyre</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>39793</code></td>
+                <td>Technic Connector Block 3 x 3 with 9 Perpendicular Holes</td>
+                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>40490</code></td>
+                <td>Technic Beam 9</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>48989</code></td>
+                <td>Technic Cross Block 1 x 3 (Pin/Pin/Pin) with 4 Pins</td>
+                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>54696p01c01</code></td>
+                <td>Electric Powered Up Medium Angular Motor with Medium Azure Back and Hub with Coiled Cable</td>
+                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>64179</code></td>
+                <td>Technic Beam 7 x 5 with Open Center 5 x 3</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td><code>14720</code></td>
+                <td>Technic Beam 5 x 3 H-shaped</td>
+                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>32054</code></td>
+                <td>Technic Pin Long with Stop Bush</td>
+                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>32073</code></td>
+                <td>Technic Axle 5</td>
+                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>32270</code></td>
+                <td>Technic Gear 12 Tooth Double Bevel</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>32525</code></td>
+                <td>Technic Beam 11</td>
+                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>37308c01</code></td>
+                <td>Electric Powered Up Colour Sensor with Coiled Cable</td>
+                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>3749</code></td>
+                <td>Technic Axle Pin</td>
+                <td class="colour"><span class="swatch" style="background: #D7BA8C"></span>Tan</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>39370</code></td>
+                <td>Technic Beam 5 x 3 H-shaped with Ball Socket</td>
+                <td class="colour"><span class="swatch" style="background: #68C3E2"></span>Medium Azure</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>39794</code></td>
+                <td>Technic Beam 11 x 7 with Open Center 9 x 5</td>
+                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>45601</code></td>
+                <td>Electric Powered Up 6 Port Hub with Yellow Bottom without Rechargeable Battery</td>
+                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>52629</code></td>
+                <td>Technic Ball 19mm for Ball Castor</td>
+                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>54675c01</code></td>
+                <td>Electric Powered Up Large Angular Motor with Medium Azure Back with Coiled Cable</td>
+                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td><code>64781</code></td>
+                <td>Technic Gear Rack 1 x 13 with Pegholes and Axleholes</td>
+                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
+                <td>1</td>
+              </tr>
+              </tbody>
+              <tfoot>
+                <tr><td colspan="3">Total</td><td>90</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <h3 id="open">Still open</h3>
+          <ul class="text">
+            <li>Nobody has built this robot with real bricks yet.</li>
+            <li>The gravity check treats joined parts as glued, so it says nothing about how strong the two-pin lift mount is.</li>
+            <li>Cables need routing by hand. In the drawing, two of them still touch other parts.</li>
+          </ul>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Code:
+          <a href="https://github.com/rupam-tinkers/lego-robotics-kg">knowledge graph</a>,
+          <a href="https://github.com/rupam-tinkers/lego-kg-mcp">MCP server</a>,
+          <a href="https://github.com/rupam-tinkers/lego-subassemblies-ldr">sub-assemblies</a>,
+          <a href="https://github.com/rupam-tinkers/lego-robotics-ai">this page</a>.
+        </p>
+        <p>
+          The 3D part files come from the <a href="https://www.ldraw.org/">LDraw Parts Library</a> and
+          belong to their authors, who are named in each file. They are redistributed under the
+          <a href="./assets/ldraw/CAreadme.txt">LDraw contributor licence</a>.
+        </p>
+        <p>
+          LEGO® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor, authorize or
+          endorse this project.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

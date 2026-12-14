@@ -1,0 +1,593 @@
+{
+ "models": [
+  {
+   "name": "competition_rover_v3",
+   "file": "competition_rover_v3.ldr",
+   "parts": 90,
+   "steps": [
+    {
+     "parts": 3,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 1,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 1,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 8,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 8,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 3,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 1,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 8,
+     "module": "DriveBase_2Wheel"
+    },
+    {
+     "parts": 3,
+     "module": "ColorSensorMount"
+    },
+    {
+     "parts": 9,
+     "module": "ColorSensorMount"
+    },
+    {
+     "parts": 5,
+     "module": "ColorSensorMount"
+    },
+    {
+     "parts": 4,
+     "module": "ColorSensorMount"
+    },
+    {
+     "parts": 2,
+     "module": "RackPinionLift"
+    },
+    {
+     "parts": 11,
+     "module": "RackPinionLift"
+    },
+    {
+     "parts": 6,
+     "module": "RackPinionLift"
+    },
+    {
+     "parts": 4,
+     "module": "RackPinionLift"
+    },
+    {
+     "parts": 10,
+     "module": "RackPinionLift"
+    },
+    {
+     "parts": 3,
+     "module": "RackPinionLift"
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": true
+   }
+  },
+  {
+   "name": "DriveBase_2Wheel",
+   "file": "DriveBase_2Wheel.ldr",
+   "parts": 33,
+   "steps": [
+    {
+     "parts": 3,
+     "module": null
+    },
+    {
+     "parts": 1,
+     "module": null
+    },
+    {
+     "parts": 1,
+     "module": null
+    },
+    {
+     "parts": 8,
+     "module": null
+    },
+    {
+     "parts": 8,
+     "module": null
+    },
+    {
+     "parts": 3,
+     "module": null
+    },
+    {
+     "parts": 1,
+     "module": null
+    },
+    {
+     "parts": 8,
+     "module": null
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null
+   }
+  },
+  {
+   "name": "GearBox_3to1",
+   "file": "GearBox_3to1.ldr",
+   "parts": 13,
+   "steps": [
+    {
+     "parts": 6,
+     "module": null
+    },
+    {
+     "parts": 4,
+     "module": null
+    },
+    {
+     "parts": 3,
+     "module": null
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null
+   }
+  },
+  {
+   "name": "RackPinionLift",
+   "file": "RackPinionLift.ldr",
+   "parts": 34,
+   "steps": [
+    {
+     "parts": 11,
+     "module": null
+    },
+    {
+     "parts": 6,
+     "module": null
+    },
+    {
+     "parts": 4,
+     "module": null
+    },
+    {
+     "parts": 10,
+     "module": null
+    },
+    {
+     "parts": 3,
+     "module": null
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null
+   }
+  },
+  {
+   "name": "ColorSensorMount",
+   "file": "ColorSensorMount.ldr",
+   "parts": 18,
+   "steps": [
+    {
+     "parts": 9,
+     "module": null
+    },
+    {
+     "parts": 5,
+     "module": null
+    },
+    {
+     "parts": 4,
+     "module": null
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null
+   }
+  },
+  {
+   "name": "SimpleGrabber",
+   "file": "SimpleGrabber.ldr",
+   "parts": 40,
+   "steps": [
+    {
+     "parts": 9,
+     "module": null
+    },
+    {
+     "parts": 6,
+     "module": null
+    },
+    {
+     "parts": 12,
+     "module": null
+    },
+    {
+     "parts": 10,
+     "module": null
+    },
+    {
+     "parts": 3,
+     "module": null
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null
+   }
+  }
+ ],
+ "library": {
+  "1-16chrd.dat": "p/1-16chrd.dat",
+  "1-16cyli.dat": "p/1-16cyli.dat",
+  "1-16cylo.dat": "p/1-16cylo.dat",
+  "1-16edge.dat": "p/1-16edge.dat",
+  "1-16ring2.dat": "p/1-16ring2.dat",
+  "1-16tang.dat": "p/1-16tang.dat",
+  "1-4chrd.dat": "p/1-4chrd.dat",
+  "1-4con3.dat": "p/1-4con3.dat",
+  "1-4cylc.dat": "p/1-4cylc.dat",
+  "1-4cyli.dat": "p/1-4cyli.dat",
+  "1-4cylo.dat": "p/1-4cylo.dat",
+  "1-4cyls.dat": "p/1-4cyls.dat",
+  "1-4disc.dat": "p/1-4disc.dat",
+  "1-4edge.dat": "p/1-4edge.dat",
+  "1-4ering.dat": "p/1-4ering.dat",
+  "1-4ndis.dat": "p/1-4ndis.dat",
+  "1-4ring1.dat": "p/1-4ring1.dat",
+  "1-4ring12.dat": "p/1-4ring12.dat",
+  "1-4ring19.dat": "p/1-4ring19.dat",
+  "1-4ring2.dat": "p/1-4ring2.dat",
+  "1-4ring3.dat": "p/1-4ring3.dat",
+  "1-4ring4.dat": "p/1-4ring4.dat",
+  "1-4ring5.dat": "p/1-4ring5.dat",
+  "1-4ring6.dat": "p/1-4ring6.dat",
+  "1-4ring7.dat": "p/1-4ring7.dat",
+  "1-4ring8.dat": "p/1-4ring8.dat",
+  "1-8chrd.dat": "p/1-8chrd.dat",
+  "1-8cyli.dat": "p/1-8cyli.dat",
+  "1-8cylo.dat": "p/1-8cylo.dat",
+  "1-8edge.dat": "p/1-8edge.dat",
+  "1-8ndis.dat": "p/1-8ndis.dat",
+  "1-8ring3.dat": "p/1-8ring3.dat",
+  "1-8ring8.dat": "p/1-8ring8.dat",
+  "1-8ring9.dat": "p/1-8ring9.dat",
+  "14720.dat": "parts/14720.dat",
+  "2-4chrd.dat": "p/2-4chrd.dat",
+  "2-4con1.dat": "p/2-4con1.dat",
+  "2-4cyli.dat": "p/2-4cyli.dat",
+  "2-4cylo.dat": "p/2-4cylo.dat",
+  "2-4disc.dat": "p/2-4disc.dat",
+  "2-4edge.dat": "p/2-4edge.dat",
+  "2-4ndis.dat": "p/2-4ndis.dat",
+  "2-4ring16.dat": "p/2-4ring16.dat",
+  "2-4ring2.dat": "p/2-4ring2.dat",
+  "2-4ring3.dat": "p/2-4ring3.dat",
+  "2-4ring5.dat": "p/2-4ring5.dat",
+  "2-4ring8.dat": "p/2-4ring8.dat",
+  "2-4ring9.dat": "p/2-4ring9.dat",
+  "23807.dat": "parts/23807.dat",
+  "23816a.dat": "parts/23816a.dat",
+  "23948.dat": "parts/23948.dat",
+  "3-16cyli.dat": "p/3-16cyli.dat",
+  "3-16cylo.dat": "p/3-16cylo.dat",
+  "3-16cyls.dat": "p/3-16cyls.dat",
+  "3-16edge.dat": "p/3-16edge.dat",
+  "3-16ndis.dat": "p/3-16ndis.dat",
+  "3-16ring3.dat": "p/3-16ring3.dat",
+  "3-16ring4.dat": "p/3-16ring4.dat",
+  "3-16ring7.dat": "p/3-16ring7.dat",
+  "3-16ring8.dat": "p/3-16ring8.dat",
+  "3-16ring9.dat": "p/3-16ring9.dat",
+  "3-16tndis.dat": "p/3-16tndis.dat",
+  "3-4chrd.dat": "p/3-4chrd.dat",
+  "3-4cyli.dat": "p/3-4cyli.dat",
+  "3-4cylo.dat": "p/3-4cylo.dat",
+  "3-4edge.dat": "p/3-4edge.dat",
+  "3-4ndis.dat": "p/3-4ndis.dat",
+  "3-4ring3.dat": "p/3-4ring3.dat",
+  "3-4ring8.dat": "p/3-4ring8.dat",
+  "3-8chrd.dat": "p/3-8chrd.dat",
+  "3-8cyli.dat": "p/3-8cyli.dat",
+  "3-8cylo.dat": "p/3-8cylo.dat",
+  "3-8edge.dat": "p/3-8edge.dat",
+  "3-8ndis.dat": "p/3-8ndis.dat",
+  "3-8ring12.dat": "p/3-8ring12.dat",
+  "3-8ring2.dat": "p/3-8ring2.dat",
+  "32054.dat": "parts/32054.dat",
+  "32062.dat": "parts/32062.dat",
+  "32073.dat": "parts/32073.dat",
+  "32270.dat": "parts/32270.dat",
+  "32271.dat": "parts/32271.dat",
+  "32316.dat": "parts/32316.dat",
+  "32498.dat": "parts/32498.dat",
+  "32523.dat": "parts/32523.dat",
+  "32525.dat": "parts/32525.dat",
+  "32526.dat": "parts/32526.dat",
+  "3713.dat": "parts/3713.dat",
+  "37308.dat": "parts/37308.dat",
+  "37308c01.dat": "parts/37308c01.dat",
+  "3749.dat": "parts/3749.dat",
+  "39367p01.dat": "parts/39367p01.dat",
+  "39370.dat": "parts/39370.dat",
+  "39793.dat": "parts/39793.dat",
+  "39794.dat": "parts/39794.dat",
+  "4-4con2.dat": "p/4-4con2.dat",
+  "4-4con3.dat": "p/4-4con3.dat",
+  "4-4con4.dat": "p/4-4con4.dat",
+  "4-4con7.dat": "p/4-4con7.dat",
+  "4-4con8.dat": "p/4-4con8.dat",
+  "4-4cylc.dat": "p/4-4cylc.dat",
+  "4-4cyli.dat": "p/4-4cyli.dat",
+  "4-4cylo.dat": "p/4-4cylo.dat",
+  "4-4disc.dat": "p/4-4disc.dat",
+  "4-4edge.dat": "p/4-4edge.dat",
+  "4-4ering.dat": "p/4-4ering.dat",
+  "4-4ndis.dat": "p/4-4ndis.dat",
+  "4-4ring1.dat": "p/4-4ring1.dat",
+  "4-4ring2.dat": "p/4-4ring2.dat",
+  "4-4ring3.dat": "p/4-4ring3.dat",
+  "4-4ring4.dat": "p/4-4ring4.dat",
+  "4-4ring6.dat": "p/4-4ring6.dat",
+  "4-4ring8.dat": "p/4-4ring8.dat",
+  "4-4ring9.dat": "p/4-4ring9.dat",
+  "40490.dat": "parts/40490.dat",
+  "44294.dat": "parts/44294.dat",
+  "45601.dat": "parts/45601.dat",
+  "46372.dat": "parts/46372.dat",
+  "48/1-12chrd.dat": "p/48/1-12chrd.dat",
+  "48/1-12edge.dat": "p/48/1-12edge.dat",
+  "48/1-24chrd.dat": "p/48/1-24chrd.dat",
+  "48/1-4chrd.dat": "p/48/1-4chrd.dat",
+  "48/1-4con24.dat": "p/48/1-4con24.dat",
+  "48/1-4con28.dat": "p/48/1-4con28.dat",
+  "48/1-4con30.dat": "p/48/1-4con30.dat",
+  "48/1-4con52.dat": "p/48/1-4con52.dat",
+  "48/1-4con69.dat": "p/48/1-4con69.dat",
+  "48/1-4cyli.dat": "p/48/1-4cyli.dat",
+  "48/1-4cylo.dat": "p/48/1-4cylo.dat",
+  "48/1-4edge.dat": "p/48/1-4edge.dat",
+  "48/1-4ring17.dat": "p/48/1-4ring17.dat",
+  "48/1-4ring20.dat": "p/48/1-4ring20.dat",
+  "48/1-4ring9.dat": "p/48/1-4ring9.dat",
+  "48/1-6chrd.dat": "p/48/1-6chrd.dat",
+  "48/1-6con16.dat": "p/48/1-6con16.dat",
+  "48/1-6con17.dat": "p/48/1-6con17.dat",
+  "48/1-6con5.dat": "p/48/1-6con5.dat",
+  "48/1-6cyli.dat": "p/48/1-6cyli.dat",
+  "48/1-6cylo.dat": "p/48/1-6cylo.dat",
+  "48/1-6edge.dat": "p/48/1-6edge.dat",
+  "48/1-6ndis.dat": "p/48/1-6ndis.dat",
+  "48/1-6ring19.dat": "p/48/1-6ring19.dat",
+  "48/1-8chrd.dat": "p/48/1-8chrd.dat",
+  "48/1-8con5.dat": "p/48/1-8con5.dat",
+  "48/1-8cyli.dat": "p/48/1-8cyli.dat",
+  "48/1-8cylo.dat": "p/48/1-8cylo.dat",
+  "48/1-8edge.dat": "p/48/1-8edge.dat",
+  "48/1-8ring10.dat": "p/48/1-8ring10.dat",
+  "48/1-8ring12.dat": "p/48/1-8ring12.dat",
+  "48/1-8sphe.dat": "p/48/1-8sphe.dat",
+  "48/1-8tang.dat": "p/48/1-8tang.dat",
+  "48/11-48con28.dat": "p/48/11-48con28.dat",
+  "48/11-48cyli.dat": "p/48/11-48cyli.dat",
+  "48/11-48ring20.dat": "p/48/11-48ring20.dat",
+  "48/3-16edge.dat": "p/48/3-16edge.dat",
+  "48/3-16ndis.dat": "p/48/3-16ndis.dat",
+  "48/3-4edge.dat": "p/48/3-4edge.dat",
+  "48/4-4cylc.dat": "p/48/4-4cylc.dat",
+  "48/4-4cyli.dat": "p/48/4-4cyli.dat",
+  "48/4-4cylo.dat": "p/48/4-4cylo.dat",
+  "48/4-4disc.dat": "p/48/4-4disc.dat",
+  "48/4-4edge.dat": "p/48/4-4edge.dat",
+  "48/4-4ring18.dat": "p/48/4-4ring18.dat",
+  "48/4-4ring27.dat": "p/48/4-4ring27.dat",
+  "48/4-4ring28.dat": "p/48/4-4ring28.dat",
+  "48/4-4ring4.dat": "p/48/4-4ring4.dat",
+  "48/4-4ring9.dat": "p/48/4-4ring9.dat",
+  "48/5-24cyli.dat": "p/48/5-24cyli.dat",
+  "48/5-24edge.dat": "p/48/5-24edge.dat",
+  "48/5-48cyli.dat": "p/48/5-48cyli.dat",
+  "48/5-48cylo.dat": "p/48/5-48cylo.dat",
+  "48/5-48edge.dat": "p/48/5-48edge.dat",
+  "48/7-48edge.dat": "p/48/7-48edge.dat",
+  "48/8-8sphe.dat": "p/48/8-8sphe.dat",
+  "48989.dat": "parts/48989.dat",
+  "5-16cyli.dat": "p/5-16cyli.dat",
+  "5-16cylo.dat": "p/5-16cylo.dat",
+  "5-16edge.dat": "p/5-16edge.dat",
+  "52629.dat": "parts/52629.dat",
+  "54675c01.dat": "parts/54675c01.dat",
+  "54696p01c01.dat": "parts/54696p01c01.dat",
+  "61332.dat": "parts/61332.dat",
+  "64179.dat": "parts/64179.dat",
+  "64781.dat": "parts/64781.dat",
+  "6558.dat": "parts/6558.dat",
+  "7-16chrd.dat": "p/7-16chrd.dat",
+  "7-16cyli.dat": "p/7-16cyli.dat",
+  "7-16cylo.dat": "p/7-16cylo.dat",
+  "7-16edge.dat": "p/7-16edge.dat",
+  "7-16ndis.dat": "p/7-16ndis.dat",
+  "8/1-4cyli.dat": "p/8/1-4cyli.dat",
+  "8/1-4cylo.dat": "p/8/1-4cylo.dat",
+  "8/1-4edge.dat": "p/8/1-4edge.dat",
+  "8/1-4ndis.dat": "p/8/1-4ndis.dat",
+  "8/2-4chrd.dat": "p/8/2-4chrd.dat",
+  "8/2-4cyli.dat": "p/8/2-4cyli.dat",
+  "8/2-4cylo.dat": "p/8/2-4cylo.dat",
+  "8/2-4edge.dat": "p/8/2-4edge.dat",
+  "8/2-4ndis.dat": "p/8/2-4ndis.dat",
+  "8/3-8chrd.dat": "p/8/3-8chrd.dat",
+  "8/3-8cyli.dat": "p/8/3-8cyli.dat",
+  "8/3-8cylo.dat": "p/8/3-8cylo.dat",
+  "8/3-8edge.dat": "p/8/3-8edge.dat",
+  "8/4-4cyli.dat": "p/8/4-4cyli.dat",
+  "8/4-4cylo.dat": "p/8/4-4cylo.dat",
+  "8/4-4edge.dat": "p/8/4-4edge.dat",
+  "8/4-4ndis.dat": "p/8/4-4ndis.dat",
+  "axl2ho10.dat": "p/axl2ho10.dat",
+  "axl2hol2.dat": "p/axl2hol2.dat",
+  "axl2hol8.dat": "p/axl2hol8.dat",
+  "axl2hol9.dat": "p/axl2hol9.dat",
+  "axl2hole.dat": "p/axl2hole.dat",
+  "axl3hole.dat": "p/axl3hole.dat",
+  "axl5ho10.dat": "p/axl5ho10.dat",
+  "axl5hol9.dat": "p/axl5hol9.dat",
+  "axleend2.dat": "p/axleend2.dat",
+  "axleend20.dat": "p/axleend20.dat",
+  "axlehol2.dat": "p/axlehol2.dat",
+  "axlehol4.dat": "p/axlehol4.dat",
+  "axlehol5.dat": "p/axlehol5.dat",
+  "axlehol8.dat": "p/axlehol8.dat",
+  "axlehol9.dat": "p/axlehol9.dat",
+  "beamhole.dat": "p/beamhole.dat",
+  "box.dat": "p/box.dat",
+  "box2-11.dat": "p/box2-11.dat",
+  "box2-5.dat": "p/box2-5.dat",
+  "box2-7.dat": "p/box2-7.dat",
+  "box2-9p.dat": "p/box2-9p.dat",
+  "box3u2p.dat": "p/box3u2p.dat",
+  "box3u4a.dat": "p/box3u4a.dat",
+  "box3u5p.dat": "p/box3u5p.dat",
+  "box3u8p.dat": "p/box3u8p.dat",
+  "box4-1.dat": "p/box4-1.dat",
+  "box4-4a.dat": "p/box4-4a.dat",
+  "box4.dat": "p/box4.dat",
+  "box5-4a.dat": "p/box5-4a.dat",
+  "box5.dat": "p/box5.dat",
+  "bush.dat": "p/bush.dat",
+  "bush0.dat": "p/bush0.dat",
+  "bush0a.dat": "p/bush0a.dat",
+  "bush1.dat": "p/bush1.dat",
+  "confric5.dat": "p/confric5.dat",
+  "confric6.dat": "p/confric6.dat",
+  "confric8.dat": "p/confric8.dat",
+  "confric9.dat": "p/confric9.dat",
+  "confricrib1.dat": "p/confricrib1.dat",
+  "confricrib2.dat": "p/confricrib2.dat",
+  "connect.dat": "p/connect.dat",
+  "connect8.dat": "p/connect8.dat",
+  "connectcollar5.dat": "p/connectcollar5.dat",
+  "connhol2.dat": "p/connhol2.dat",
+  "connhol3.dat": "p/connhol3.dat",
+  "connhole.dat": "p/connhole.dat",
+  "empty.dat": "p/empty.dat",
+  "npeghol10.dat": "p/npeghol10.dat",
+  "npeghol18.dat": "p/npeghol18.dat",
+  "npeghol19.dat": "p/npeghol19.dat",
+  "npeghol2.dat": "p/npeghol2.dat",
+  "npeghol20.dat": "p/npeghol20.dat",
+  "npeghol21.dat": "p/npeghol21.dat",
+  "npeghol3a.dat": "p/npeghol3a.dat",
+  "npeghol4.dat": "p/npeghol4.dat",
+  "npeghol4a.dat": "p/npeghol4a.dat",
+  "npeghol7.dat": "p/npeghol7.dat",
+  "npeghol7a.dat": "p/npeghol7a.dat",
+  "npeghol8.dat": "p/npeghol8.dat",
+  "npeghol9.dat": "p/npeghol9.dat",
+  "npeghole.dat": "p/npeghole.dat",
+  "peghole.dat": "p/peghole.dat",
+  "peghole5.dat": "p/peghole5.dat",
+  "rect.dat": "p/rect.dat",
+  "rect1.dat": "p/rect1.dat",
+  "rect2a.dat": "p/rect2a.dat",
+  "rect2p.dat": "p/rect2p.dat",
+  "rect3.dat": "p/rect3.dat",
+  "recte3.dat": "p/recte3.dat",
+  "s/12787s01.dat": "parts/s/12787s01.dat",
+  "s/12787s02.dat": "parts/s/12787s02.dat",
+  "s/23816s01.dat": "parts/s/23816s01.dat",
+  "s/32316s01.dat": "parts/s/32316s01.dat",
+  "s/32498s01.dat": "parts/s/32498s01.dat",
+  "s/32498s02.dat": "parts/s/32498s02.dat",
+  "s/32523s01.dat": "parts/s/32523s01.dat",
+  "s/32526s01.dat": "parts/s/32526s01.dat",
+  "s/39367s01.dat": "parts/s/39367s01.dat",
+  "s/39367s02.dat": "parts/s/39367s02.dat",
+  "s/39367s03.dat": "parts/s/39367s03.dat",
+  "s/39367s04.dat": "parts/s/39367s04.dat",
+  "s/39370s01.dat": "parts/s/39370s01.dat",
+  "s/39370s02.dat": "parts/s/39370s02.dat",
+  "s/39790s01.dat": "parts/s/39790s01.dat",
+  "s/39790s02.dat": "parts/s/39790s02.dat",
+  "s/39793s01.dat": "parts/s/39793s01.dat",
+  "s/46372s01.dat": "parts/s/46372s01.dat",
+  "s/48989s01.dat": "parts/s/48989s01.dat",
+  "s/64179s01.dat": "parts/s/64179s01.dat",
+  "s/64781s01.dat": "parts/s/64781s01.dat",
+  "s/64781s02.dat": "parts/s/64781s02.dat",
+  "s/u9363s01.dat": "parts/s/u9363s01.dat",
+  "s/u9363s02.dat": "parts/s/u9363s02.dat",
+  "s/u9364s01.dat": "parts/s/u9364s01.dat",
+  "s/u9365s01.dat": "parts/s/u9365s01.dat",
+  "s/u9365s02.dat": "parts/s/u9365s02.dat",
+  "s/u9366s01.dat": "parts/s/u9366s01.dat",
+  "s/u9367s01.dat": "parts/s/u9367s01.dat",
+  "s/u9368s01.dat": "parts/s/u9368s01.dat",
+  "s/u9390s01.dat": "parts/s/u9390s01.dat",
+  "s/u9393s01.dat": "parts/s/u9393s01.dat",
+  "s/u9393s02.dat": "parts/s/u9393s02.dat",
+  "s/u9402s01.dat": "parts/s/u9402s01.dat",
+  "s/u9402s02.dat": "parts/s/u9402s02.dat",
+  "s/u9408s01.dat": "parts/s/u9408s01.dat",
+  "t01o3571.dat": "p/t01o3571.dat",
+  "toothb12.dat": "p/toothb12.dat",
+  "toothb28d.dat": "p/toothb28d.dat",
+  "toothr.dat": "p/toothr.dat",
+  "u9218.dat": "parts/u9218.dat",
+  "u9218c01.dat": "parts/u9218c01.dat",
+  "u9265.dat": "parts/u9265.dat",
+  "u9320.dat": "parts/u9320.dat",
+  "u9363.dat": "parts/u9363.dat",
+  "u9363p01.dat": "parts/u9363p01.dat",
+  "u9364.dat": "parts/u9364.dat",
+  "u9364c01.dat": "parts/u9364c01.dat",
+  "u9365.dat": "parts/u9365.dat",
+  "u9366.dat": "parts/u9366.dat",
+  "u9367.dat": "parts/u9367.dat",
+  "u9367c01.dat": "parts/u9367c01.dat",
+  "u9368.dat": "parts/u9368.dat",
+  "u9390.dat": "parts/u9390.dat",
+  "u9391.dat": "parts/u9391.dat",
+  "u9393.dat": "parts/u9393.dat",
+  "u9394.dat": "parts/u9394.dat",
+  "u9395.dat": "parts/u9395.dat",
+  "u9396.dat": "parts/u9396.dat",
+  "u9397.dat": "parts/u9397.dat",
+  "u9398.dat": "parts/u9398.dat",
+  "u9401.dat": "parts/u9401.dat",
+  "u9402.dat": "parts/u9402.dat",
+  "u9403.dat": "parts/u9403.dat",
+  "u9404.dat": "parts/u9404.dat",
+  "u9405.dat": "parts/u9405.dat",
+  "u9406.dat": "parts/u9406.dat",
+  "u9407.dat": "parts/u9407.dat",
+  "u9408.dat": "parts/u9408.dat",
+  "u9460.dat": "parts/u9460.dat",
+  "u9471.dat": "parts/u9471.dat",
+  "u9474.dat": "parts/u9474.dat"
+ }
+}
