@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Building LEGO robots with AI agents that check their work</title>
-    <meta name="description" content="A build log: knowledge graphs, physics checks and renders keep an AI agent honest while it designs LEGO SPIKE Prime robots. With an interactive 3D viewer." />
-    <meta property="og:title" content="Building LEGO robots with AI agents that check their work" />
-    <meta property="og:description" content="An AI agent snaps tested LEGO SPIKE Prime modules together, and rules, physics and renders decide whether the robot holds up. Explore it in 3D." />
+    <title>Teaching AI agents to design real LEGO robots, without breaking the laws of physics</title>
+    <meta name="description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed and take it apart in 3D in your browser." />
+    <meta property="og:title" content="Teaching AI agents to design real LEGO robots, without breaking the laws of physics" />
+    <meta property="og:description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed and take it apart in 3D in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rupam-tinkers.github.io/lego-robotics-ai/" />
     <meta property="og:image" content="https://rupam-tinkers.github.io/lego-robotics-ai/assets/stage3/v3_render.png" />
@@ -24,21 +24,285 @@
   </head>
   <body>
     <header class="masthead">
-      <div class="wrap">
-        <h1>Building LEGO robots with AI agents that check their work</h1>
-        <p class="text">
-          A build log. Language models are good at ideas for robots and bad at knowing which pins
-          exist, which gears mesh and what falls over. This project gives an agent tools that know.
-        </p>
-        <nav aria-label="Stages">
-          <a href="#stage-1">1. The parts graph</a>
-          <a href="#stage-2">2. The rules</a>
-          <a href="#stage-3">3. The robot, in 3D</a>
-        </nav>
+      <div class="wrap hero">
+        <div>
+          <h1>Teaching AI agents to design real LEGO robots, without breaking the laws of physics</h1>
+          <p class="text">
+            This project combines LEGO Technic, a knowledge graph of one robotics kit and physics
+            simulation, so an AI can design robots from the pieces that are actually in the box. Its
+            latest is a 90-piece rover. Spin it around in 3D and rebuild it step by step, right here
+            on the page.
+          </p>
+        </div>
+        <a class="hero-shot" href="#viewer">
+          <img src="./assets/rover.webp" width="590" height="490" alt="The rover: a yellow and white hub on two wheels, with a motorized lift at the back and a color sensor at the front" />
+        </a>
       </div>
+      <nav class="wrap" aria-label="On this page">
+        <a class="primary" href="#viewer">Try the 3D Robot</a>
+        <a href="#why-lego-robotics">Why LEGO</a>
+        <a href="#the-challenge">The Challenge</a>
+        <a href="#ecosystem">The Tools</a>
+        <a href="#whats-next">What's Next</a>
+        <a href="#build-log">Technical Deep Dive</a>
+      </nav>
     </header>
 
     <main>
+      <section class="story" id="why-lego-robotics">
+        <div class="wrap">
+          <h2 class="title">Why LEGO robotics?</h2>
+          <p class="text">
+            Most people know LEGO as bricks you stack. LEGO Technic works differently. You join beams
+            full of holes with pins, run axles through them, and add gears, motors and sensors. What
+            you end up with is a machine, and it has to work like one.
+          </p>
+          <ul class="kit">
+            <li>
+              <img src="./assets/parts/32316.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Beams</strong> The skeleton
+            </li>
+            <li>
+              <img src="./assets/parts/6558.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Pins</strong> Hold beams together
+            </li>
+            <li>
+              <img src="./assets/parts/3705.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Axles</strong> Carry the turning
+            </li>
+            <li>
+              <img src="./assets/parts/32498.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Gears</strong> Trade speed for strength
+            </li>
+            <li>
+              <img src="./assets/parts/54696p01c01.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Motors</strong> The muscle
+            </li>
+            <li>
+              <img src="./assets/parts/37308c01.webp" width="480" height="360" loading="lazy" alt="" />
+              <strong>Sensors</strong> The eyes
+            </li>
+          </ul>
+          <div class="text">
+            <p>
+              Kits such as LEGO MINDSTORMS EV3 and LEGO Education SPIKE Prime put these parts in the
+              hands of students around the world, who build and program robots for competitions like
+              <a href="https://www.firstlegoleague.org/">FIRST LEGO League</a> and the
+              <a href="https://wro-association.org/">World Robot Olympiad</a>. Engineers reach for Technic
+              too, because it's a <a href="https://makezine.com/article/home/fun-games/blockheads/">quick and cheap way to try out a mechanism</a>.
+              LEGO no longer sells either kit, but teams still compete with them, and
+              <a href="https://education.lego.com/en-us/spike-update-2026/">SPIKE Prime's app is supported until 2031</a>.
+            </p>
+            <p>
+              AI hasn't caught up with this kind of building. It can write code and paint pictures, and
+              researchers have taught it to design <a href="https://arxiv.org/abs/2505.05469">brick models that stand up</a>.
+              But an AI agent that can design a working robot, with motors, gears and sensors, from the
+              parts in one box is still very hard to find. This project is an attempt at one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="the-challenge">
+        <div class="wrap">
+          <h2 class="title">Why AI struggles to build physical machines, and how knowledge graphs and rules help</h2>
+          <p class="text">
+            A language model predicts which words are likely to come next. That makes it a good writer,
+            but it has never held a gear. Left alone, it makes mistakes like these:
+          </p>
+          <table class="mistakes">
+            <thead>
+              <tr><th scope="col">What the AI does</th><th scope="col">What you find out at the table</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Picks a gear that isn't in the box</td><td>You get to that step and there is no such piece.</td></tr>
+              <tr><td>Puts two gears at the wrong distance</td><td>Too close and the teeth grind. Too far and they miss.</td></tr>
+              <tr><td>Holds a motor with a single pin</td><td>The motor twists itself loose.</td></tr>
+              <tr><td>Forgets the hub has only six ports</td><td>The seventh motor or sensor has nowhere to plug in.</td></tr>
+            </tbody>
+          </table>
+          <p class="text">Two things change that.</p>
+          <div class="split">
+            <div>
+              <h3>The Parts Brain</h3>
+              <p>
+                An exact map of the box: 94 kinds of part, 524 pieces, what each one does and what it
+                can connect to. The AI looks parts up instead of guessing. Engineers call this a
+                knowledge graph, and you can <a href="#explorer">click through this one</a>.
+              </p>
+            </div>
+            <div>
+              <h3>The Physics &amp; Rulebook Firewall</h3>
+              <p>
+                Think of a patient engineering mentor. It checks every design, and when something can't
+                work, it says why, so the AI can fix it. The rules are written in a language called
+                SHACL. Separate physics checks look for parts that collide and robots that tip over.
+              </p>
+            </div>
+          </div>
+          <p class="text">
+            To test it, I asked for a robot with all four mistakes built in. The rulebook found 12
+            problems. With those messages and a nudge from me, the AI's next design had none.
+            <a href="#repair">See both designs side by side</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="story" id="try-it">
+        <div class="wrap">
+          <h2 class="title">Take the rover for a spin</h2>
+          <p class="text">
+            Drag to turn it, then pull the Build step slider back to 1 and put all 90 pieces together
+            yourself. The AI joined three ready-made modules to make it: a driving base, a lift and a
+            color sensor. The green line means it passed: it follows the rules, nothing collides and it
+            stays upright.
+          </p>
+        </div>
+
+        <section class="wide viewer" id="viewer" aria-label="Interactive 3D viewer">
+          <div class="viewer-models" data-viewer="models" role="group" aria-label="Model"></div>
+          <div class="viewer-stage" data-viewer="stage">
+            <div class="telemetry">
+              <span data-viewer="parts">90 parts</span>
+              <span data-viewer="stepCount">Step 18 / 18</span>
+              <span><span data-viewer="checks"></span><span data-viewer="scope" hidden> (complete model)</span></span>
+            </div>
+            <p class="viewer-message" data-viewer="message">Loading the 3D viewer…</p>
+            <noscript>
+              <img src="./assets/stage3/v3_render.png" alt="The finished rover from two sides" style="width: 100%" />
+            </noscript>
+          </div>
+          <div class="viewer-controls">
+            <div class="scrubber">
+              <label for="build-step">Build step</label>
+              <input id="build-step" data-viewer="step" type="range" min="1" max="18" value="18" step="1" />
+              <output for="build-step" data-viewer="stepName">&nbsp;</output>
+            </div>
+            <div class="viewer-buttons">
+              <button type="button" data-viewer="reset">Reset Camera</button>
+              <button type="button" data-viewer="rotate" aria-pressed="false">Auto-Rotate</button>
+              <button type="button" data-viewer="edges" aria-pressed="true">Toggle Edges</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="wrap">
+          <p class="hint">
+            Drag to turn the model. Click it first if you want to zoom by scrolling. One grid square is
+            4 studs (32&nbsp;mm). LDraw draws each cable in one fixed shape, so some hang below the
+            floor here; real ones bend.
+          </p>
+        </div>
+      </section>
+
+      <section class="story" id="ecosystem">
+        <div class="wrap">
+          <h2 class="title">Standing on shoulders, not reinventing the wheel</h2>
+          <p class="text">
+            LEGO fans and open-source developers have already built wonderful tools. This project
+            connects them, so the AI works with the same files and programs that people do.
+          </p>
+          <div class="tools">
+            <div class="tool">
+              <div>
+                <h3>LDraw and BrickLink Studio</h3>
+                <p>
+                  <a href="https://www.ldraw.org/">LDraw</a> is an open library of 3D LEGO parts, drawn by
+                  volunteers. A whole robot is a plain text file with one line per piece, which an AI can
+                  write and a program can check. In <a href="https://www.bricklink.com/v3/studio/download.page">BrickLink Studio</a>,
+                  a design app many LEGO builders know, a file like that becomes step-by-step building
+                  instructions.
+                </p>
+              </div>
+              <figure>
+                <pre><code>1 15 0 -120 40 1 0 0 0 1 0 0 0 1 45601.dat
+1 26 0 -110 40 1 0 0 0 1 0 0 0 1 39794.dat
+1 15 0 -290 -100 -1 0 0 0 0 1 0 1 0 54675c01.dat</code></pre>
+                <figcaption>Three lines of the rover's file: the hub, the frame under it and the lift motor. The numbers are color, position and rotation.</figcaption>
+              </figure>
+            </div>
+            <div class="tool">
+              <div>
+                <h3>Blender</h3>
+                <p>
+                  <a href="https://www.blender.org/">Blender</a> is a free 3D studio. Here it runs by itself
+                  and takes realistic pictures of each robot from several sides. The AI looks at them
+                  the way you would, for floating parts and tangled cables. That's how it noticed a cable
+                  running straight through a motor, after every other check had passed.
+                </p>
+              </div>
+              <figure>
+                <img src="./assets/stage3/v2_vs_v3_motor_cable.png" width="1240" height="760" loading="lazy" alt="Two close-ups of the lift motor: on the left a cable cuts through it, on the right the cable hangs free" />
+                <figcaption>The problem, and the version that fixed it.</figcaption>
+              </figure>
+            </div>
+            <div class="tool">
+              <div>
+                <h3>SimStudio and physics engines</h3>
+                <p>
+                  First a physics engine, <a href="https://pybullet.org/">PyBullet</a>, drops the robot on a
+                  virtual floor to see whether it stays upright. Then
+                  <a href="https://github.com/WorketeWorks/SimStudio-LEGO-Technic-Physics-Simulator">SimStudio</a>,
+                  by WorketeWorks, lets it drive in the browser, to see whether the wheels spin and the
+                  parts stay together.
+                </p>
+              </div>
+              <figure>
+                <img src="./assets/stage3/simstudio_simulated.png" width="1600" height="1000" loading="lazy" alt="SimStudio running in the browser, with a LEGO rover driving across a virtual floor" />
+                <figcaption>An early version of the rover on a test drive.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="whats-next">
+        <div class="wrap">
+          <h2 class="title">What's next: from designing the robot to giving it a brain</h2>
+          <div class="split">
+            <div>
+              <h3>From the screen to real bricks</h3>
+              <p>
+                So far the rover lives on a screen. Next comes building it from a real kit, finding out
+                what the checks missed and teaching them.
+              </p>
+              <p>
+                Then I'd like to open it up as a sandbox for classrooms and teams. FIRST LEGO League and
+                World Robot Olympiad students and their coaches could think up a lift or a gearbox, test
+                it and watch it run before anyone opens the box.
+              </p>
+            </div>
+            <div>
+              <h3>The AI that designs meets the AI inside</h3>
+              <p>
+                Students already <a href="https://education.lego.com/en-us/resources/computer-science">teach computers to recognize what a camera sees</a>
+                and program robots to react to what their sensors feel. This project works on the other
+                half: the machine itself.
+              </p>
+              <p>
+                Put the two together, and young builders could design a robot's body and its brain side
+                by side. The arm that reaches, and the eyes and ears that tell it when.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" id="build-log">
+        <div class="wrap">
+          <h2 class="title">Under the Hood: The 3&#8209;Stage Engineering Build Log</h2>
+          <p class="text">
+            The full story, with the data, the code and the failures left in. From here on it gets
+            technical.
+          </p>
+          <nav aria-label="Build log">
+            <a href="#stage-1">1. The parts graph</a>
+            <a href="#stage-2">2. The rules</a>
+            <a href="#stage-3">3. The robot</a>
+          </nav>
+        </div>
+      </div>
+
       <section class="stage" id="stage-1">
         <div class="wrap">
           <h2 class="title"><span>Stage 1:</span> The Grounded Parts Brain</h2>
@@ -651,42 +915,8 @@ rover:idleAxleToWheel a lr:PortConnection ;
           <p class="text">
             The agent no longer places single bricks. It picks from five tested modules, names the
             ports to join, and code works out the geometry. Then the robot has to get past the rules,
-            the physics and a look at its own render. This is the one that did.
-          </p>
-        </div>
-
-        <section class="wide viewer" id="viewer" aria-label="Interactive 3D viewer">
-          <div class="viewer-models" data-viewer="models" role="group" aria-label="Model"></div>
-          <div class="viewer-stage" data-viewer="stage">
-            <div class="telemetry">
-              <span data-viewer="parts">90 parts</span>
-              <span data-viewer="stepCount">Step 18 / 18</span>
-              <span><span data-viewer="checks"></span><span data-viewer="scope" hidden> (complete model)</span></span>
-            </div>
-            <p class="viewer-message" data-viewer="message">Loading the 3D viewer…</p>
-            <noscript>
-              <img src="./assets/stage3/v3_render.png" alt="The finished rover from two sides" style="width: 100%" />
-            </noscript>
-          </div>
-          <div class="viewer-controls">
-            <div class="scrubber">
-              <label for="build-step">Build step</label>
-              <input id="build-step" data-viewer="step" type="range" min="1" max="18" value="18" step="1" />
-              <output for="build-step" data-viewer="stepName">&nbsp;</output>
-            </div>
-            <div class="viewer-buttons">
-              <button type="button" data-viewer="reset">Reset Camera</button>
-              <button type="button" data-viewer="rotate" aria-pressed="false">Auto-Rotate</button>
-              <button type="button" data-viewer="edges" aria-pressed="true">Toggle Edges</button>
-            </div>
-          </div>
-        </section>
-
-        <div class="wrap">
-          <p class="hint">
-            Drag to turn the model. Click it first if you want to zoom by scrolling. One grid square is
-            4 studs (32&nbsp;mm). LDraw draws each cable in one fixed shape, so some hang below the
-            floor here; real ones bend.
+            the physics and a look at its own render. The one that did is in
+            <a href="#viewer">the 3D viewer above</a>.
           </p>
 
           <h3 id="ports">Ports decide where a module goes</h3>
@@ -874,7 +1104,8 @@ move   = <b>(0, -290, -100)</b></code></pre>
                   <p>
                     The viewer above needed care with files too. Three.js looks in <code>parts/</code> first and
                     gets a 404 for everything that lives in <code>p/</code>, so this page ships an index of
-                    the 347 LDraw files it needs and asks for each one once, in the right place.
+                    the 347 LDraw part and primitive files (plus <code>LDConfig.ldr</code>) it needs and asks
+                    for each one once, in the right place.
                   </p>
                 </div>
               </div>
