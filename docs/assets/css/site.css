@@ -66,14 +66,20 @@ code {
 
 .masthead {
   border-top: 8px solid var(--hub);
-  padding: 56px 0 40px;
+  padding: 48px 0 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px 56px;
+  align-items: center;
 }
 
 .masthead h1 {
-  max-width: 20ch;
-  margin: 0 0 16px;
-  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
-  line-height: 1.05;
+  margin: 0 0 18px;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -84,12 +90,116 @@ code {
   font-size: 1.15rem;
 }
 
+.hero-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
 .masthead nav {
+  margin-top: 36px;
+  border-block: 1px solid var(--line);
+  padding-block: 14px;
+}
+
+.masthead nav,
+.divider nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
-  margin-top: 24px;
+  align-items: center;
+  gap: 10px 28px;
   font-weight: 650;
+}
+
+nav .primary {
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 9px 16px;
+  text-decoration: none;
+}
+
+nav .primary:hover {
+  background: var(--ink);
+}
+
+/* --- The story before the build log --- */
+
+.story > .wrap:first-child {
+  padding-top: 88px;
+}
+
+.story h3 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+
+.story .split {
+  gap: 12px 56px;
+}
+
+.kit {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.kit img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
+
+.kit strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.mistakes {
+  max-width: 860px;
+  margin: 24px 0 32px;
+  font-size: 1rem;
+}
+
+.mistakes td:first-child {
+  width: 44%;
+  font-weight: 650;
+}
+
+.tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 56px;
+  align-items: center;
+  padding: 28px 0;
+}
+
+.tool + .tool {
+  border-top: 1px solid var(--line);
+}
+
+.tool p {
+  margin-bottom: 0;
+}
+
+.divider {
+  margin-top: 104px;
+  background: var(--panel);
+  padding: 48px 0 44px;
+}
+
+.divider .text {
+  margin: 0 0 18px;
 }
 
 /* --- Shared by all stages --- */
@@ -128,6 +238,7 @@ h4 {
 
 .viewer {
   margin-block: 36px 12px;
+  scroll-margin-top: 215px; /* Jumping here keeps the heading and the invitation in view. */
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -626,7 +737,22 @@ footer p {
   margin: 0 0 10px;
 }
 
+@media (max-width: 800px) {
+  .hero,
+  .tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kit {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
+  .viewer {
+    scroll-margin-top: 310px;
+  }
+
   .explorer iframe {
     height: 930px;
   }
