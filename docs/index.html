@@ -153,8 +153,8 @@
         <div class="wrap">
           <h2 class="title">Take the rover for a spin</h2>
           <p class="text">
-            Drag to turn it, then pull the Build step slider back to 1 and put all 90 pieces together
-            yourself. The AI joined three ready-made modules to make it: a driving base, a lift and a
+            Drag to turn it, then press Start Building and put all 90 pieces together yourself, one step
+            at a time. The AI joined three ready-made modules to make it: a driving base, a lift and a
             color sensor. The green line means it passed: it follows the rules, nothing collides and it
             stays upright.
           </p>
@@ -173,7 +173,15 @@
               <img src="./assets/stage3/v3_render.png" alt="The finished rover from two sides" style="width: 100%" />
             </noscript>
           </div>
+          <div class="viewer-step" aria-live="polite">
+            <p><strong data-viewer="stepTitle">Finished robot</strong> <span data-viewer="stepNote"></span></p>
+            <ul data-viewer="newParts"></ul>
+          </div>
           <div class="viewer-controls">
+            <div class="viewer-buttons">
+              <button type="button" data-viewer="prev">Previous Step</button>
+              <button type="button" data-viewer="next">Next Step</button>
+            </div>
             <div class="scrubber">
               <label for="build-step">Build step</label>
               <input id="build-step" data-viewer="step" type="range" min="1" max="18" value="18" step="1" />
@@ -189,7 +197,10 @@
 
         <div class="wrap">
           <p class="hint">
-            Drag to turn the model. Click it first if you want to zoom by scrolling. One grid square is
+            Press Previous Step or Next Step, or use the left and right arrow keys after clicking the
+            model. New parts have a green outline, with a green tint where they sit behind something.
+            Match parts by shape, because the colors in your box may differ. Drag to turn the model.
+            Click it first if you want to zoom by scrolling. One grid square is
             4 studs (32&nbsp;mm). LDraw draws each cable in one fixed shape, so some hang below the
             floor here; real ones bend.
           </p>
@@ -258,9 +269,10 @@
             <div>
               <h3>The instructions need work</h3>
               <p>
-                The hard part was following the 3D view. Some steps don't make clear which way a part
-                faces or how two sections come together, and the person building with me had to guess
-                which connectors to use. Those steps need more detail.
+                The hard part was following the 3D view. Some steps didn't make clear which way a part
+                faces or how two sections came together, and the person building with me had to guess
+                which connectors to use. I've since changed <a href="#viewer">the viewer</a> to
+                outline the new parts in each step and list them.
               </p>
             </div>
           </div>
@@ -358,8 +370,8 @@
               <h3>Steps anyone can follow</h3>
               <p>
                 <a href="#real-build">Building the rover for real</a> showed that the robot works and its
-                instructions don't always. Next, the 3D viewer should point out the new parts in each
-                step, so it's clear what goes where.
+                instructions didn't always. The <a href="#viewer">3D viewer</a> now points out the new parts
+                in each step and lists them. The next build will show whether that is enough.
               </p>
               <p>
                 Then I'd like to open it up as a sandbox for classrooms and teams. FIRST LEGO League and
@@ -1388,7 +1400,7 @@ move   = <b>(0, -290, -100)</b></code></pre>
               <a href="#real-build">The real rover</a> drives and lifts, but nothing on it has been measured
               yet: how far it leans before it tips, how well the wheels grip, or how much the lift can carry.
             </li>
-            <li>The build steps don't always show which way a part faces or which connector to use.</li>
+            <li>The build steps now show their new parts, but nobody has built the rover from them yet.</li>
             <li>The gravity check treats joined parts as glued, so it says nothing about how strong the two-pin lift mount is.</li>
             <li>Cables need routing by hand. In the drawing, two of them still touch other parts.</li>
           </ul>

@@ -7,75 +7,338 @@
    "steps": [
     {
      "parts": 3,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 1,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "54696p01c01",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 1,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "54696p01c01",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 8,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 2
+      },
+      {
+       "id": "39370",
+       "color": "azure",
+       "count": 1
+      },
+      {
+       "id": "52629",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 8,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "39794",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 2
+      }
+     ],
+     "note": "The frame goes on top, away from the castor ball. Its front bar sticks out past the motors."
     },
     {
      "parts": 1,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "45601",
+       "color": "white",
+       "count": 1
+      }
+     ],
+     "note": "The large center button goes at the back, above the castor ball."
     },
     {
      "parts": 8,
-     "module": "DriveBase_2Wheel"
+     "module": "DriveBase_2Wheel",
+     "new": [
+      {
+       "id": "32062",
+       "color": "red",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "39367p01",
+       "color": "black",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": "ColorSensorMount"
+     "module": "ColorSensorMount",
+     "new": [
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 3
+      }
+     ]
     },
     {
      "parts": 9,
-     "module": "ColorSensorMount"
+     "module": "ColorSensorMount",
+     "new": [
+      {
+       "id": "37308c01",
+       "color": "white",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "48989",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 5,
-     "module": "ColorSensorMount"
+     "module": "ColorSensorMount",
+     "new": [
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "14720",
+       "color": "light gray",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 4,
-     "module": "ColorSensorMount"
+     "module": "ColorSensorMount",
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 2,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 11,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "54675c01",
+       "color": "white",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 6
+      },
+      {
+       "id": "40490",
+       "color": "black",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 6,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "64179",
+       "color": "black",
+       "count": 1
+      },
+      {
+       "id": "32054",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "32073",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "32270",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 4,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "23948",
+       "color": "yellow",
+       "count": 2
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 10,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "39793",
+       "color": "magenta",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 2
+      },
+      {
+       "id": "3749",
+       "color": "tan",
+       "count": 1
+      },
+      {
+       "id": "64781",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": "RackPinionLift"
+     "module": "RackPinionLift",
+     "new": [
+      {
+       "id": "64179",
+       "color": "black",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     }
    ],
    "status": {
@@ -91,35 +354,133 @@
    "steps": [
     {
      "parts": 3,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 1,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "54696p01c01",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 1,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "54696p01c01",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 8,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 2
+      },
+      {
+       "id": "39370",
+       "color": "azure",
+       "count": 1
+      },
+      {
+       "id": "52629",
+       "color": "white",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 8,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "39794",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 2
+      }
+     ],
+     "note": "The frame goes on top, away from the castor ball. Its front bar sticks out past the motors."
     },
     {
      "parts": 1,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "45601",
+       "color": "white",
+       "count": 1
+      }
+     ],
+     "note": "The large center button goes at the back, above the castor ball."
     },
     {
      "parts": 8,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32062",
+       "color": "red",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "39367p01",
+       "color": "black",
+       "count": 2
+      }
+     ]
     }
    ],
    "status": {
@@ -135,15 +496,61 @@
    "steps": [
     {
      "parts": 6,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 3
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 4,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32073",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "32270",
+       "color": "black",
+       "count": 1
+      },
+      {
+       "id": "32498",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     }
    ],
    "status": {
@@ -159,23 +566,123 @@
    "steps": [
     {
      "parts": 11,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "54675c01",
+       "color": "white",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 6
+      },
+      {
+       "id": "40490",
+       "color": "black",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 6,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "64179",
+       "color": "black",
+       "count": 1
+      },
+      {
+       "id": "32054",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "32073",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "32270",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 4,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "23948",
+       "color": "yellow",
+       "count": 2
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 10,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "39793",
+       "color": "magenta",
+       "count": 2
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 2
+      },
+      {
+       "id": "3749",
+       "color": "tan",
+       "count": 1
+      },
+      {
+       "id": "64781",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "64179",
+       "color": "black",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     }
    ],
    "status": {
@@ -191,15 +698,66 @@
    "steps": [
     {
      "parts": 9,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "37308c01",
+       "color": "white",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "48989",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 5,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "14720",
+       "color": "light gray",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 4,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 1
+      }
+     ]
     }
    ],
    "status": {
@@ -215,23 +773,153 @@
    "steps": [
     {
      "parts": 9,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "54675c01",
+       "color": "white",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 6
+      },
+      {
+       "id": "40490",
+       "color": "black",
+       "count": 2
+      }
+     ]
     },
     {
      "parts": 6,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "14720",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "32062",
+       "color": "red",
+       "count": 1
+      },
+      {
+       "id": "32270",
+       "color": "black",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 12,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "44294",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "46372",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "32526",
+       "color": "azure",
+       "count": 1
+      },
+      {
+       "id": "32271",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 10,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "44294",
+       "color": "yellow",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      },
+      {
+       "id": "46372",
+       "color": "light gray",
+       "count": 1
+      },
+      {
+       "id": "61332",
+       "color": "black",
+       "count": 4
+      },
+      {
+       "id": "32526",
+       "color": "azure",
+       "count": 1
+      },
+      {
+       "id": "32271",
+       "color": "yellow",
+       "count": 1
+      }
+     ]
     },
     {
      "parts": 3,
-     "module": null
+     "module": null,
+     "new": [
+      {
+       "id": "32316",
+       "color": "magenta",
+       "count": 1
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2
+      }
+     ]
     }
    ],
    "status": {
@@ -241,6 +929,39 @@
    }
   }
  ],
+ "names": {
+  "14720": "H-beam 5\u00d73",
+  "23948": "Axle 11",
+  "32054": "Long pin with stop",
+  "32062": "Axle 2",
+  "32073": "Axle 5",
+  "32270": "Gear, 12 teeth",
+  "32271": "Bent beam 3\u00d77",
+  "32316": "Beam 5",
+  "32498": "Gear, 36 teeth",
+  "32523": "Beam 3",
+  "32525": "Beam 11",
+  "32526": "Bent beam 3\u00d75",
+  "3713": "Bush",
+  "37308c01": "Color sensor",
+  "3749": "Axle pin",
+  "39367p01": "Wheel",
+  "39370": "Castor holder",
+  "39793": "Connector block 3\u00d73",
+  "39794": "Frame 11\u00d77",
+  "40490": "Beam 9",
+  "44294": "Axle 7",
+  "45601": "Hub",
+  "46372": "Gear, 28 teeth",
+  "48989": "Block 1\u00d73 with 4 pins",
+  "52629": "Castor ball",
+  "54675c01": "Large motor",
+  "54696p01c01": "Medium motor",
+  "61332": "Short pin",
+  "64179": "Frame 7\u00d75",
+  "64781": "Gear rack 1\u00d713",
+  "6558": "Long pin"
+ },
  "library": {
   "1-16chrd.dat": "p/1-16chrd.dat",
   "1-16cyli.dat": "p/1-16cyli.dat",
