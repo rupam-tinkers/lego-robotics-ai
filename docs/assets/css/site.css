@@ -418,6 +418,32 @@ figcaption {
   line-height: 1.5;
 }
 
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ink);
+}
+
+.story .photos-title {
+  margin-top: 48px;
+}
+
+/* Photos of the real build, in step order. */
+.photos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
+  margin: 32px 0 0;
+}
+
+.photos img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
 .crop img {
   aspect-ratio: 5 / 2;
   object-fit: cover;
@@ -745,6 +771,10 @@ footer p {
 
   .kit {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

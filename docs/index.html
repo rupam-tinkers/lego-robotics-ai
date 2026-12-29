@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Teaching AI agents to design real LEGO robots, without breaking the laws of physics</title>
-    <meta name="description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed and take it apart in 3D in your browser." />
+    <meta name="description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed, watch the real one drive and take it apart in 3D in your browser." />
     <meta property="og:title" content="Teaching AI agents to design real LEGO robots, without breaking the laws of physics" />
-    <meta property="og:description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed and take it apart in 3D in your browser." />
+    <meta property="og:description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed, watch the real one drive and take it apart in 3D in your browser." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rupam-tinkers.github.io/lego-robotics-ai/" />
     <meta property="og:image" content="https://rupam-tinkers.github.io/lego-robotics-ai/assets/stage3/v3_render.png" />
@@ -30,8 +30,8 @@
           <p class="text">
             This project combines LEGO Technic, a knowledge graph of one robotics kit and physics
             simulation, so an AI can design robots from the pieces that are actually in the box. Its
-            latest is a 90-piece rover. Spin it around in 3D and rebuild it step by step, right here
-            on the page.
+            latest is a 90-piece rover. Spin it around in 3D, rebuild it step by step, and
+            <a href="#real-build">watch the real one drive</a>.
           </p>
         </div>
         <a class="hero-shot" href="#viewer">
@@ -40,6 +40,7 @@
       </div>
       <nav class="wrap" aria-label="On this page">
         <a class="primary" href="#viewer">Try the 3D Robot</a>
+        <a href="#real-build">The Real Build</a>
         <a href="#why-lego-robotics">Why LEGO</a>
         <a href="#the-challenge">The Challenge</a>
         <a href="#ecosystem">The Tools</a>
@@ -195,6 +196,99 @@
         </div>
       </section>
 
+      <section class="story" id="real-build">
+        <div class="wrap">
+          <h2 class="title">Then we built it with real bricks</h2>
+          <p class="text">
+            The rover above now sits on my desk, built from a real SPIKE Prime kit with the 3D steps on
+            this page. It works. It drives, the lift goes up and down, and we found no problems with
+            the design itself.
+          </p>
+          <div class="split">
+            <figure>
+              <video controls playsinline preload="none" width="1280" height="720" poster="./assets/stage3/real_build_result/WorkingModel01_poster.webp" aria-label="The real rover backs up across a desk, then moves its lift up and down">
+                <source src="./assets/stage3/real_build_result/WorkingModel01.mp4" type="video/mp4" />
+                <a href="./assets/stage3/real_build_result/WorkingModel01.mp4">Watch the video of the real rover</a>
+              </video>
+              <figcaption>Five seconds on the desk. The rover backs up, then runs its lift. The program on the screen behind it is written in LEGO's SPIKE app.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/09_finished_rover_right_side.webp"><img src="./assets/stage3/real_build_result/09_finished_rover_right_side.webp" width="1280" height="720" loading="lazy" alt="The finished rover from the side: lift on the left, yellow and white hub in the middle, blue wheel and color sensor on the right" /></a>
+              <figcaption>The finished rover, with real cables. The lift is on the left and the color sensor on the right.</figcaption>
+            </figure>
+          </div>
+          <h3 class="photos-title">The real rover next to its 3D model</h3>
+          <p class="text">
+            In each picture the real rover is on the left, held up in front of the 3D model on my
+            screen. The driving base, the lift and the color sensor are all there. A few pieces are a
+            different color, and real cables bend where the drawn ones can't.
+          </p>
+          <p class="text">
+            <strong>One difference we missed:</strong> the magenta frame, with the hub and lift on it,
+            sits two studs further back than in the model. It wasn't make or break. The rover kept its
+            balance and everything worked, so we let it be for this first iteration. I've since fixed
+            it on the robot, but the photos and video here show it as first built.
+          </p>
+          <div class="split">
+            <figure>
+              <a href="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp"><img src="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the side with the lift on the left" /></a>
+              <figcaption>From the right side.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/15_real_vs_model_left_side.webp"><img src="./assets/stage3/real_build_result/15_real_vs_model_left_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the other side with the lift on the right" /></a>
+              <figcaption>From the left side.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/14_real_vs_model_from_lift_end.webp"><img src="./assets/stage3/real_build_result/14_real_vs_model_from_lift_end.webp" width="1280" height="720" loading="lazy" alt="The real rover and its 3D model, both turned so the lift is closest" /></a>
+              <figcaption>From the lift end.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/16_real_vs_model_from_sensor_end.webp"><img src="./assets/stage3/real_build_result/16_real_vs_model_from_sensor_end.webp" width="1280" height="720" loading="lazy" alt="The real rover and its 3D model, both turned so the color sensor is closest" /></a>
+              <figcaption>From the color sensor end.</figcaption>
+            </figure>
+          </div>
+          <div class="split">
+            <div>
+              <h3>A good first robot</h3>
+              <p>
+                It won't win a competition, but the AI never knew what it was building for. I didn't
+                tell it which challenge the robot should take on. As a first design, I call it a success.
+              </p>
+            </div>
+            <div>
+              <h3>The instructions need work</h3>
+              <p>
+                The hard part was following the 3D view. Some steps don't make clear which way a part
+                faces or how two sections come together, and the person building with me had to guess
+                which connectors to use. Those steps need more detail.
+              </p>
+            </div>
+          </div>
+          <div class="photos">
+            <figure>
+              <a href="./assets/stage3/real_build_result/01_step01_center_beam_with_blue_pins.webp"><img src="./assets/stage3/real_build_result/01_step01_center_beam_with_blue_pins.webp" width="720" height="1280" loading="lazy" alt="A long magenta beam with two blue pins through it" /></a>
+              <figcaption><strong>Step 1.</strong> One beam and two pins.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/02_step04_drive_motors_and_caster_underside.webp"><img src="./assets/stage3/real_build_result/02_step04_drive_motors_and_caster_underside.webp" width="720" height="1280" loading="lazy" alt="Two motors either side of the beam, with a white ball castor behind them" /></a>
+              <figcaption><strong>Step 4.</strong> Both drive motors and the ball castor.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/03_step06_frame_first_fitted_on_underside.webp"><img src="./assets/stage3/real_build_result/03_step06_frame_first_fitted_on_underside.webp" width="720" height="1280" loading="lazy" alt="The magenta frame lying on the same side as the castor ball" /></a>
+              <figcaption><strong>Step 6, first try.</strong> The frame went on the underside.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/04_step06_frame_refitted_on_top.webp"><img src="./assets/stage3/real_build_result/04_step06_frame_refitted_on_top.webp" width="720" height="1280" loading="lazy" alt="The magenta frame on the opposite side from the castor ball" /></a>
+              <figcaption><strong>Step 6, second try.</strong> The frame is on top, but two studs too far back.</figcaption>
+            </figure>
+            <figure>
+              <a href="./assets/stage3/real_build_result/07_step12_color_sensor_attached_underside.webp"><img src="./assets/stage3/real_build_result/07_step12_color_sensor_attached_underside.webp" width="720" height="1280" loading="lazy" alt="The rover from below, with both wheels on and the color sensor at the front" /></a>
+              <figcaption><strong>Step 12.</strong> Wheels and color sensor on, seen from below.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section class="story" id="ecosystem">
         <div class="wrap">
           <h2 class="title">Standing on shoulders, not reinventing the wheel</h2>
@@ -261,10 +355,11 @@
           <h2 class="title">What's next: from designing the robot to giving it a brain</h2>
           <div class="split">
             <div>
-              <h3>From the screen to real bricks</h3>
+              <h3>Steps anyone can follow</h3>
               <p>
-                So far the rover lives on a screen. Next comes building it from a real kit, finding out
-                what the checks missed and teaching them.
+                <a href="#real-build">Building the rover for real</a> showed that the robot works and its
+                instructions don't always. Next, the 3D viewer should point out the new parts in each
+                step, so it's clear what goes where.
               </p>
               <p>
                 Then I'd like to open it up as a sandbox for classrooms and teams. FIRST LEGO League and
@@ -1067,7 +1162,8 @@ move   = <b>(0, -290, -100)</b></code></pre>
                   </p>
                   <p>
                     v3 drives too, after a small hop as it settles. Its lift proves nothing here, because
-                    SimStudio has no rack-and-pinion and the carriage slides loose.
+                    SimStudio has no rack-and-pinion and the carriage slides loose. On
+                    <a href="#real-build">the real rover</a>, the lift works.
                   </p>
                 </div>
                 <div class="split">
@@ -1288,7 +1384,11 @@ move   = <b>(0, -290, -100)</b></code></pre>
 
           <h3 id="open">Still open</h3>
           <ul class="text">
-            <li>Nobody has built this robot with real bricks yet.</li>
+            <li>
+              <a href="#real-build">The real rover</a> drives and lifts, but nothing on it has been measured
+              yet: how far it leans before it tips, how well the wheels grip, or how much the lift can carry.
+            </li>
+            <li>The build steps don't always show which way a part faces or which connector to use.</li>
             <li>The gravity check treats joined parts as glued, so it says nothing about how strong the two-pin lift mount is.</li>
             <li>Cables need routing by hand. In the drawing, two of them still touch other parts.</li>
           </ul>

@@ -7,7 +7,7 @@ Reads the sibling checkouts and ~/.ldraw (or $LDRAW_DIR) and writes only to docs
 * ldraw/          LDConfig.ldr, the LDraw licence files, and every part, subpart and primitive the
                   models use, with lowercase paths (GitHub Pages is case-sensitive)
 * models/         the final rover, the five sub-assemblies, and manifest.json for the viewer
-* stage3/         the Blender and SimStudio pictures
+* stage3/         the Blender and SimStudio pictures (real_build_result/ is left alone)
 
 manifest.json holds the library file index, and each model's part count, step names and check
 results. The results are not typed in by hand: the rover's come from its saved report, the
@@ -139,8 +139,10 @@ def main() -> None:
     manifest = {"models": models, "library": files}
     (ASSETS / "models" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
-    shutil.rmtree(ASSETS / "stage3", ignore_errors=True)
-    (ASSETS / "stage3").mkdir(parents=True)
+    # Only the pictures themselves: stage3/real_build_result/ holds photos added by hand.
+    (ASSETS / "stage3").mkdir(parents=True, exist_ok=True)
+    for old in (ASSETS / "stage3").glob("*.png"):
+        old.unlink()
     pictures = sorted(DEMO.glob("*.png"))
     for picture in pictures:
         shutil.copyfile(picture, ASSETS / "stage3" / picture.name)
