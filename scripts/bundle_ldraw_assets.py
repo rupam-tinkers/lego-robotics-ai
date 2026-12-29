@@ -9,8 +9,8 @@ Reads the sibling checkouts and ~/.ldraw (or $LDRAW_DIR) and writes only to docs
 * models/         the final rover, the five sub-assemblies, and manifest.json for the viewer
 * stage3/         the Blender and SimStudio pictures (real_build_result/ is left alone)
 
-manifest.json holds the library file index, and each model's part count, step names and check
-results. The results are not typed in by hand: the rover's come from its saved report, the
+manifest.json holds the library file index, short part names, and each model's part count, check
+results and steps with the parts they add. The results are not typed in by hand: the rover's come from its saved report, the
 sub-assemblies' from running lego-kg-mcp's assemble_and_collide on each of them.
 """
 
@@ -21,6 +21,7 @@ import re
 import shutil
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,32 @@ MODULES = WORKSPACE / "lego-subassemblies-ldr"
 ASSETS = ROOT / "docs" / "assets"
 
 ROVER = "competition_rover_v3"
+
+# Plain names for parts whose LDraw title doesn't help a builder pick them out of the box.
+PLAIN_NAMES = {
+    "Pin with Friction Type 2": "Short pin",
+    "Pin Long with Friction and Slot": "Long pin",
+    "Pin Long with Stop Bush": "Long pin with stop",
+    "Bush with Two Flanges": "Bush",
+    "Axle 2 Notched": "Axle 2",
+    "Axle Pin": "Axle pin",
+    "Colour Sensor": "Color sensor",
+    "Large Angular Motor": "Large motor",
+    "Medium Angular Motor": "Medium motor",
+    "6 Port Hub": "Hub",
+    "Ball 19mm for Ball Castor": "Castor ball",
+    "Beam 5×3 H-shaped": "H-beam 5×3",
+    "Beam 5×3 H-shaped with Ball Socket": "Castor holder",
+    "Cross Block 1×3 (Pin/Pin/Pin) with 4 Pins": "Block 1×3 with 4 pins",
+    "Wheel 14×48 with 4 Spokes": "Wheel",
+}
+PLAIN_COLORS = {"light bluish grey": "light gray", "dark bluish grey": "dark gray", "medium azure": "azure"}
+
+# Shown with a module's step (counted from 1). Both steps went wrong when the rover was first built.
+NOTES = {
+    ("DriveBase_2Wheel", 6): "The frame goes on top, away from the castor ball. Its front bar sticks out past the motors.",
+    ("DriveBase_2Wheel", 7): "The large center button goes at the back, above the castor ball.",
+}
 
 
 def references(text: str) -> list[str]:
@@ -80,17 +107,46 @@ def copy_library(models: list[Path]) -> dict[str, str]:
     return dict(sorted(files.items()))
 
 
-def steps(text: str) -> list[dict]:
-    """Parts and module name of every building step. Empty steps are dropped, as LDrawLoader does."""
-    found, module, count = [], None, 0
+def color_names() -> dict[str, str]:
+    """LDraw color code -> name, from LDConfig.ldr."""
+    found = re.findall(r"^0 !COLOUR (\S+)\s+CODE\s+(\d+)", (LDRAW / "LDConfig.ldr").read_text(encoding="utf-8"), re.M)
+    names = {code: name.replace("_", " ").lower() for name, code in found}
+    return {code: PLAIN_COLORS.get(name, name) for code, name in names.items()}
+
+
+def part_name(reference: str, files: dict[str, str]) -> str:
+    """A part's LDraw title, shortened: "Technic Beam  5" -> "Beam 5"."""
+    title = (ASSETS / "ldraw" / files[reference]).read_text(encoding="utf-8", errors="replace").splitlines()[0]
+    name = re.sub(r"\s+", " ", title.removeprefix("0")).strip()
+    name = re.sub(r"^(Technic|Electric Powered Up) ", "", name)
+    name = re.sub(r" with (Integral Medium Azure Tyre|Coiled Cable|Medium Azure Back.*|Yellow Bottom.*"
+                  r"|\d+ Perpendicular Holes|Pegholes and Axleholes)$", "", name)
+    name = re.sub(r"(\d) x (\d)", r"\1×\2", name)
+    name = PLAIN_NAMES.get(name, name)
+    name = re.sub(r"^Beam (\S+) with Open Center.*", r"Frame \1", name)
+    name = re.sub(r"^Beam (\S+) (?:Liftarm )?Bent.*", r"Bent beam \1", name)
+    name = re.sub(r"^Gear (\d+) Tooth.*", r"Gear, \1 teeth", name)
+    return name.replace("Gear Rack", "Gear rack").replace("Connector Block", "Connector block")
+
+
+def steps(name: str, text: str, colors: dict[str, str]) -> list[dict]:
+    """Module name and parts of every building step. Empty steps are dropped, as LDrawLoader does."""
+    found, module, added = [], None, Counter()
+    number = Counter()
     for line in [*text.splitlines(), "0 STEP"]:
         if match := re.match(r"0 // Module: (.+)", line):
             module = match[1].strip()
         elif line.startswith("1 "):
-            count += 1
-        elif line.strip() == "0 STEP" and count:
-            found.append({"parts": count, "module": module})
-            count = 0
+            added[references(line)[0].removesuffix(".dat"), colors[line.split()[1]]] += 1
+        elif line.strip() == "0 STEP" and added:
+            owner = module or name
+            number[owner] += 1
+            step = {"parts": added.total(), "module": module,
+                    "new": [{"id": part, "color": color, "count": count} for (part, color), count in added.items()]}
+            if note := NOTES.get((owner, number[owner])):
+                step["note"] = note
+            found.append(step)
+            added = Counter()
     return found
 
 
@@ -131,12 +187,16 @@ def main() -> None:
     shutil.rmtree(ASSETS / "models", ignore_errors=True)
     (ASSETS / "models").mkdir(parents=True)
     models = []
+    colors = color_names()
     for name, source in sources.items():
         shutil.copyfile(source, ASSETS / "models" / source.name)
-        building = steps(source.read_text())
+        building = steps(name, source.read_text(), colors)
         models.append({"name": name, "file": source.name, "parts": sum(s["parts"] for s in building),
                        "steps": building, "status": status(checks[name])})
-    manifest = {"models": models, "library": files}
+    used = sorted({part["id"] for model in models for step in model["steps"] for part in step["new"]})
+    if unpictured := [part for part in used if not (ASSETS / "parts" / f"{part}.webp").exists()]:
+        sys.exit(f"No picture in docs/assets/parts/ for: {', '.join(unpictured)}. Run build_kg_explorer.py first.")
+    manifest = {"models": models, "names": {part: part_name(f"{part}.dat", files) for part in used}, "library": files}
     (ASSETS / "models" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
     # Only the pictures themselves: stage3/real_build_result/ holds photos added by hand.

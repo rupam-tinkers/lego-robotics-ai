@@ -374,6 +374,67 @@ h4 {
   cursor: pointer;
 }
 
+/* What this step adds, like the parts box in a printed instruction. */
+.viewer-step {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 164px; /* Keeps the page still while stepping. */
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 12px 16px;
+}
+
+.viewer-step p {
+  margin: 0;
+}
+
+.viewer-step strong {
+  margin-right: 0.4em;
+}
+
+.viewer-step ul {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.viewer-step li {
+  flex: 0 0 136px;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 2px 6px;
+  align-items: center;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 6px 8px;
+  font-size: 0.76rem;
+  line-height: 1.3;
+}
+
+.viewer-step li b {
+  font-size: 1.05rem;
+}
+
+.viewer-step li img {
+  width: 68px;
+  height: 51px;
+  object-fit: contain;
+  justify-self: end;
+}
+
+.viewer-step li span {
+  grid-column: 1 / -1;
+}
+
+.viewer button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 .viewer-buttons {
   display: flex;
   flex-wrap: wrap;
@@ -780,7 +841,15 @@ footer p {
 
 @media (max-width: 640px) {
   .viewer {
+    display: flex;
+    flex-direction: column;
     scroll-margin-top: 310px;
+  }
+
+  /* Below the buttons, so a longer note doesn't push them around. */
+  .viewer-step {
+    order: 1;
+    min-height: 215px;
   }
 
   .explorer iframe {
