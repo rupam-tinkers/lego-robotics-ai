@@ -161,6 +161,8 @@ async def check_modules(names: list[str]) -> dict[str, dict]:
     with tempfile.TemporaryDirectory() as scratch:
         server.OUTPUT_DIR = Path(scratch)
         async with Client(server.mcp) as client:
+            # The modules are made from SPIKE Prime parts. The server assumes no set by itself.
+            await client.call_tool("load_inventory", {"mode": "single_kit", "kit_ids": ["45678-1"]})
             for name in names:
                 request = {"base_module": name, "attachments": [], "output_filename": f"{name}.ldr",
                            "run_gravity_check": False}
