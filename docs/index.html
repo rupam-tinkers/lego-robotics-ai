@@ -212,8 +212,8 @@
           <h2 class="title">Then we built it with real bricks</h2>
           <p class="text">
             The rover above now sits on my desk, built from a real SPIKE Prime kit with the 3D steps on
-            this page. It works. It drives, the lift goes up and down, and we found no problems with
-            the design itself.
+            this page. It works. It drives and the lift goes up and down, but the lift isn't ready for
+            real tasks yet.
           </p>
           <div class="split">
             <figure>
@@ -273,6 +273,23 @@
                 faces or how two sections came together, and the person building with me had to guess
                 which connectors to use. I've since changed <a href="#viewer">the viewer</a> to
                 outline the new parts in each step and list them.
+              </p>
+            </div>
+          </div>
+          <div class="split">
+            <div>
+              <h3>The lift needs a better frame</h3>
+              <p>
+                It moves without wobbling, but nothing stops the motor at the top or bottom. Turn it too far
+                and it pulls the lift apart. If you build this one, start with the lift halfway up
+                and turn the motor no more than about 120° either way. It hits the frame at about 150°.
+              </p>
+            </div>
+            <div>
+              <h3>Watch the weight at the back</h3>
+              <p>
+                The robot never felt like tipping. But the lift hangs over the single ball at the back, so a
+                load that sits off to one side could tip it over. The checks don't test the robot with a load yet.
               </p>
             </div>
           </div>
@@ -1397,10 +1414,14 @@ move   = <b>(0, -290, -100)</b></code></pre>
           <h3 id="open">Still open</h3>
           <ul class="text">
             <li>
-              <a href="#real-build">The real rover</a> drives and lifts, but nothing on it has been measured
-              yet: how far it leans before it tips, how well the wheels grip, or how much the lift can carry.
+              <a href="#real-build">The real rover</a> drives and lifts, and it felt steady, but nothing on it
+              has been measured: how far it leans before it tips, or how much the lift can carry.
             </li>
             <li>The build steps now show their new parts, but nobody has built the rover from them yet.</li>
+            <li>
+              Nothing checks the lift while it moves. Its motor has room for only about 305° of rotation, and
+              turning it further pulls the lift apart.
+            </li>
             <li>The gravity check treats joined parts as glued, so it says nothing about how strong the two-pin lift mount is.</li>
             <li>Cables need routing by hand. In the drawing, two of them still touch other parts.</li>
           </ul>
