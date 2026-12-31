@@ -48,6 +48,38 @@ body > center {
   font-size: 0.86rem;
 }
 
+#kg-header > a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+#kg-header nav {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+#kg-header nav a {
+  color: var(--ink);
+  padding: 7px 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+#kg-header nav a:hover {
+  text-decoration: underline;
+}
+
+#kg-header nav a[aria-current] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.kg-embedded .kg-site {
+  display: none !important;
+}
+
 html button {
   border: 1px solid var(--line);
   border-radius: 8px;

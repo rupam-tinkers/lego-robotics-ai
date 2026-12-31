@@ -26,7 +26,7 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
-from build_kg_explorer import read_parts, render_pictures
+from build_kg_explorer import name_pictures, render_pictures
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
@@ -271,16 +271,15 @@ def main() -> None:
         models.append({"name": name, "file": source.name, "parts": sum(s["parts"] for s in building),
                        "steps": building, "status": status(checks[name]) | {"held_by_base": name in HELD_BY_BASE},
                        "on_wheels": name in ON_WHEELS} | ({"program": f"{name}.py"} if name in programs else {}))
-    # The explorer has one picture per part, in its SPIKE Prime color. Other colors get their own.
-    explorer = {part["ldraw"]: str(part["color"]) for part in read_parts()}
     codes = {name: code for code, name in colors.items()}
-    pictures = {}
-    for part in (part for model in models for step in model["steps"] for part in step["new"]):
-        code = codes[part["color"]]
-        part["picture"] = part["id"] if explorer.get(part["id"]) == code else f"{part['id']}-{code}"
-        pictures[part["picture"]] = {"ldraw": part["id"], "color": code, "picture": part["picture"]}
-    asyncio.run(render_pictures(list(pictures.values())))
-    used = sorted({part["ldraw"] for part in pictures.values()})
+    entries = [part for model in models for step in model["steps"] for part in step["new"]]
+    used_colors = sorted({(part["id"], codes[part["color"]]) for part in entries})
+    pictures = name_pictures([{"ldraw": part, "color": code} for part, code in used_colors])
+    asyncio.run(render_pictures(pictures))
+    picture_of = {(part["ldraw"], part["color"]): part["picture"] for part in pictures}
+    for part in entries:
+        part["picture"] = picture_of[part["id"], codes[part["color"]]]
+    used = sorted({part for part, _ in used_colors})
     names = {part: part_name(f"{part}.dat", files) for part in used}
     manifest = {"sets": SETS, "models": models, "names": names, "library": files}
     (ASSETS / "models" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
