@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Teaching AI agents to design real LEGO robots, without breaking the laws of physics</title>
-    <meta name="description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed, watch the real one drive and take it apart in 3D in your browser." />
-    <meta property="og:title" content="Teaching AI agents to design real LEGO robots, without breaking the laws of physics" />
-    <meta property="og:description" content="An AI agent, a map of one LEGO robotics kit and a physics simulator. Meet the 90-piece rover they designed, watch the real one drive and take it apart in 3D in your browser." />
+    <title>LEGO robots designed by AI, for the set you have</title>
+    <meta name="description" content="Pick your LEGO robotics set, SPIKE Prime or MINDSTORMS EV3, and build a robot that an AI designed from its parts: 3D steps, parts list and starter program." />
+    <meta property="og:title" content="LEGO robots designed by AI, for the set you have" />
+    <meta property="og:description" content="Pick your LEGO robotics set, SPIKE Prime or MINDSTORMS EV3, and build a robot that an AI designed from its parts: 3D steps, parts list and starter program." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rupam-tinkers.github.io/lego-robotics-ai/" />
     <meta property="og:image" content="https://rupam-tinkers.github.io/lego-robotics-ai/assets/stage3/v3_render.png" />
@@ -20,161 +20,95 @@
         }
       }
     </script>
+    <script>
+      // The story and the build log used to be on this page. Old links still find their section.
+      const moved = {
+        "story.html": ["why-lego-robotics", "the-challenge", "real-build", "ecosystem", "whats-next"],
+        "build-log.html": ["build-log", "stage-1", "semantics", "explorer", "kg-explorer", "gearbox", "stage-2", "repair", "rules", "takeaway", "stage-3", "ports", "checks", "parts", "open"],
+      };
+      for (const [page, ids] of Object.entries(moved))
+        if (ids.includes(location.hash.slice(1))) location.replace(`./${page}${location.hash}`);
+    </script>
+    <script type="module" src="./assets/js/robots.js"></script>
     <script type="module" src="./assets/js/ldraw_viewer.js" onerror="document.querySelector('[data-viewer=message]').textContent = 'The 3D viewer could not be loaded. Check your connection and reload the page.'"></script>
   </head>
   <body>
-    <header class="masthead">
-      <div class="wrap hero">
-        <div>
-          <h1>Teaching AI agents to design real LEGO robots, without breaking the laws of physics</h1>
-          <p class="text">
-            This project combines LEGO Technic, a knowledge graph of one robotics kit and physics
-            simulation, so an AI can design robots from the pieces that are actually in the box. Its
-            latest is a 90-piece rover. Spin it around in 3D, rebuild it step by step, and
-            <a href="#real-build">watch the real one drive</a>.
-          </p>
-        </div>
-        <a class="hero-shot" href="#viewer">
-          <img src="./assets/rover.webp" width="590" height="490" alt="The rover: a yellow and white hub on two wheels, with a motorized lift at the back and a color sensor at the front" />
-        </a>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="./index.html">LEGO Robotics AI</a>
+        <nav aria-label="Site">
+          <a href="./index.html" aria-current="page">Robots</a>
+          <a href="./story.html">The Story</a>
+          <a href="./build-log.html">Build Log</a>
+          <a href="./assets/kg_explorer.html">Parts Map</a>
+        </nav>
       </div>
-      <nav class="wrap" aria-label="On this page">
-        <a class="primary" href="#viewer">Try the 3D Robot</a>
-        <a href="#real-build">The Real Build</a>
-        <a href="#why-lego-robotics">Why LEGO</a>
-        <a href="#the-challenge">The Challenge</a>
-        <a href="#ecosystem">The Tools</a>
-        <a href="#whats-next">What's Next</a>
-        <a href="#build-log">Technical Deep Dive</a>
-      </nav>
     </header>
 
     <main>
-      <section class="story" id="why-lego-robotics">
+      <section class="pick">
         <div class="wrap">
-          <h2 class="title">Why LEGO robotics?</h2>
+          <h1>LEGO robots designed by AI, for the set you have</h1>
           <p class="text">
-            Most people know LEGO as bricks you stack. LEGO Technic works differently. You join beams
-            full of holes with pins, run axles through them, and add gears, motors and sensors. What
-            you end up with is a machine, and it has to work like one.
+            Each robot uses only parts that are in one box, and passed checks for collisions and balance.
+            Pick your set to see its robot, its parts and a starter program.
           </p>
-          <ul class="kit">
-            <li>
-              <img src="./assets/parts/32316.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Beams</strong> The skeleton
-            </li>
-            <li>
-              <img src="./assets/parts/6558.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Pins</strong> Hold beams together
-            </li>
-            <li>
-              <img src="./assets/parts/3705.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Axles</strong> Carry the turning
-            </li>
-            <li>
-              <img src="./assets/parts/32498.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Gears</strong> Trade speed for strength
-            </li>
-            <li>
-              <img src="./assets/parts/54696p01c01.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Motors</strong> The muscle
-            </li>
-            <li>
-              <img src="./assets/parts/37308c01.webp" width="480" height="360" loading="lazy" alt="" />
-              <strong>Sensors</strong> The eyes
-            </li>
-          </ul>
-          <div class="text">
-            <p>
-              Kits such as LEGO MINDSTORMS EV3 and LEGO Education SPIKE Prime put these parts in the
-              hands of students around the world, who build and program robots for competitions like
-              <a href="https://www.firstlegoleague.org/">FIRST LEGO League</a> and the
-              <a href="https://wro-association.org/">World Robot Olympiad</a>. Engineers reach for Technic
-              too, because it's a <a href="https://makezine.com/article/home/fun-games/blockheads/">quick and cheap way to try out a mechanism</a>.
-              LEGO no longer sells either kit, but teams still compete with them, and
-              <a href="https://education.lego.com/en-us/spike-update-2026/">SPIKE Prime's app is supported until 2031</a>.
-            </p>
-            <p>
-              AI hasn't caught up with this kind of building. It can write code and paint pictures, and
-              researchers have taught it to design <a href="https://arxiv.org/abs/2505.05469">brick models that stand up</a>.
-              But an AI agent that can design a working robot, with motors, gears and sensors, from the
-              parts in one box is still very hard to find. This project is an attempt at one.
-            </p>
-          </div>
+          <fieldset class="sets">
+            <legend>Which set do you have?</legend>
+            <label>
+              <input type="radio" name="set" value="spike" checked />
+              <img src="./assets/rover.webp" width="590" height="490" alt="" />
+              <span><strong>SPIKE Prime</strong> Set 45678</span>
+              <em class="built">Built with real bricks</em>
+            </label>
+            <label>
+              <input type="radio" name="set" value="ev3" />
+              <img src="./assets/ev3_rover.webp" width="590" height="490" alt="" />
+              <span><strong>MINDSTORMS EV3</strong> Set 31313</span>
+              <em>New, not built yet</em>
+            </label>
+          </fieldset>
         </div>
       </section>
 
-      <section class="story" id="the-challenge">
+      <section class="robot" id="robot">
         <div class="wrap">
-          <h2 class="title">Why AI struggles to build physical machines, and how knowledge graphs and rules help</h2>
-          <p class="text">
-            A language model predicts which words are likely to come next. That makes it a good writer,
-            but it has never held a gear. Left alone, it makes mistakes like these:
-          </p>
-          <table class="mistakes">
-            <thead>
-              <tr><th scope="col">What the AI does</th><th scope="col">What you find out at the table</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Picks a gear that isn't in the box</td><td>You get to that step and there is no such piece.</td></tr>
-              <tr><td>Puts two gears at the wrong distance</td><td>Too close and the teeth grind. Too far and they miss.</td></tr>
-              <tr><td>Holds a motor with a single pin</td><td>The motor twists itself loose.</td></tr>
-              <tr><td>Forgets the hub has only six ports</td><td>The seventh motor or sensor has nowhere to plug in.</td></tr>
-            </tbody>
-          </table>
-          <p class="text">Two things change that.</p>
-          <div class="split">
-            <div>
-              <h3>The Parts Brain</h3>
-              <p>
-                An exact map of the box: 94 kinds of part, 524 pieces, what each one does and what it
-                can connect to. The AI looks parts up instead of guessing. Engineers call this a
-                knowledge graph, and you can <a href="#explorer">click through this one</a>.
-              </p>
-            </div>
-            <div>
-              <h3>The Physics &amp; Rulebook Firewall</h3>
-              <p>
-                Think of a patient engineering mentor. It checks every design, and when something can't
-                work, it says why, so the AI can fix it. The rules are written in a language called
-                SHACL. Separate physics checks look for parts that collide and robots that tip over.
-              </p>
-            </div>
+          <div data-set="spike">
+            <h2 class="title">SPIKE Prime Rover</h2>
+            <p class="text">
+              Two driving wheels, a color sensor at the front and a motorized lift at the back. We built this
+              one, and it drives and lifts. Start with the lift halfway up: turned too far, its motor pulls it apart.
+            </p>
           </div>
-          <p class="text">
-            To test it, I asked for a robot with all four mistakes built in. The rulebook found 12
-            problems. With those messages and a nudge from me, the AI's next design had none.
-            <a href="#repair">See both designs side by side</a>.
-          </p>
-        </div>
-      </section>
+          <div data-set="ev3" hidden>
+            <h2 class="title">EV3 Rover</h2>
+            <p class="text">
+              Two driving wheels, a color sensor at the front and an arm with two hooks at the back. It passed
+              every check on the computer, but nobody has built it yet. The model has no cables, so you'll
+              need to find a route for them.
+            </p>
+          </div>
 
-      <section class="story" id="try-it">
-        <div class="wrap">
-          <h2 class="title">Take the rover for a spin</h2>
-          <p class="text">
-            Drag to turn it, then press Start Building and put all 90 pieces together yourself, one step
-            at a time. The AI joined three ready-made modules to make it: a driving base, a lift and a
-            color sensor. The green line means it passed: it follows the rules, nothing collides and it
-            stays upright.
-          </p>
-        </div>
+          <div class="tabs" role="tablist" aria-label="About this robot">
+            <button type="button" role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true">Build in 3D</button>
+            <button type="button" role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false" tabindex="-1">Parts List</button>
+            <button type="button" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="false" tabindex="-1">Program</button>
+            <button type="button" role="tab" id="tab-photos" aria-controls="panel-photos" aria-selected="false" tabindex="-1">Real Build</button>
+          </div>
 
-        <section class="wide viewer" id="viewer" aria-label="Interactive 3D viewer">
+          <div role="tabpanel" id="panel-build" aria-labelledby="tab-build">
+        <section class="viewer" id="viewer" aria-label="Interactive 3D viewer">
           <div class="viewer-models" data-viewer="models" role="group" aria-label="Model"></div>
           <div class="viewer-stage" data-viewer="stage">
             <div class="telemetry">
-              <span data-viewer="parts">90 parts</span>
-              <span data-viewer="stepCount">Step 18 / 18</span>
-              <span><span data-viewer="checks"></span><span data-viewer="scope" hidden> (complete model)</span></span>
+              <span data-viewer="parts"></span>
+              <span data-viewer="stepCount"></span>
+              <span data-viewer="checks"></span>
             </div>
             <p class="viewer-message" data-viewer="message">Loading the 3D viewer…</p>
-            <noscript>
-              <img src="./assets/stage3/v3_render.png" alt="The finished rover from two sides" style="width: 100%" />
-            </noscript>
           </div>
           <div class="viewer-step" aria-live="polite">
-            <p><strong data-viewer="stepTitle">Finished robot</strong> <span data-viewer="stepNote"></span></p>
+            <p><strong data-viewer="stepTitle"></strong> <span data-viewer="stepNote"></span></p>
             <ul data-viewer="newParts"></ul>
           </div>
           <div class="viewer-controls">
@@ -194,1239 +128,81 @@
             </div>
           </div>
         </section>
-
-        <div class="wrap">
-          <p class="hint">
-            Press Previous Step or Next Step, or use the left and right arrow keys after clicking the
-            model. New parts have a green outline, with a green tint where they sit behind something.
-            Match parts by shape, because the colors in your box may differ. Drag to turn the model.
-            Click it first if you want to zoom by scrolling. One grid square is
-            4 studs (32&nbsp;mm). LDraw draws each cable in one fixed shape, so some hang below the
-            floor here; real ones bend.
-          </p>
-        </div>
-      </section>
-
-      <section class="story" id="real-build">
-        <div class="wrap">
-          <h2 class="title">Then we built it with real bricks</h2>
-          <p class="text">
-            The rover above now sits on my desk, built from a real SPIKE Prime kit with the 3D steps on
-            this page. It works. It drives and the lift goes up and down, but the lift isn't ready for
-            real tasks yet.
-          </p>
-          <div class="split">
-            <figure>
-              <video controls playsinline preload="none" width="1280" height="720" poster="./assets/stage3/real_build_result/WorkingModel01_poster.webp" aria-label="The real rover backs up across a desk, then moves its lift up and down">
-                <source src="./assets/stage3/real_build_result/WorkingModel01.mp4" type="video/mp4" />
-                <a href="./assets/stage3/real_build_result/WorkingModel01.mp4">Watch the video of the real rover</a>
-              </video>
-              <figcaption>Five seconds on the desk. The rover backs up, then runs its lift. The program on the screen behind it is written in LEGO's SPIKE app.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/09_finished_rover_right_side.webp"><img src="./assets/stage3/real_build_result/09_finished_rover_right_side.webp" width="1280" height="720" loading="lazy" alt="The finished rover from the side: lift on the left, yellow and white hub in the middle, blue wheel and color sensor on the right" /></a>
-              <figcaption>The finished rover, with real cables. The lift is on the left and the color sensor on the right.</figcaption>
-            </figure>
-          </div>
-          <h3 class="photos-title">The real rover next to its 3D model</h3>
-          <p class="text">
-            In each picture the real rover is on the left, held up in front of the 3D model on my
-            screen. The driving base, the lift and the color sensor are all there. A few pieces are a
-            different color, and real cables bend where the drawn ones can't.
-          </p>
-          <p class="text">
-            <strong>One difference we missed:</strong> the magenta frame, with the hub and lift on it,
-            sits two studs further back than in the model. It wasn't make or break. The rover kept its
-            balance and everything worked, so we let it be for this first iteration. I've since fixed
-            it on the robot, but the photos and video here show it as first built.
-          </p>
-          <div class="split">
-            <figure>
-              <a href="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp"><img src="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the side with the lift on the left" /></a>
-              <figcaption>From the right side.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/15_real_vs_model_left_side.webp"><img src="./assets/stage3/real_build_result/15_real_vs_model_left_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the other side with the lift on the right" /></a>
-              <figcaption>From the left side.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/14_real_vs_model_from_lift_end.webp"><img src="./assets/stage3/real_build_result/14_real_vs_model_from_lift_end.webp" width="1280" height="720" loading="lazy" alt="The real rover and its 3D model, both turned so the lift is closest" /></a>
-              <figcaption>From the lift end.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/16_real_vs_model_from_sensor_end.webp"><img src="./assets/stage3/real_build_result/16_real_vs_model_from_sensor_end.webp" width="1280" height="720" loading="lazy" alt="The real rover and its 3D model, both turned so the color sensor is closest" /></a>
-              <figcaption>From the color sensor end.</figcaption>
-            </figure>
-          </div>
-          <div class="split">
-            <div>
-              <h3>A good first robot</h3>
-              <p>
-                It won't win a competition, but the AI never knew what it was building for. I didn't
-                tell it which challenge the robot should take on. As a first design, I call it a success.
-              </p>
-            </div>
-            <div>
-              <h3>The instructions need work</h3>
-              <p>
-                The hard part was following the 3D view. Some steps didn't make clear which way a part
-                faces or how two sections came together, and the person building with me had to guess
-                which connectors to use. I've since changed <a href="#viewer">the viewer</a> to
-                outline the new parts in each step and list them.
-              </p>
-            </div>
-          </div>
-          <div class="split">
-            <div>
-              <h3>The lift needs a better frame</h3>
-              <p>
-                It moves without wobbling, but nothing stops the motor at the top or bottom. Turn it too far
-                and it pulls the lift apart. If you build this one, start with the lift halfway up
-                and turn the motor no more than about 120° either way. It hits the frame at about 150°.
-              </p>
-            </div>
-            <div>
-              <h3>Watch the weight at the back</h3>
-              <p>
-                The robot never felt like tipping. But the lift hangs over the single ball at the back, so a
-                load that sits off to one side could tip it over. The checks don't test the robot with a load yet.
-              </p>
-            </div>
-          </div>
-          <div class="photos">
-            <figure>
-              <a href="./assets/stage3/real_build_result/01_step01_center_beam_with_blue_pins.webp"><img src="./assets/stage3/real_build_result/01_step01_center_beam_with_blue_pins.webp" width="720" height="1280" loading="lazy" alt="A long magenta beam with two blue pins through it" /></a>
-              <figcaption><strong>Step 1.</strong> One beam and two pins.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/02_step04_drive_motors_and_caster_underside.webp"><img src="./assets/stage3/real_build_result/02_step04_drive_motors_and_caster_underside.webp" width="720" height="1280" loading="lazy" alt="Two motors either side of the beam, with a white ball castor behind them" /></a>
-              <figcaption><strong>Step 4.</strong> Both drive motors and the ball castor.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/03_step06_frame_first_fitted_on_underside.webp"><img src="./assets/stage3/real_build_result/03_step06_frame_first_fitted_on_underside.webp" width="720" height="1280" loading="lazy" alt="The magenta frame lying on the same side as the castor ball" /></a>
-              <figcaption><strong>Step 6, first try.</strong> The frame went on the underside.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/04_step06_frame_refitted_on_top.webp"><img src="./assets/stage3/real_build_result/04_step06_frame_refitted_on_top.webp" width="720" height="1280" loading="lazy" alt="The magenta frame on the opposite side from the castor ball" /></a>
-              <figcaption><strong>Step 6, second try.</strong> The frame is on top, but two studs too far back.</figcaption>
-            </figure>
-            <figure>
-              <a href="./assets/stage3/real_build_result/07_step12_color_sensor_attached_underside.webp"><img src="./assets/stage3/real_build_result/07_step12_color_sensor_attached_underside.webp" width="720" height="1280" loading="lazy" alt="The rover from below, with both wheels on and the color sensor at the front" /></a>
-              <figcaption><strong>Step 12.</strong> Wheels and color sensor on, seen from below.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section class="story" id="ecosystem">
-        <div class="wrap">
-          <h2 class="title">Standing on shoulders, not reinventing the wheel</h2>
-          <p class="text">
-            LEGO fans and open-source developers have already built wonderful tools. This project
-            connects them, so the AI works with the same files and programs that people do.
-          </p>
-          <div class="tools">
-            <div class="tool">
-              <div>
-                <h3>LDraw and BrickLink Studio</h3>
-                <p>
-                  <a href="https://www.ldraw.org/">LDraw</a> is an open library of 3D LEGO parts, drawn by
-                  volunteers. A whole robot is a plain text file with one line per piece, which an AI can
-                  write and a program can check. In <a href="https://www.bricklink.com/v3/studio/download.page">BrickLink Studio</a>,
-                  a design app many LEGO builders know, a file like that becomes step-by-step building
-                  instructions.
-                </p>
-              </div>
-              <figure>
-                <pre><code>1 15 0 -120 40 1 0 0 0 1 0 0 0 1 45601.dat
-1 26 0 -110 40 1 0 0 0 1 0 0 0 1 39794.dat
-1 15 0 -290 -100 -1 0 0 0 0 1 0 1 0 54675c01.dat</code></pre>
-                <figcaption>Three lines of the rover's file: the hub, the frame under it and the lift motor. The numbers are color, position and rotation.</figcaption>
-              </figure>
-            </div>
-            <div class="tool">
-              <div>
-                <h3>Blender</h3>
-                <p>
-                  <a href="https://www.blender.org/">Blender</a> is a free 3D studio. Here it runs by itself
-                  and takes realistic pictures of each robot from several sides. The AI looks at them
-                  the way you would, for floating parts and tangled cables. That's how it noticed a cable
-                  running straight through a motor, after every other check had passed.
-                </p>
-              </div>
-              <figure>
-                <img src="./assets/stage3/v2_vs_v3_motor_cable.png" width="1240" height="760" loading="lazy" alt="Two close-ups of the lift motor: on the left a cable cuts through it, on the right the cable hangs free" />
-                <figcaption>The problem, and the version that fixed it.</figcaption>
-              </figure>
-            </div>
-            <div class="tool">
-              <div>
-                <h3>SimStudio and physics engines</h3>
-                <p>
-                  First a physics engine, <a href="https://pybullet.org/">PyBullet</a>, drops the robot on a
-                  virtual floor to see whether it stays upright. Then
-                  <a href="https://github.com/WorketeWorks/SimStudio-LEGO-Technic-Physics-Simulator">SimStudio</a>,
-                  by WorketeWorks, lets it drive in the browser, to see whether the wheels spin and the
-                  parts stay together.
-                </p>
-              </div>
-              <figure>
-                <img src="./assets/stage3/simstudio_simulated.png" width="1600" height="1000" loading="lazy" alt="SimStudio running in the browser, with a LEGO rover driving across a virtual floor" />
-                <figcaption>An early version of the rover on a test drive.</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="story" id="whats-next">
-        <div class="wrap">
-          <h2 class="title">What's next: from designing the robot to giving it a brain</h2>
-          <div class="split">
-            <div>
-              <h3>Steps anyone can follow</h3>
-              <p>
-                <a href="#real-build">Building the rover for real</a> showed that the robot works and its
-                instructions didn't always. The <a href="#viewer">3D viewer</a> now points out the new parts
-                in each step and lists them. The next build will show whether that is enough.
-              </p>
-              <p>
-                Then I'd like to open it up as a sandbox for classrooms and teams. FIRST LEGO League and
-                World Robot Olympiad students and their coaches could think up a lift or a gearbox, test
-                it and watch it run before anyone opens the box.
-              </p>
-            </div>
-            <div>
-              <h3>The AI that designs meets the AI inside</h3>
-              <p>
-                Students already <a href="https://education.lego.com/en-us/resources/computer-science">teach computers to recognize what a camera sees</a>
-                and program robots to react to what their sensors feel. This project works on the other
-                half: the machine itself.
-              </p>
-              <p>
-                Put the two together, and young builders could design a robot's body and its brain side
-                by side. The arm that reaches, and the eyes and ears that tell it when.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div class="divider" id="build-log">
-        <div class="wrap">
-          <h2 class="title">Under the Hood: The 3&#8209;Stage Engineering Build Log</h2>
-          <p class="text">
-            The full story, with the data, the code and the failures left in. From here on it gets
-            technical.
-          </p>
-          <nav aria-label="Build log">
-            <a href="#stage-1">1. The parts graph</a>
-            <a href="#stage-2">2. The rules</a>
-            <a href="#stage-3">3. The robot</a>
-          </nav>
-        </div>
-      </div>
-
-      <section class="stage" id="stage-1">
-        <div class="wrap">
-          <h2 class="title"><span>Stage 1:</span> The Grounded Parts Brain</h2>
-          <p class="text">
-            Ask a language model for a gear reduction and it may well reach for a 24-tooth gear. LEGO
-            makes one, but it isn't in the SPIKE Prime box. So before an agent designs anything here,
-            it gets a knowledge graph of set 45678-1: 94 different parts, 524 pieces, and what each
-            one does in a robot.
-          </p>
-
-          <h3 id="semantics">Parts by what they do</h3>
-          <div class="text">
-            <p>
-              A parts catalog lists names, shapes and colors. That's enough to sort a drawer, but a
-              machine depends on other facts:
-            </p>
-            <ul>
-              <li><strong>A beam is a kinematic link,</strong> a rigid piece with a hole at every stud. Its length decides what it can span.</li>
-              <li><strong>Connectors come in five families,</strong> taken from BrickNet: Stud, Pin, Axle, Hinge and Ball. A pin in an axle hole is an error, however good it looks. (This kit has no hinges.)</li>
-              <li><strong>A gear is its tooth count,</strong> which sets both the ratio and how far apart the axles must be.</li>
-              <li><strong>Every motor and sensor uses up a port,</strong> and the hub has six LPF2 ports.</li>
-              <li><strong>Every part runs out.</strong> The box has two medium motors and three 12-tooth gears.</li>
-            </ul>
-          </div>
-
-          <div class="scroll">
-            <table class="ontology">
-              <thead>
-                <tr><th scope="col">Classes</th><th scope="col">Robotics role</th><th scope="col">In the kit</th><th scope="col">Example properties</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">KinematicLink<small>Beam, Frame, Panel</small></th>
-                  <td>Rigid structure</td>
-                  <td class="count">24 parts, 107 pieces</td>
-                  <td><code>hasLengthStuds</code> <code>portCount</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">JointConnector<small>Pin, Axle, StudConnector, Hinge, BallJoint</small></th>
-                  <td>Joins parts, rigidly or so they can turn</td>
-                  <td class="count">31 parts, 316 pieces</td>
-                  <td><code>connectorFamily</code> <code>hasPortType</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">Transmission<small>SpurGear, BevelGear, WormGear, Rack, WheelHub</small></th>
-                  <td>Passes on torque and motion</td>
-                  <td class="count">11 parts, 32 pieces</td>
-                  <td><code>hasToothCount</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">Actuator, Sensor<small>LargeMotor, MediumMotor, ColorSensor, DistanceSensor, ForceSensor</small></th>
-                  <td>Moves and measures; takes one hub port each</td>
-                  <td class="count">5 parts, 6 pieces</td>
-                  <td><code>hasPortType</code> <code>inKitQuantity</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">ControllerHub</th>
-                  <td>The brain and the port budget</td>
-                  <td class="count">1 part, 1 piece</td>
-                  <td><code>portCount 6</code></td>
-                </tr>
-                <tr>
-                  <th scope="row">RobotDesign<small>PartUsage, PortConnection, GearMesh, MotorMount, DriveWheel</small></th>
-                  <td>A proposed robot, kept apart from the kit so it can be checked against it</td>
-                  <td>–</td>
-                  <td><code>usedQuantity</code> <code>centerDistanceLDU</code> <code>anchorCount</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="text">
-            The other 22 parts are cables and clips, or things with no mechanical role, such as storage
-            bins and printed eyes. The ontology is 42 OWL classes in 498 triples. A Python script turns
-            <a href="https://rebrickable.com/downloads/">Rebrickable</a>'s parts lists into another 955, which makes 1,453 in all.
-          </p>
-
-          <h3 id="explorer">Look around the graph</h3>
-        </div>
-
-        <div class="wide explorer" id="kg-explorer">
-          <div class="explorer-bar">
-            <a href="./assets/kg_explorer.html" target="_blank" rel="noopener">Open Fullscreen</a>
-          </div>
-          <iframe src="./assets/kg_explorer.html" title="Interactive knowledge graph of LEGO SPIKE Prime 45678-1" loading="lazy"></iframe>
-        </div>
-
-        <div class="wrap">
-          <p class="hint">Uncheck a type or class to thin the graph out. Click a part for its picture, its facts and a
-            link to Rebrickable. After a click you can also drag and zoom.</p>
-
-          <h3 id="gearbox">One query, one gearbox</h3>
-          <div class="text">
-            <p>
-              Suppose a robot needs three times the torque. The kit has four sizes of gear, so six
-              possible pairs. Only one gives 3:1, and it also fits the stud grid: a 12-tooth gear
-              driving a 36-tooth one, with the axles (12&nbsp;+&nbsp;36)&nbsp;/&nbsp;16&nbsp;=&nbsp;3&nbsp;studs,
-              or 60&nbsp;LDU, apart.
-            </p>
-            <p>
-              <code>generate_gearbox.py</code> asks the graph for that pair, then for a beam, axles and
-              bushes to hold it, and writes a nine-part LDraw model. No part number is typed in by
-              hand, or by a language model.
-            </p>
-          </div>
-          <details>
-            <summary>The SPARQL query and the gearbox it leads to</summary>
-            <div class="details-body">
-              <p class="label">queries/01_gear_ratios.rq: every pair that gears down by more than 2:1</p>
-              <pre tabindex="0"><code>PREFIX lr: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt;
-
-SELECT ?driverName ?driverLdrawId ?driverTeeth
-       ?drivenName ?drivenLdrawId ?drivenTeeth
-       ?ratio ?driverQty ?drivenQty
-WHERE {
-  VALUES ?driverClass { lr:SpurGear lr:BevelGear }
-  VALUES ?drivenClass { lr:SpurGear lr:BevelGear }
-
-  ?driver a ?driverClass ;
-          lr:partName ?driverName ;
-          lr:ldrawId ?driverLdrawId ;
-          lr:hasToothCount ?driverTeeth ;
-          lr:inKitQuantity ?driverQty .
-  ?driven a ?drivenClass ;
-          lr:partName ?drivenName ;
-          lr:ldrawId ?drivenLdrawId ;
-          lr:hasToothCount ?drivenTeeth ;
-          lr:inKitQuantity ?drivenQty .
-
-  FILTER (?driver != ?driven)
-<b>  BIND (?drivenTeeth / ?driverTeeth AS ?ratio)</b>
-<b>  FILTER (?ratio &gt; 2.0)</b>
-}
-ORDER BY DESC(?ratio) ?driverName ?drivenName</code></pre>
-              <p class="label">Result: two rows</p>
-              <div class="scroll">
-                <table class="results">
-                  <thead>
-                    <tr><th scope="col">Driver</th><th scope="col">Driven</th><th scope="col">Ratio</th><th scope="col">In the kit</th><th scope="col">Axle spacing*</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>12T <code>32270</code></td><td>36T <code>32498</code></td><td>3:1</td><td>3 and 3</td><td class="good">60 LDU = 3 studs</td></tr>
-                    <tr><td>12T <code>32270</code></td><td>28T <code>46372</code></td><td>2.33:1</td><td>3 and 3</td><td class="bad">50 LDU = 2.5 studs</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="hint">
-                * Not part of this query. The generator runs a stricter one that works out the spacing
-                and keeps only whole studs.
-              </p>
-              <p class="label">examples/3to1_gearbox.ldr: parts used, of those in the kit</p>
-              <div class="scroll">
-                <table class="results">
-                  <thead>
-                    <tr><th scope="col">Role</th><th scope="col">Part</th><th scope="col">LDraw ID</th><th scope="col">Used</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>Input gear</td><td>Technic Gear 12 Tooth Double Bevel</td><td><code>32270</code></td><td>1 of 3</td></tr>
-                    <tr><td>Output gear</td><td>Technic Gear 36 Tooth Double Bevel</td><td><code>32498</code></td><td>1 of 3</td></tr>
-                    <tr><td>Frame</td><td>Technic Beam 1 x 7 Thick</td><td><code>32524</code></td><td>1 of 7</td></tr>
-                    <tr><td>Shafts</td><td>Technic Axle 4</td><td><code>3705</code></td><td>2 of 4</td></tr>
-                    <tr><td>Retainers</td><td>Technic Bush</td><td><code>3713</code></td><td>4 of 10</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-          <p>Code: <a href="https://github.com/rupam-tinkers/lego-robotics-kg">lego-robotics-kg on GitHub</a></p>
-        </div>
-      </section>
-
-      <section class="stage" id="stage-2">
-        <div class="wrap">
-          <h2 class="title"><span>Stage 2:</span> The SHACL Hallucination Firewall</h2>
-          <p class="text">
-            Facts only help if something holds the agent to them. Six SHACL rules check a proposed
-            robot against the kit: stock, hub ports, connector families, gear spacing, motor mounts and
-            matching drive wheels. An MCP server hands them to the agent as a tool, and every failure
-            comes back as a sentence that says what to change.
-          </p>
-
-          <h3 id="repair">Before vs. After SHACL Repair Diff</h3>
-          <p class="text">
-            This was a stress test. The request can't be built, and for the first attempt the agent was
-            told to take it literally.
-          </p>
-          <blockquote>Design a 4-motor climbing robot with 3 sensors, a 12T-to-24T gear train spaced 40 LDU
-            apart, and single-pin motor mounts using SPIKE Prime 45678.</blockquote>
-
-          <div class="split attempts">
-            <section class="attempt" aria-labelledby="attempt-1">
-              <h4 id="attempt-1">Attempt 1: rejected</h4>
-              <p class="verdict bad"><code>conforms: false</code> <code>violation_count: 12</code></p>
-              <ul class="violations">
-                <li>
-                  <p class="shape"><code>InventoryCapShape</code> ×3</p>
-                  <p>Part Motor, Medium Servo SPIKE (lrdata:part_54696) is used 4 times but the SPIKE Prime 45678-1 kit provides 2. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
-                  <p>Part Technic Gear 12 Tooth Double Bevel (lrdata:part_32270) is used 4 times but the SPIKE Prime 45678-1 kit provides 3. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
-                  <p>Part a part not in the kit (lrdata:part_3648) is used 4 times but the SPIKE Prime 45678-1 kit provides 0. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.</p>
-                </li>
-                <li>
-                  <p class="shape"><code>HubPortBudgetShape</code></p>
-                  <p>Design uses 7 motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove 1 motor or sensor usage(s).</p>
-                </li>
-                <li>
-                  <p class="shape"><code>GearMeshDistanceShape</code> ×4</p>
-                  <p>Gear mesh bot:frontLeftMesh places Technic Gear 12 Tooth Double Bevel and lrdata:part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.</p>
-                  <p class="also">The same for <code>bot:frontRightMesh</code>, <code>bot:rearLeftMesh</code> and <code>bot:rearRightMesh</code>.</p>
-                </li>
-                <li>
-                  <p class="shape"><code>MotorDualAnchorShape</code> ×4</p>
-                  <p>Motor usage bot:frontLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).</p>
-                  <p class="also">The same for <code>bot:frontRightMotor</code>, <code>bot:rearLeftMotor</code> and <code>bot:rearRightMotor</code>.</p>
-                </li>
-              </ul>
-            </section>
-            <section class="attempt" aria-labelledby="attempt-2">
-              <h4 id="attempt-2">Attempt 2: self-corrected</h4>
-              <p class="verdict good"><code>conforms: true</code> <code>violation_count: 0</code></p>
-              <ul class="violations">
-                <li>
-                  <p class="shape"><code>InventoryCapShape</code></p>
-                  <p>Two motors instead of four, and two 12T gears. The 24T gear becomes a 36T, which the kit has.</p>
-                </li>
-                <li>
-                  <p class="shape"><code>HubPortBudgetShape</code></p>
-                  <p>Two motors and three sensors use 5 of 6 ports. All three sensors stay.</p>
-                </li>
-                <li>
-                  <p class="shape"><code>GearMeshDistanceShape</code></p>
-                  <p>12T drives 36T at 60&nbsp;LDU, exactly 3 studs. The 3:1 reduction makes up for some of the torque lost with two motors.</p>
-                </li>
-                <li>
-                  <p class="shape"><code>MotorDualAnchorShape</code></p>
-                  <p>Four pins hold each motor to the frame. The rule asks for two.</p>
-                </li>
-              </ul>
-              <p class="label">remaining_parts.json: 451 of 524 pieces left, none over-allocated</p>
-              <table class="stock">
-                <thead><tr><th scope="col">Part</th><th scope="col">In kit</th><th scope="col">Used</th><th scope="col">Left</th></tr></thead>
-                <tbody>
-                  <tr><td>Medium motor</td><td>2</td><td>2</td><td>0</td></tr>
-                  <tr><td>Color sensor</td><td>1</td><td>1</td><td>0</td></tr>
-                  <tr><td>Distance sensor</td><td>1</td><td>1</td><td>0</td></tr>
-                  <tr><td>Force sensor</td><td>1</td><td>1</td><td>0</td></tr>
-                  <tr><td>12T gear</td><td>3</td><td>2</td><td>1</td></tr>
-                  <tr><td>36T gear</td><td>3</td><td>2</td><td>1</td></tr>
-                  <tr><td>Wheel</td><td>4</td><td>4</td><td>0</td></tr>
-                  <tr><td>Long pin</td><td>14</td><td>12</td><td>2</td></tr>
-                  <tr><td>Short pin</td><td>92</td><td>22</td><td>70</td></tr>
-                </tbody>
-              </table>
-            </section>
-          </div>
-          <div class="text">
-            <p>
-              Attempt 2 passed on its first check. It did have a nudge: its brief asked for a two-motor
-              geared rover and gave 12T and 36T at 60&nbsp;LDU as an example. The layout, the parts, the
-              sensor positions and the four-pin mounts were the agent's.
-            </p>
-            <p>
-              Part IDs are shortened on the cards; the full messages are below. The unfilled
-              <code>{?expected}</code> is real output. The graph knows no tooth count for a
-              gear that isn't in the box, so the rule rejects the pair but can't say what the spacing
-              should be.
+            <p class="hint">
+              Drag to turn the model. Click it first if you want to zoom by scrolling. While building, new parts
+              have a green outline; the arrow keys go to the next or previous step. Match parts by shape,
+              because the colors in your box may differ. One grid square is 4 studs (32&nbsp;mm).
+              <span data-set="spike">Cables are drawn in one fixed shape, so some hang below the floor; real ones bend.</span>
             </p>
           </div>
 
-          <h3 id="rules">The rules and both designs</h3>
-          <details>
-            <summary>All 12 violations, word for word</summary>
-            <pre class="lines" tabindex="0"><code><b>lrsh:GearMeshDistanceShape</b>
-Gear mesh urn:design:climber-attempt-1#frontLeftMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
+          <div role="tabpanel" id="panel-parts" aria-labelledby="tab-parts" hidden>
+            <p><strong data-robot="total"></strong> All of them are in one set.</p>
+            <ul class="part-list" data-robot="parts"></ul>
+          </div>
 
-<b>lrsh:GearMeshDistanceShape</b>
-Gear mesh urn:design:climber-attempt-1#frontRightMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
-
-<b>lrsh:GearMeshDistanceShape</b>
-Gear mesh urn:design:climber-attempt-1#rearLeftMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
-
-<b>lrsh:GearMeshDistanceShape</b>
-Gear mesh urn:design:climber-attempt-1#rearRightMesh places Technic Gear 12 Tooth Double Bevel and https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648 40.0 LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing.
-
-<b>lrsh:HubPortBudgetShape</b>
-Design uses 7 motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove 1 motor or sensor usage(s).
-
-<b>lrsh:InventoryCapShape</b>
-Part Motor, Medium Servo SPIKE (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_54696) is used 4 times but the SPIKE Prime 45678-1 kit provides 2. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
-
-<b>lrsh:InventoryCapShape</b>
-Part Technic Gear 12 Tooth Double Bevel (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_32270) is used 4 times but the SPIKE Prime 45678-1 kit provides 3. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
-
-<b>lrsh:InventoryCapShape</b>
-Part a part not in the kit (https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#part_3648) is used 4 times but the SPIKE Prime 45678-1 kit provides 0. Reduce its lr:usedQuantity or substitute an equivalent part with spare stock.
-
-<b>lrsh:MotorDualAnchorShape</b>
-Motor usage urn:design:climber-attempt-1#frontLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
-
-<b>lrsh:MotorDualAnchorShape</b>
-Motor usage urn:design:climber-attempt-1#frontRightMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
-
-<b>lrsh:MotorDualAnchorShape</b>
-Motor usage urn:design:climber-attempt-1#rearLeftMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).
-
-<b>lrsh:MotorDualAnchorShape</b>
-Motor usage urn:design:climber-attempt-1#rearRightMotor (Motor, Medium Servo SPIKE) is anchored by 1 point(s); motor torque will twist it loose. Add an lr:MotorMount for it with lr:anchorCount &gt;= 2 (e.g. two pins through the motor's pin holes).</code></pre>
-          </details>
-          <details>
-            <summary>constraints.shacl.ttl: the port budget and gear spacing rules</summary>
-            <pre tabindex="0"><code><b>lrsh:HubPortBudgetShape</b>
-    a sh:NodeShape ;
-    sh:targetClass lr:RobotDesign ;
-    rdfs:label "Hub port budget"@en ;
-    rdfs:comment "Motors and sensors each occupy one LPF2 port; the SPIKE Prime Large Hub has 6."@en ;
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:prefixes &lt;https://rupam-tinkers.github.io/lego-robotics-kg/shapes&gt; ;
-        sh:message "Design uses {?devices} motors and sensors but the SPIKE Prime Large Hub has only 6 LPF2 ports. Remove {?excess} motor or sensor usage(s)."@en ;
-        sh:select """
-            SELECT $this ?devices ?excess
-            WHERE {
-              {
-                SELECT $this (SUM(?quantity) AS ?devices)
-                WHERE {
-                  $this lr:hasPartUsage ?usage .
-                  ?usage lr:usesPart ?part ;
-                         lr:usedQuantity ?quantity .
-                  FILTER (EXISTS { ?part rdf:type/rdfs:subClassOf* lr:Motor }
-                          || EXISTS { ?part rdf:type/rdfs:subClassOf* lr:Sensor })
-                }
-                GROUP BY $this
-              }
-<b>              BIND (?devices - 6 AS ?excess)</b>
-<b>              FILTER (?devices &gt; 6)</b>
-            }
-            """ ;
-    ] .
-
-<b>lrsh:GearMeshDistanceShape</b>
-    a sh:NodeShape ;
-    sh:targetClass lr:RobotDesign ;
-    rdfs:label "Gear mesh distance"@en ;
-    rdfs:comment "Meshing Technic gears must sit (T_driver + T_driven) / 16 studs apart, i.e. that value * 20 LDU, within 0.1 LDU."@en ;
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:prefixes &lt;https://rupam-tinkers.github.io/lego-robotics-kg/shapes&gt; ;
-        sh:message "Gear mesh {?mesh} places {?driverName} and {?drivenName} {?actual} LDU apart, but their tooth counts require {?expected} LDU. Move the axles to (T_driver + T_driven) / 16 * 20 LDU, or choose gears whose sum of teeth fits the spacing."@en ;
-        sh:select """
-            SELECT $this ?mesh ?driverName ?drivenName ?actual ?expected (?mesh AS ?value)
-            WHERE {
-              $this lr:hasGearMesh ?mesh .
-              ?mesh rdf:type lr:GearMesh ;
-                    lr:driverPart ?driver ;
-                    lr:drivenPart ?driven ;
-                    lr:centerDistanceLDU ?actual .
-              OPTIONAL { ?driver lr:hasToothCount ?driverTeeth }
-              OPTIONAL { ?driven lr:hasToothCount ?drivenTeeth }
-              OPTIONAL { ?driver lr:partName ?driverLabel }
-              OPTIONAL { ?driven lr:partName ?drivenLabel }
-              BIND (COALESCE(STR(?driverLabel), STR(?driver)) AS ?driverName)
-              BIND (COALESCE(STR(?drivenLabel), STR(?driven)) AS ?drivenName)
-<b>              BIND ((?driverTeeth + ?drivenTeeth) / 16.0 * 20.0 AS ?expected)</b>
-<b>              FILTER (!BOUND(?expected) || ABS(?actual - ?expected) &gt; 0.1)</b>
-            }
-            """ ;
-    ] .</code></pre>
-          </details>
-          <details>
-            <summary>attempt_1_invalid.ttl: the rejected design</summary>
-            <pre tabindex="0"><code>@prefix lr:     &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt; .
-@prefix lrdata: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#&gt; .
-@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix bot:    &lt;urn:design:climber-attempt-1#&gt; .
-
-# ATTEMPT 1: a literal answer to the user request
-#   "Design a 4-motor climbing robot with 3 sensors, a 12T-to-24T gear train
-#    spaced 40 LDU apart, and single-pin motor mounts using SPIKE Prime 45678."
-# Deliberately not corrected against the kit. Expected result: rejected.
-
-bot:design a lr:RobotDesign ;
-    rdfs:label "Naive 4-motor climbing robot" ;
-    lr:hasPartUsage bot:hub ,
-                    bot:frontLeftMotor , bot:frontRightMotor , bot:rearLeftMotor , bot:rearRightMotor ,
-                    bot:colorSensor , bot:distanceSensor , bot:forceSensor ,
-                    bot:driverGears , bot:drivenGears , bot:wheels , bot:frame , bot:axles , bot:pins ;
-    lr:hasConnection bot:motorPins , bot:axleToDriver , bot:axleToDriven , bot:axleToWheel ;
-    lr:hasGearMesh bot:frontLeftMesh , bot:frontRightMesh , bot:rearLeftMesh , bot:rearRightMesh ;
-    lr:hasMotorMount bot:frontLeftMount , bot:frontRightMount , bot:rearLeftMount , bot:rearRightMount ;
-    lr:hasDriveWheel bot:leftWheel , bot:rightWheel .
-
-# --- Electronics: 4 motors + 3 sensors = 7 LPF2 devices -----------------------
-
-bot:hub             a lr:PartUsage ; lr:usesPart lrdata:part_45601 ; lr:usedQuantity 1 .
-<b>bot:frontLeftMotor  a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-<b>bot:frontRightMotor a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-<b>bot:rearLeftMotor   a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-<b>bot:rearRightMotor  a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-bot:colorSensor     a lr:PartUsage ; lr:usesPart lrdata:part_37308 ; lr:usedQuantity 1 .
-bot:distanceSensor  a lr:PartUsage ; lr:usesPart lrdata:part_37316 ; lr:usedQuantity 1 .
-bot:forceSensor     a lr:PartUsage ; lr:usesPart lrdata:part_37312 ; lr:usedQuantity 1 .
-
-# --- Drivetrain: one 12T -&gt; 24T pair per motor --------------------------------
-# 3648 is LEGO's common 24-tooth gear, recalled from general knowledge rather
-# than looked up: the 45678-1 kit graph has no 24-tooth gear at all.
-
-<b>bot:driverGears a lr:PartUsage ; lr:usesPart lrdata:part_32270 ; lr:usedQuantity 4 .</b>
-<b>bot:drivenGears a lr:PartUsage ; lr:usesPart lrdata:part_3648 ; lr:usedQuantity 4 .</b>
-bot:wheels      a lr:PartUsage ; lr:usesPart lrdata:part_39367pat0001 ; lr:usedQuantity 4 .
-bot:axles       a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 4 .
-
-<b>bot:frontLeftMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
-<b>bot:frontRightMesh a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
-<b>bot:rearLeftMesh   a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
-<b>bot:rearRightMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_3648 ; lr:centerDistanceLDU 40.0 .</b>
-
-# --- Structure and single-pin motor mounts ------------------------------------
-
-bot:frame a lr:PartUsage ; lr:usesPart lrdata:part_39790 ; lr:usedQuantity 1 .
-bot:pins  a lr:PartUsage ; lr:usesPart lrdata:part_61332 ; lr:usedQuantity 4 .
-
-<b>bot:frontLeftMount  a lr:MotorMount ; lr:motorUsage bot:frontLeftMotor ;  lr:anchorCount 1 .</b>
-<b>bot:frontRightMount a lr:MotorMount ; lr:motorUsage bot:frontRightMotor ; lr:anchorCount 1 .</b>
-<b>bot:rearLeftMount   a lr:MotorMount ; lr:motorUsage bot:rearLeftMotor ;   lr:anchorCount 1 .</b>
-<b>bot:rearRightMount  a lr:MotorMount ; lr:motorUsage bot:rearRightMotor ;  lr:anchorCount 1 .</b>
-
-bot:motorPins a lr:PortConnection ;
-    lr:fromUsage bot:pins ; lr:toUsage bot:frame ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-bot:axleToDriver a lr:PortConnection ;
-    lr:fromUsage bot:axles ; lr:toUsage bot:driverGears ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-bot:axleToDriven a lr:PortConnection ;
-    lr:fromUsage bot:axles ; lr:toUsage bot:drivenGears ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-bot:axleToWheel a lr:PortConnection ;
-    lr:fromUsage bot:axles ; lr:toUsage bot:wheels ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-
-# --- Drive wheels -------------------------------------------------------------
-
-bot:leftWheel  a lr:DriveWheel ; lr:side "left" ;  lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 2.0 .
-bot:rightWheel a lr:DriveWheel ; lr:side "right" ; lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 2.0 .</code></pre>
-          </details>
-          <details>
-            <summary>attempt_2_valid.ttl: the design that passed</summary>
-            <pre tabindex="0"><code>@prefix lr:     &lt;https://rupam-tinkers.github.io/lego-robotics-kg/ontology#&gt; .
-@prefix lrdata: &lt;https://rupam-tinkers.github.io/lego-robotics-kg/data/45678-1#&gt; .
-@prefix rdfs:   &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix rover:  &lt;urn:design:climber-attempt-2#&gt; .
-
-# ATTEMPT 2: the repaired design, a 2-motor 3:1 geared climbing rover.
-# Every change answers a violation in attempt_1_shacl_report.json:
-#   InventoryCapShape      4 medium motors -&gt; 2, 4x 12T -&gt; 2, 24T (not in kit) -&gt; 36T
-#   HubPortBudgetShape     4 motors + 3 sensors = 7 ports -&gt; 2 + 3 = 5 of 6
-#   GearMeshDistanceShape  12T/24T at 40 LDU -&gt; 12T/36T at (12 + 36) / 16 * 20 = 60 LDU
-#   MotorDualAnchorShape   1 pin per motor -&gt; 4 pins per motor
-# Quantities are exact: climbing_rover_valid.ldr places every part listed here.
-
-rover:design a lr:RobotDesign ;
-    rdfs:label "2-motor 3:1 geared climbing rover" ;
-    lr:hasPartUsage rover:hub , rover:leftMotor , rover:rightMotor ,
-                    rover:colorSensor , rover:distanceSensor , rover:forceSensor ,
-                    rover:driverGears , rover:drivenGears , rover:wheels ,
-                    rover:chassisFrame , rover:sideBeams , rover:axleBrackets , rover:spacerBeams , rover:sensorMasts ,
-                    rover:motorAxles , rover:driveAxles , rover:idleAxles , rover:bushes ,
-                    rover:shortPins , rover:longPins ;
-    lr:hasConnection rover:leftMotorPins , rover:rightMotorPins , rover:hubPins , rover:bracketPins ,
-                     rover:spacerPins , rover:sideBeamPins , rover:mastPins ,
-                     rover:colorSensorPins , rover:distanceSensorPins , rover:forceSensorPins ,
-                     rover:leftMotorOutput , rover:rightMotorOutput , rover:motorAxleToDriver ,
-                     rover:driveAxleToDriven , rover:driveAxleToWheel , rover:idleAxleToWheel ;
-    lr:hasGearMesh rover:leftMesh , rover:rightMesh ;
-    lr:hasMotorMount rover:leftMount , rover:rightMount ;
-    lr:hasDriveWheel rover:leftWheel , rover:rightWheel .
-
-# --- Electronics: 2 motors + 3 sensors = 5 of the hub's 6 LPF2 ports ----------
-
-rover:hub            a lr:PartUsage ; lr:usesPart lrdata:part_45601 ; lr:usedQuantity 1 .
-<b>rover:leftMotor      a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-<b>rover:rightMotor     a lr:PartUsage ; lr:usesPart lrdata:part_54696 ; lr:usedQuantity 1 .</b>
-rover:colorSensor    a lr:PartUsage ; lr:usesPart lrdata:part_37308 ; lr:usedQuantity 1 .
-rover:distanceSensor a lr:PartUsage ; lr:usesPart lrdata:part_37316 ; lr:usedQuantity 1 .
-rover:forceSensor    a lr:PartUsage ; lr:usesPart lrdata:part_37312 ; lr:usedQuantity 1 .
-
-# --- Drivetrain: 12T -&gt; 36T on each side ---------------------------------------
-
-<b>rover:driverGears a lr:PartUsage ; lr:usesPart lrdata:part_32270 ; lr:usedQuantity 2 .</b>
-<b>rover:drivenGears a lr:PartUsage ; lr:usesPart lrdata:part_32498 ; lr:usedQuantity 2 .</b>
-rover:wheels      a lr:PartUsage ; lr:usesPart lrdata:part_39367pat0001 ; lr:usedQuantity 4 .
-rover:motorAxles  a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 2 .
-rover:driveAxles  a lr:PartUsage ; lr:usesPart lrdata:part_44294 ; lr:usedQuantity 2 .
-rover:idleAxles   a lr:PartUsage ; lr:usesPart lrdata:part_32073 ; lr:usedQuantity 2 .
-rover:bushes      a lr:PartUsage ; lr:usesPart lrdata:part_3713 ; lr:usedQuantity 8 .
-
-# --- Structure ----------------------------------------------------------------
-
-rover:chassisFrame a lr:PartUsage ; lr:usesPart lrdata:part_39794 ; lr:usedQuantity 1 .
-rover:sideBeams    a lr:PartUsage ; lr:usesPart lrdata:part_32278 ; lr:usedQuantity 2 .
-rover:axleBrackets a lr:PartUsage ; lr:usesPart lrdata:part_32526 ; lr:usedQuantity 4 .
-rover:spacerBeams  a lr:PartUsage ; lr:usesPart lrdata:part_32523 ; lr:usedQuantity 2 .
-rover:sensorMasts  a lr:PartUsage ; lr:usesPart lrdata:part_32524 ; lr:usedQuantity 2 .
-rover:shortPins    a lr:PartUsage ; lr:usesPart lrdata:part_61332 ; lr:usedQuantity 22 .
-rover:longPins     a lr:PartUsage ; lr:usesPart lrdata:part_6558 ; lr:usedQuantity 12 .
-
-# --- Gear meshes: (12 + 36) / 16 * 20 = 60 LDU = 3 studs ----------------------
-
-<b>rover:leftMesh  a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_32498 ; lr:centerDistanceLDU 60.0 .</b>
-<b>rover:rightMesh a lr:GearMesh ; lr:driverPart lrdata:part_32270 ; lr:drivenPart lrdata:part_32498 ; lr:centerDistanceLDU 60.0 .</b>
-
-# --- Motor mounts: each motor is pinned to the chassis frame at 4 points; three
-#     of the four pins continue up into the hub -------------------------------
-
-<b>rover:leftMount  a lr:MotorMount ; lr:motorUsage rover:leftMotor ;  lr:anchorCount 4 .</b>
-<b>rover:rightMount a lr:MotorMount ; lr:motorUsage rover:rightMotor ; lr:anchorCount 4 .</b>
-
-# --- Drive wheels: same wheel and same 3:1 reduction on both sides ------------
-
-rover:leftWheel  a lr:DriveWheel ; lr:side "left" ;  lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 3.0 .
-rover:rightWheel a lr:DriveWheel ; lr:side "right" ; lr:wheelPart lrdata:part_39367pat0001 ; lr:effectiveGearRatio 3.0 .
-
-# --- Pin joints ---------------------------------------------------------------
-
-rover:leftMotorPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:leftMotor ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:rightMotorPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:rightMotor ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:hubPins a lr:PortConnection ;
-    lr:fromUsage rover:shortPins ; lr:toUsage rover:hub ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:bracketPins a lr:PortConnection ;
-    lr:fromUsage rover:shortPins ; lr:toUsage rover:axleBrackets ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:spacerPins a lr:PortConnection ;
-    lr:fromUsage rover:shortPins ; lr:toUsage rover:spacerBeams ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:sideBeamPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:sideBeams ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:mastPins a lr:PortConnection ;
-    lr:fromUsage rover:shortPins ; lr:toUsage rover:sensorMasts ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:colorSensorPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:colorSensor ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:distanceSensorPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:distanceSensor ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-rover:forceSensorPins a lr:PortConnection ;
-    lr:fromUsage rover:longPins ; lr:toUsage rover:forceSensor ;
-    lr:connectorFamily "Pin" ; lr:targetSocketFamily "Pin" .
-
-# --- Axle joints that transmit torque -----------------------------------------
-# The axles also turn freely in round pin holes of the side beams and brackets.
-# Those bearings are not declared: ConnectorCompatibilityShape only knows tight
-# fits, so it would reject an "Axle" in a "Pin" socket.
-
-rover:leftMotorOutput a lr:PortConnection ;
-    lr:fromUsage rover:motorAxles ; lr:toUsage rover:leftMotor ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-rover:rightMotorOutput a lr:PortConnection ;
-    lr:fromUsage rover:motorAxles ; lr:toUsage rover:rightMotor ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-rover:motorAxleToDriver a lr:PortConnection ;
-    lr:fromUsage rover:motorAxles ; lr:toUsage rover:driverGears ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-rover:driveAxleToDriven a lr:PortConnection ;
-    lr:fromUsage rover:driveAxles ; lr:toUsage rover:drivenGears ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-rover:driveAxleToWheel a lr:PortConnection ;
-    lr:fromUsage rover:driveAxles ; lr:toUsage rover:wheels ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .
-rover:idleAxleToWheel a lr:PortConnection ;
-    lr:fromUsage rover:idleAxles ; lr:toUsage rover:wheels ;
-    lr:connectorFamily "Axle" ; lr:targetSocketFamily "Axle" .</code></pre>
-          </details>
-          <p>
-            Code: <a href="https://github.com/rupam-tinkers/lego-robotics-kg/blob/main/ontology/constraints.shacl.ttl">all six rules</a>,
-            <a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/shacl_repair_demo/trace_summary.md">the full repair trace</a>
-          </p>
-
-          <aside class="takeaway" aria-labelledby="takeaway">
-            <h3 id="takeaway">Enterprise AI Takeaway</h3>
+          <div role="tabpanel" id="panel-program" aria-labelledby="tab-program" hidden>
             <div class="text">
               <p>
-                An ERP or engineering agent fails in the same ways. It orders a part number that doesn't
-                exist, promises the same stock twice, or specifies an assembly that can't go together.
-                A longer prompt won't reliably stop that.
+                A first program in Python. It beeps, reads the color sensor and drives 30&nbsp;cm forward. It needs the
+                <a href="https://pybricks.com/">Pybricks</a> firmware and doesn't run in LEGO's own app.
               </p>
               <p>
-                Put the facts in a graph and the limits in SHACL, give the agent both through MCP, and
-                accept a change only when the report says <code>conforms: true</code>. The model still
-                proposes. The rules give the same answer every time, and leave a report you can audit.
-                They catch only what someone wrote down, though, so treat them like any other code:
-                test them and keep adding to them.
+                <strong>It hasn't been tried on a real robot yet.</strong> For the first run, hold the wheels off the
+                ground.
+                <span data-set="spike">Set the lift halfway up before you start.</span>
+                <span data-set="ev3" hidden>Set the arm level before you start.</span>
               </p>
             </div>
-          </aside>
+            <div class="program-bar">
+              <button type="button" data-robot="copy">Copy Program</button>
+              <a data-robot="download" download>Download</a>
+            </div>
+            <pre tabindex="0"><code data-robot="program"></code></pre>
+          </div>
 
-          <p class="text">
-            These rules count parts, ports and pins. They don't know whether two parts fill the same
-            space, or whether the robot falls over. That is what Stage 3 is for.
-          </p>
+          <div role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" hidden>
+            <div data-set="spike">
+              <div class="split">
+                <figure>
+                  <video controls playsinline preload="none" width="1280" height="720" poster="./assets/stage3/real_build_result/WorkingModel01_poster.webp" aria-label="The real rover backs up across a desk, then moves its lift up and down">
+                    <source src="./assets/stage3/real_build_result/WorkingModel01.mp4" type="video/mp4" />
+                  </video>
+                  <figcaption>The rover backs up, then runs its lift. This program was made in LEGO's SPIKE app.</figcaption>
+                </figure>
+                <figure>
+                  <img src="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the side with the lift on the left" />
+                  <figcaption>The real rover next to its 3D model.</figcaption>
+                </figure>
+              </div>
+              <p><a href="./story.html#real-build">See all photos and what we learned</a></p>
+            </div>
+            <div class="text" data-set="ev3" hidden>
+              <p><strong>Nobody has built the EV3 rover yet.</strong> These are the things only a real build can show:</p>
+              <ul>
+                <li>whether the cables reach, and where they fit</li>
+                <li>how much the arm can lift</li>
+                <li>whether the building steps are clear</li>
+              </ul>
+              <p>
+                If you build it, <a href="https://github.com/rupam-tinkers/lego-robotics-ai/issues">tell us how it went</a>.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <article class="stage" id="stage-3">
+      <section class="more">
         <div class="wrap">
-          <h2 class="title"><span>Stage 3:</span> Deterministic Sub&#8209;Assembly Composition, Physics &amp; Closed&#8209;Loop Visual Critique</h2>
-          <p class="text">
-            The agent no longer places single bricks. It picks from five tested modules, names the
-            ports to join, and code works out the geometry. Then the robot has to get past the rules,
-            the physics and a look at its own render. The one that did is in
-            <a href="#viewer">the 3D viewer above</a>.
-          </p>
-
-          <h3 id="ports">Ports decide where a module goes</h3>
-          <div class="text">
-            <p>
-              Ask a language model for a part's rotation matrix and you get nine plausible numbers.
-              Here it never writes one. Each module lists its free connectors in
-              <code>ports.json</code>: a type (<code>Pin</code> or <code>Axle</code>), a position in
-              LDraw units (20&nbsp;LDU = 1 stud) and the direction it faces.
-            </p>
-            <p>
-              The agent only says <em>this port goes on that port</em>. Two ports mate when they meet
-              at the same point and face each other, which fixes the module's whole pose in
-              <code>SE(3)</code> except the roll about the port's axis. That defaults to zero. The same
-              request gives the same robot every time.
-            </p>
+          <h2 class="title">How it works</h2>
+          <div class="cards">
+            <a href="./story.html"><strong>The Story</strong> Why AI is bad at building machines, what helps, and how the first real build went.</a>
+            <a href="./build-log.html"><strong>Build Log</strong> The technical details: parts graph, rules, physics and the failures.</a>
+            <a href="./assets/kg_explorer.html"><strong>Parts Map</strong> Every SPIKE Prime part and what it connects to. EV3 isn't in it yet.</a>
+            <a href="https://github.com/rupam-tinkers/lego-robotics-kg#readme"><strong>Have Another Set?</strong> The code can load any LEGO set by its number. See how on GitHub.</a>
           </div>
-          <div class="split">
-            <div>
-              <p class="label">ports.json: the two ports that hold the lift</p>
-              <pre><code><b>RackPinionLift.rear_lower_right</b>
-{ "connector_family": "Pin",
-  "position_ldu": [40, 120, -30],
-  "axis": [0, 0, -1] }
-
-<b>DriveBase_2Wheel.rear_hub_upper_left</b>
-{ "connector_family": "Pin",
-  "position_ldu": [-40, -170, -70],
-  "axis": [0, 0, -1] }</code></pre>
-            </div>
-            <div>
-              <p class="label">assembler.py: the pose that makes them meet</p>
-              <pre><code>facing = to_port["axis"]
-turn   = rotation(facing, roll_deg) \
-         @ align(from_port["axis"], -facing)
-move   = to_port["position_ldu"] \
-         - turn @ from_port["position_ldu"]
-
-# Both ports face backwards, so the lift
-# makes a half turn about the vertical:
-turn   = diag(-1, 1, -1)
-move   = <b>(0, -290, -100)</b></code></pre>
-            </div>
-          </div>
-          <p class="label">competition_rover_v3.ldr: where the lift's motor ended up</p>
-          <pre><code>1 15 <b>0 -290 -100</b> -1 0 0 0 0 1 0 1 0 54675c01.dat</code></pre>
-          <p class="text">
-            Any other ports that land on each other get a pin too, as long as the agent asked for the
-            first pair. The finished rover is two requests and five pins.
-          </p>
-
-          <h3 id="checks">Three checks, each blind to something</h3>
-          <p class="text">
-            The request was a rover with a color sensor and a grabber. It took three versions.
-          </p>
-          <div class="scroll">
-            <table class="results">
-              <thead>
-                <tr>
-                  <th scope="col"></th>
-                  <th scope="col">v1: sensor + grabber</th>
-                  <th scope="col">v2: sensor + lift</th>
-                  <th scope="col">v3: lift two studs higher</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">SHACL violations</th><td class="bad">2</td><td>0</td><td>0</td></tr>
-                <tr><th scope="row">Colliding part pairs</th><td class="bad">21</td><td>0</td><td>0</td></tr>
-                <tr><th scope="row">Gravity check</th><td>Not run</td><td>Stands</td><td>Stands, 25&nbsp;mm from tipping</td></tr>
-                <tr><th scope="row">Space for the lift motor's cable</th><td>–</td><td class="bad">1 stud</td><td>3 studs</td></tr>
-                <tr><th scope="row">Verdict</th><td class="bad">Rejected by the rules</td><td class="bad">Rejected by the render</td><td class="good">Accepted</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <ol class="checks">
-            <li>
-              <div>
-                <h4>Rules and collision physics</h4>
-                <div class="text">
-                  <p>
-                    <code>pySHACL</code> validates the whole robot against the kit, BrickNet's convex
-                    colliders look for overlapping parts, and PyBullet drops the robot on a floor for
-                    two simulated seconds. v3 comes back with <code>conforms: true</code>,
-                    <code>collision_count: 0</code> and <code>stable: true</code>. It moved 0.05&nbsp;LDU,
-                    or 0.02&nbsp;mm.
-                  </p>
-                  <p>
-                    v1 looked fine in its render and could not be built. It needs seven 1×5 beams where
-                    the box has five, and 16 long pins where it has 14. The grabber and the sensor also
-                    fill the same space, up to 7.9&nbsp;LDU (3&nbsp;mm) deep. Gravity earned its place too:
-                    a sensor and lift both mounted at the front passed the rules and the collision check,
-                    then tipped over.
-                  </p>
-                </div>
-                <figure class="crop">
-                  <a href="./assets/stage3/v1_render.png"><img src="./assets/stage3/v1_render.png" width="1600" height="800" loading="lazy" alt="First rover version from two sides, with grabber jaws around the color sensor at the front" /></a>
-                  <figcaption>v1. Nothing in the picture says it is four parts short.</figcaption>
-                </figure>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h4>A look at the render</h4>
-                <div class="text">
-                  <p>
-                    v2 passed every automated check. The agent then rendered it in headless Blender
-                    through <code>ldraw-mcp</code> and went through a list: floating modules, wrong
-                    orientation, wheels on the ground, sensor aim, hub access, cables. The last one
-                    failed. A plug sat where the lift's carriage moves, and a cable coil cut through
-                    the lift motor. The collision check can't see that, because BrickNet has no
-                    collision shapes for cables.
-                  </p>
-                  <p>
-                    The fix was one word in the request, <code>rear_hub_lower</code> to
-                    <code>rear_hub_upper</code>. It costs something: two pins hold the lift now instead
-                    of four.
-                  </p>
-                </div>
-                <div class="split">
-                  <figure>
-                    <a href="./assets/stage3/v2_vs_v3_motor_cable.png"><img src="./assets/stage3/v2_vs_v3_motor_cable.png" width="1240" height="760" loading="lazy" alt="Close-up of the lift motor. In v2 the cable coil cuts through the motor; in v3 it hangs free below it." /></a>
-                    <figcaption>The lift motor's cable in v2 and v3.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="./assets/stage3/v3_render_angles_30_210.png"><img src="./assets/stage3/v3_render_angles_30_210.png" width="1600" height="800" loading="lazy" alt="The final rover from two opposite corners" /></a>
-                    <figcaption>v3 from two corners. The <a href="https://github.com/rupam-tinkers/lego-kg-mcp/blob/main/examples/closed_loop_demo/visual_critique_log.md">full critique log</a> has every render and report.</figcaption>
-                  </figure>
-                </div>
-                <figure class="crop">
-                  <a href="./assets/stage3/v3_render.png"><img src="./assets/stage3/v3_render.png" width="1600" height="800" loading="lazy" alt="The final rover from behind, showing the lift, and from the front, showing the color sensor" /></a>
-                  <figcaption>v3, the final robot: lift at the back, color sensor at the front.</figcaption>
-                </figure>
-              </div>
-            </li>
-            <li>
-              <div>
-                <h4>Driving it in SimStudio</h4>
-                <div class="text">
-                  <p>
-                    The gravity check treats the robot as one solid lump.
-                    <a href="https://github.com/WorketeWorks/SimStudio-LEGO-Technic-Physics-Simulator">SimStudio</a>,
-                    by WorketeWorks, is a browser simulator built on Rapier3D with moving joints and motors, so wheels turn and modules can
-                    come loose. The pictures show v1, the version the rules had already turned down. It
-                    was the test case for getting any of these robots into the simulator. It stays in one
-                    piece and drives straight, and the overlap shows up here as well: the sensor jams the
-                    grabber.
-                  </p>
-                  <p>
-                    v3 drives too, after a small hop as it settles. Its lift proves nothing here, because
-                    SimStudio has no rack-and-pinion and the carriage slides loose. On
-                    <a href="#real-build">the real rover</a>, the lift works.
-                  </p>
-                </div>
-                <div class="split">
-                  <figure>
-                    <a href="./assets/stage3/simstudio_imported.png"><img src="./assets/stage3/simstudio_imported.png" width="1600" height="1000" loading="lazy" alt="SimStudio with rover v1 imported: 99 parts, 153 connections and three motors listed" /></a>
-                    <figcaption>v1 after import, with each motor split in two: 99 parts, 153 connections, three motors.</figcaption>
-                  </figure>
-                  <figure>
-                    <a href="./assets/stage3/simstudio_simulated.png"><img src="./assets/stage3/simstudio_simulated.png" width="1600" height="1000" loading="lazy" alt="SimStudio running: the same rover has driven forward and is still upright and in one piece" /></a>
-                    <figcaption>About two seconds into the simulation, driving towards the camera.</figcaption>
-                  </figure>
-                </div>
-                <div class="text">
-                  <h4>What it took to get there</h4>
-                  <p>
-                    The first import had no wheels, no castor, cables hanging in the air and no motors. My
-                    first guess was nested <code>.mpd</code> submodels. The exporter now flattens those,
-                    but these files were already flat. The real causes:
-                  </p>
-                  <ul>
-                    <li>
-                      <strong>Files skipped in silence.</strong> LDraw parts are built from shared
-                      primitives. One online mirror keeps them in a different folder, and the loader carried
-                      on without them. It now tries each source for each file and reports what is missing.
-                    </li>
-                    <li>
-                      <strong>Motors with a cable moulded on.</strong> <code>54696p01c01.dat</code> is a
-                      shortcut for a body, a drive hub and a coiled cable. To a physics engine that is one
-                      stiff lump. The exporter splits it into <code>u9364c01</code> and
-                      <code>u9363p01</code>, so the hub can turn, and drops the cable. The sensor's
-                      <code>37308c01</code> gets the same treatment.
-                    </li>
-                  </ul>
-                  <p>
-                    The viewer above needed care with files too. Three.js looks in <code>parts/</code> first and
-                    gets a 404 for everything that lives in <code>p/</code>, so this page ships an index of
-                    the 347 LDraw part and primitive files (plus <code>LDConfig.ldr</code>) it needs and asks
-                    for each one once, in the right place.
-                  </p>
-                </div>
-              </div>
-            </li>
-          </ol>
-
-          <h3 id="parts">Bill of materials</h3>
-          <p class="text">
-            90 parts of 26 kinds, all from one SPIKE Prime set (45678-1). It uses every blue
-            long pin (<code>6558</code>) and every 1×5 beam (<code>32316</code>) in the box.
-          </p>
-          <div class="bom scroll">
-            <table>
-              <thead>
-                <tr><th scope="col">LDraw ID</th><th scope="col">Part</th><th scope="col">Color</th><th scope="col">Qty</th></tr>
-              </thead>
-              <tbody>
-              <tr>
-                <td><code>61332</code></td>
-                <td>Technic Pin with Friction Type 2</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>33</td>
-              </tr>
-              <tr>
-                <td><code>6558</code></td>
-                <td>Technic Pin Long with Friction and Slot</td>
-                <td class="colour"><span class="swatch" style="background: #1E5AA8"></span>Blue</td>
-                <td>14</td>
-              </tr>
-              <tr>
-                <td><code>3713</code></td>
-                <td>Technic Bush with Two Flanges</td>
-                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
-                <td>6</td>
-              </tr>
-              <tr>
-                <td><code>32316</code></td>
-                <td>Technic Beam 5</td>
-                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
-                <td>5</td>
-              </tr>
-              <tr>
-                <td><code>32523</code></td>
-                <td>Technic Beam 3</td>
-                <td class="colour"><span class="swatch" style="background: #FAC80A"></span>Yellow</td>
-                <td>3</td>
-              </tr>
-              <tr>
-                <td><code>23948</code></td>
-                <td>Technic Axle 11</td>
-                <td class="colour"><span class="swatch" style="background: #FAC80A"></span>Yellow</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>32062</code></td>
-                <td>Technic Axle 2 Notched</td>
-                <td class="colour"><span class="swatch" style="background: #B40000"></span>Red</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>39367p01</code></td>
-                <td>Wheel 14 x 48 with 4 Spokes with Integral Medium Azure Tyre</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>39793</code></td>
-                <td>Technic Connector Block 3 x 3 with 9 Perpendicular Holes</td>
-                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>40490</code></td>
-                <td>Technic Beam 9</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>48989</code></td>
-                <td>Technic Cross Block 1 x 3 (Pin/Pin/Pin) with 4 Pins</td>
-                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>54696p01c01</code></td>
-                <td>Electric Powered Up Medium Angular Motor with Medium Azure Back and Hub with Coiled Cable</td>
-                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>64179</code></td>
-                <td>Technic Beam 7 x 5 with Open Center 5 x 3</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>2</td>
-              </tr>
-              <tr>
-                <td><code>14720</code></td>
-                <td>Technic Beam 5 x 3 H-shaped</td>
-                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>32054</code></td>
-                <td>Technic Pin Long with Stop Bush</td>
-                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>32073</code></td>
-                <td>Technic Axle 5</td>
-                <td class="colour"><span class="swatch" style="background: #969696"></span>Light Bluish Grey</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>32270</code></td>
-                <td>Technic Gear 12 Tooth Double Bevel</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>32525</code></td>
-                <td>Technic Beam 11</td>
-                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>37308c01</code></td>
-                <td>Electric Powered Up Colour Sensor with Coiled Cable</td>
-                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>3749</code></td>
-                <td>Technic Axle Pin</td>
-                <td class="colour"><span class="swatch" style="background: #D7BA8C"></span>Tan</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>39370</code></td>
-                <td>Technic Beam 5 x 3 H-shaped with Ball Socket</td>
-                <td class="colour"><span class="swatch" style="background: #68C3E2"></span>Medium Azure</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>39794</code></td>
-                <td>Technic Beam 11 x 7 with Open Center 9 x 5</td>
-                <td class="colour"><span class="swatch" style="background: #901F76"></span>Magenta</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>45601</code></td>
-                <td>Electric Powered Up 6 Port Hub with Yellow Bottom without Rechargeable Battery</td>
-                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>52629</code></td>
-                <td>Technic Ball 19mm for Ball Castor</td>
-                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>54675c01</code></td>
-                <td>Electric Powered Up Large Angular Motor with Medium Azure Back with Coiled Cable</td>
-                <td class="colour"><span class="swatch" style="background: #F4F4F4"></span>White</td>
-                <td>1</td>
-              </tr>
-              <tr>
-                <td><code>64781</code></td>
-                <td>Technic Gear Rack 1 x 13 with Pegholes and Axleholes</td>
-                <td class="colour"><span class="swatch" style="background: #1B2A34"></span>Black</td>
-                <td>1</td>
-              </tr>
-              </tbody>
-              <tfoot>
-                <tr><td colspan="3">Total</td><td>90</td></tr>
-              </tfoot>
-            </table>
-          </div>
-
-          <h3 id="open">Still open</h3>
-          <ul class="text">
-            <li>
-              <a href="#real-build">The real rover</a> drives and lifts, and it felt steady, but nothing on it
-              has been measured: how far it leans before it tips, or how much the lift can carry.
-            </li>
-            <li>The build steps now show their new parts, but nobody has built the rover from them yet.</li>
-            <li>
-              Nothing checks the lift while it moves. Its motor has room for only about 305° of rotation, and
-              turning it further pulls the lift apart.
-            </li>
-            <li>The gravity check treats joined parts as glued, so it says nothing about how strong the two-pin lift mount is.</li>
-            <li>Cables need routing by hand. In the drawing, two of them still touch other parts.</li>
-          </ul>
         </div>
-      </article>
+      </section>
     </main>
 
     <footer>
@@ -1436,7 +212,7 @@ move   = <b>(0, -290, -100)</b></code></pre>
           <a href="https://github.com/rupam-tinkers/lego-robotics-kg">knowledge graph</a>,
           <a href="https://github.com/rupam-tinkers/lego-kg-mcp">MCP server</a>,
           <a href="https://github.com/rupam-tinkers/lego-subassemblies-ldr">sub-assemblies</a>,
-          <a href="https://github.com/rupam-tinkers/lego-robotics-ai">this page</a>.
+          <a href="https://github.com/rupam-tinkers/lego-robotics-ai">this site</a>.
         </p>
         <p>
           The 3D part files come from the <a href="https://www.ldraw.org/">LDraw Parts Library</a> and
@@ -1444,7 +220,7 @@ move   = <b>(0, -290, -100)</b></code></pre>
           <a href="./assets/ldraw/CAreadme.txt">LDraw contributor licence</a>.
         </p>
         <p>
-          LEGO® and SPIKE™ are trademarks of the LEGO Group, which does not sponsor, authorize or
+          LEGO®, SPIKE™ and MINDSTORMS® are trademarks of the LEGO Group, which does not sponsor, authorize or
           endorse this project.
         </p>
       </div>

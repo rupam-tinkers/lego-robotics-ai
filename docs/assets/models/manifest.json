@@ -1,4 +1,29 @@
 {
+ "sets": [
+  {
+   "id": "spike",
+   "kit": "45678-1",
+   "models": {
+    "competition_rover_v3": "SPIKE Prime Rover",
+    "DriveBase_2Wheel": "Drive Base",
+    "RackPinionLift": "Rack Lift",
+    "ColorSensorMount": "Color Sensor",
+    "GearBox_3to1": "Gearbox 3:1",
+    "SimpleGrabber": "Grabber"
+   }
+  },
+  {
+   "id": "ev3",
+   "kit": "31313-1",
+   "models": {
+    "ev3_rover": "EV3 Rover",
+    "EV3_DriveBase": "Drive Base",
+    "EV3_ArmLift": "Arm Lift",
+    "EV3_ColorSensorMount": "Color Sensor",
+    "GearBox_3to1": "Gearbox 3:1"
+   }
+  }
+ ],
  "models": [
   {
    "name": "competition_rover_v3",
@@ -12,12 +37,14 @@
       {
        "id": "32525",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32525"
       },
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       }
      ]
     },
@@ -28,7 +55,8 @@
       {
        "id": "54696p01c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54696p01c01"
       }
      ]
     },
@@ -39,7 +67,8 @@
       {
        "id": "54696p01c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54696p01c01"
       }
      ]
     },
@@ -50,22 +79,26 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 4
+       "count": 4,
+       "picture": "6558"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "32316"
       },
       {
        "id": "39370",
        "color": "azure",
-       "count": 1
+       "count": 1,
+       "picture": "39370"
       },
       {
        "id": "52629",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "52629"
       }
      ]
     },
@@ -76,12 +109,14 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 4
+       "count": 4,
+       "picture": "6558"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       }
      ]
     },
@@ -92,12 +127,14 @@
       {
        "id": "39794",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "39794"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "61332"
       }
      ],
      "note": "The frame goes on top, away from the castor ball. Its front bar sticks out past the motors."
@@ -109,7 +146,8 @@
       {
        "id": "45601",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "45601"
       }
      ],
      "note": "The large center button goes at the back, above the castor ball."
@@ -121,17 +159,20 @@
       {
        "id": "32062",
        "color": "red",
-       "count": 2
+       "count": 2,
+       "picture": "32062"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "39367p01",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "39367p01"
       }
      ]
     },
@@ -142,7 +183,8 @@
       {
        "id": "61332",
        "color": "black",
-       "count": 3
+       "count": 3,
+       "picture": "61332"
       }
      ]
     },
@@ -153,22 +195,26 @@
       {
        "id": "37308c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "37308c01"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "48989",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "48989"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "32316"
       }
      ]
     },
@@ -179,12 +225,14 @@
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "14720",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "14720"
       }
      ]
     },
@@ -195,17 +243,20 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "32523",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "32523"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32316"
       }
      ]
     },
@@ -216,7 +267,8 @@
       {
        "id": "61332",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "61332"
       }
      ]
     },
@@ -227,22 +279,26 @@
       {
        "id": "54675c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54675c01"
       },
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 6
+       "count": 6,
+       "picture": "61332"
       },
       {
        "id": "40490",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "40490"
       }
      ]
     },
@@ -253,27 +309,32 @@
       {
        "id": "64179",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64179"
       },
       {
        "id": "32054",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "32054"
       },
       {
        "id": "32073",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "32073"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       },
       {
        "id": "32270",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "32270"
       }
      ]
     },
@@ -284,12 +345,14 @@
       {
        "id": "23948",
        "color": "yellow",
-       "count": 2
+       "count": 2,
+       "picture": "23948"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       }
      ]
     },
@@ -300,27 +363,32 @@
       {
        "id": "39793",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "39793"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "32523",
        "color": "yellow",
-       "count": 2
+       "count": 2,
+       "picture": "32523"
       },
       {
        "id": "3749",
        "color": "tan",
-       "count": 1
+       "count": 1,
+       "picture": "3749"
       },
       {
        "id": "64781",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64781"
       }
      ]
     },
@@ -331,12 +399,14 @@
       {
        "id": "64179",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64179"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       }
      ]
     }
@@ -344,8 +414,11 @@
    "status": {
     "shacl_conforms": true,
     "collisions": 0,
-    "stands": true
-   }
+    "stands": true,
+    "held_by_base": false
+   },
+   "on_wheels": true,
+   "program": "competition_rover_v3.py"
   },
   {
    "name": "DriveBase_2Wheel",
@@ -359,12 +432,14 @@
       {
        "id": "32525",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32525"
       },
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       }
      ]
     },
@@ -375,7 +450,8 @@
       {
        "id": "54696p01c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54696p01c01"
       }
      ]
     },
@@ -386,7 +462,8 @@
       {
        "id": "54696p01c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54696p01c01"
       }
      ]
     },
@@ -397,22 +474,26 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 4
+       "count": 4,
+       "picture": "6558"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "32316"
       },
       {
        "id": "39370",
        "color": "azure",
-       "count": 1
+       "count": 1,
+       "picture": "39370"
       },
       {
        "id": "52629",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "52629"
       }
      ]
     },
@@ -423,12 +504,14 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 4
+       "count": 4,
+       "picture": "6558"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       }
      ]
     },
@@ -439,12 +522,14 @@
       {
        "id": "39794",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "39794"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "61332"
       }
      ],
      "note": "The frame goes on top, away from the castor ball. Its front bar sticks out past the motors."
@@ -456,7 +541,8 @@
       {
        "id": "45601",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "45601"
       }
      ],
      "note": "The large center button goes at the back, above the castor ball."
@@ -468,17 +554,20 @@
       {
        "id": "32062",
        "color": "red",
-       "count": 2
+       "count": 2,
+       "picture": "32062"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "39367p01",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "39367p01"
       }
      ]
     }
@@ -486,78 +575,10 @@
    "status": {
     "shacl_conforms": true,
     "collisions": 0,
-    "stands": null
-   }
-  },
-  {
-   "name": "GearBox_3to1",
-   "file": "GearBox_3to1.ldr",
-   "parts": 13,
-   "steps": [
-    {
-     "parts": 6,
-     "module": null,
-     "new": [
-      {
-       "id": "32525",
-       "color": "magenta",
-       "count": 1
-      },
-      {
-       "id": "6558",
-       "color": "blue",
-       "count": 3
-      },
-      {
-       "id": "32523",
-       "color": "yellow",
-       "count": 2
-      }
-     ]
-    },
-    {
-     "parts": 4,
-     "module": null,
-     "new": [
-      {
-       "id": "32073",
-       "color": "light gray",
-       "count": 2
-      },
-      {
-       "id": "32270",
-       "color": "black",
-       "count": 1
-      },
-      {
-       "id": "32498",
-       "color": "black",
-       "count": 1
-      }
-     ]
-    },
-    {
-     "parts": 3,
-     "module": null,
-     "new": [
-      {
-       "id": "32525",
-       "color": "magenta",
-       "count": 1
-      },
-      {
-       "id": "3713",
-       "color": "light gray",
-       "count": 2
-      }
-     ]
-    }
-   ],
-   "status": {
-    "shacl_conforms": true,
-    "collisions": 0,
-    "stands": null
-   }
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": true
   },
   {
    "name": "RackPinionLift",
@@ -571,22 +592,26 @@
       {
        "id": "54675c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54675c01"
       },
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 6
+       "count": 6,
+       "picture": "61332"
       },
       {
        "id": "40490",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "40490"
       }
      ]
     },
@@ -597,27 +622,32 @@
       {
        "id": "64179",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64179"
       },
       {
        "id": "32054",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "32054"
       },
       {
        "id": "32073",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "32073"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       },
       {
        "id": "32270",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "32270"
       }
      ]
     },
@@ -628,12 +658,14 @@
       {
        "id": "23948",
        "color": "yellow",
-       "count": 2
+       "count": 2,
+       "picture": "23948"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       }
      ]
     },
@@ -644,27 +676,32 @@
       {
        "id": "39793",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "39793"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "32523",
        "color": "yellow",
-       "count": 2
+       "count": 2,
+       "picture": "32523"
       },
       {
        "id": "3749",
        "color": "tan",
-       "count": 1
+       "count": 1,
+       "picture": "3749"
       },
       {
        "id": "64781",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64781"
       }
      ]
     },
@@ -675,12 +712,14 @@
       {
        "id": "64179",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "64179"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       }
      ]
     }
@@ -688,8 +727,10 @@
    "status": {
     "shacl_conforms": true,
     "collisions": 0,
-    "stands": null
-   }
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": false
   },
   {
    "name": "ColorSensorMount",
@@ -703,22 +744,26 @@
       {
        "id": "37308c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "37308c01"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "48989",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "48989"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 2
+       "count": 2,
+       "picture": "32316"
       }
      ]
     },
@@ -729,12 +774,14 @@
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "14720",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "14720"
       }
      ]
     },
@@ -745,17 +792,20 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "32523",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "32523"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32316"
       }
      ]
     }
@@ -763,8 +813,90 @@
    "status": {
     "shacl_conforms": true,
     "collisions": 0,
-    "stands": null
-   }
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": false
+  },
+  {
+   "name": "GearBox_3to1",
+   "file": "GearBox_3to1.ldr",
+   "parts": 13,
+   "steps": [
+    {
+     "parts": 6,
+     "module": null,
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1,
+       "picture": "32525"
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 3,
+       "picture": "6558"
+      },
+      {
+       "id": "32523",
+       "color": "yellow",
+       "count": 2,
+       "picture": "32523"
+      }
+     ]
+    },
+    {
+     "parts": 4,
+     "module": null,
+     "new": [
+      {
+       "id": "32073",
+       "color": "light gray",
+       "count": 2,
+       "picture": "32073"
+      },
+      {
+       "id": "32270",
+       "color": "black",
+       "count": 1,
+       "picture": "32270"
+      },
+      {
+       "id": "32498",
+       "color": "black",
+       "count": 1,
+       "picture": "32498"
+      }
+     ]
+    },
+    {
+     "parts": 3,
+     "module": null,
+     "new": [
+      {
+       "id": "32525",
+       "color": "magenta",
+       "count": 1,
+       "picture": "32525"
+      },
+      {
+       "id": "3713",
+       "color": "light gray",
+       "count": 2,
+       "picture": "3713"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": false
   },
   {
    "name": "SimpleGrabber",
@@ -778,17 +910,20 @@
       {
        "id": "54675c01",
        "color": "white",
-       "count": 1
+       "count": 1,
+       "picture": "54675c01"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 6
+       "count": 6,
+       "picture": "61332"
       },
       {
        "id": "40490",
        "color": "black",
-       "count": 2
+       "count": 2,
+       "picture": "40490"
       }
      ]
     },
@@ -799,27 +934,32 @@
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "32316",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32316"
       },
       {
        "id": "14720",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "14720"
       },
       {
        "id": "32062",
        "color": "red",
-       "count": 1
+       "count": 1,
+       "picture": "32062"
       },
       {
        "id": "32270",
        "color": "black",
-       "count": 1
+       "count": 1,
+       "picture": "32270"
       }
      ]
     },
@@ -830,42 +970,50 @@
       {
        "id": "44294",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "44294"
       },
       {
        "id": "6558",
        "color": "blue",
-       "count": 2
+       "count": 2,
+       "picture": "6558"
       },
       {
        "id": "32523",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "32523"
       },
       {
        "id": "46372",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "46372"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "32526",
        "color": "azure",
-       "count": 1
+       "count": 1,
+       "picture": "32526"
       },
       {
        "id": "32271",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "32271"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "3713"
       }
      ]
     },
@@ -876,32 +1024,38 @@
       {
        "id": "44294",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "44294"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       },
       {
        "id": "46372",
        "color": "light gray",
-       "count": 1
+       "count": 1,
+       "picture": "46372"
       },
       {
        "id": "61332",
        "color": "black",
-       "count": 4
+       "count": 4,
+       "picture": "61332"
       },
       {
        "id": "32526",
        "color": "azure",
-       "count": 1
+       "count": 1,
+       "picture": "32526"
       },
       {
        "id": "32271",
        "color": "yellow",
-       "count": 1
+       "count": 1,
+       "picture": "32271"
       }
      ]
     },
@@ -912,12 +1066,14 @@
       {
        "id": "32316",
        "color": "magenta",
-       "count": 1
+       "count": 1,
+       "picture": "32316"
       },
       {
        "id": "3713",
        "color": "light gray",
-       "count": 2
+       "count": 2,
+       "picture": "3713"
       }
      ]
     }
@@ -925,16 +1081,702 @@
    "status": {
     "shacl_conforms": true,
     "collisions": 0,
-    "stands": null
-   }
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": false
+  },
+  {
+   "name": "ev3_rover",
+   "file": "ev3_rover.ldr",
+   "parts": 74,
+   "steps": [
+    {
+     "parts": 5,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "95658",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95658-71"
+      },
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "40490",
+       "color": "black",
+       "count": 2,
+       "picture": "40490"
+      }
+     ]
+    },
+    {
+     "parts": 3,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "95658",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95658-71"
+      }
+     ]
+    },
+    {
+     "parts": 7,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 4,
+       "picture": "2780-0"
+      },
+      {
+       "id": "32526",
+       "color": "black",
+       "count": 1,
+       "picture": "32526-0"
+      },
+      {
+       "id": "32523",
+       "color": "black",
+       "count": 1,
+       "picture": "32523-0"
+      },
+      {
+       "id": "64179",
+       "color": "light gray",
+       "count": 1,
+       "picture": "64179-71"
+      }
+     ]
+    },
+    {
+     "parts": 12,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2,
+       "picture": "6558"
+      },
+      {
+       "id": "32526",
+       "color": "black",
+       "count": 2,
+       "picture": "32526-0"
+      },
+      {
+       "id": "3673",
+       "color": "light gray",
+       "count": 2,
+       "picture": "3673-71"
+      },
+      {
+       "id": "42610",
+       "color": "light gray",
+       "count": 2,
+       "picture": "42610-71"
+      },
+      {
+       "id": "32525",
+       "color": "red",
+       "count": 2,
+       "picture": "32525-4"
+      }
+     ]
+    },
+    {
+     "parts": 7,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2,
+       "picture": "6558"
+      },
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "32316",
+       "color": "black",
+       "count": 2,
+       "picture": "32316-0"
+      },
+      {
+       "id": "95646c01",
+       "color": "white",
+       "count": 1,
+       "picture": "95646c01-15"
+      }
+     ]
+    },
+    {
+     "parts": 6,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4,
+       "picture": "6558"
+      },
+      {
+       "id": "32523",
+       "color": "black",
+       "count": 2,
+       "picture": "32523-0"
+      }
+     ]
+    },
+    {
+     "parts": 14,
+     "module": "EV3_DriveBase",
+     "new": [
+      {
+       "id": "55013",
+       "color": "dark gray",
+       "count": 2,
+       "picture": "55013-72"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 6,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32123b",
+       "color": "yellow",
+       "count": 2,
+       "picture": "32123b-14"
+      },
+      {
+       "id": "56145",
+       "color": "black",
+       "count": 2,
+       "picture": "56145-0"
+      },
+      {
+       "id": "44309",
+       "color": "black",
+       "count": 2,
+       "picture": "44309-0"
+      }
+     ]
+    },
+    {
+     "parts": 3,
+     "module": "EV3_ArmLift",
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 3,
+       "picture": "2780-0"
+      }
+     ]
+    },
+    {
+     "parts": 1,
+     "module": "EV3_ArmLift",
+     "new": [
+      {
+       "id": "99455",
+       "color": "light gray",
+       "count": 1,
+       "picture": "99455-71"
+      }
+     ]
+    },
+    {
+     "parts": 4,
+     "module": "EV3_ArmLift",
+     "new": [
+      {
+       "id": "87083",
+       "color": "dark gray",
+       "count": 1,
+       "picture": "87083-72"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 2,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32271",
+       "color": "black",
+       "count": 1,
+       "picture": "32271-0"
+      }
+     ]
+    },
+    {
+     "parts": 6,
+     "module": "EV3_ArmLift",
+     "new": [
+      {
+       "id": "55013",
+       "color": "dark gray",
+       "count": 1,
+       "picture": "55013-72"
+      },
+      {
+       "id": "32140",
+       "color": "black",
+       "count": 2,
+       "picture": "32140-0"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 1,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32123b",
+       "color": "yellow",
+       "count": 2,
+       "picture": "32123b-14"
+      }
+     ]
+    },
+    {
+     "parts": 2,
+     "module": "EV3_ColorSensorMount",
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      }
+     ]
+    },
+    {
+     "parts": 1,
+     "module": "EV3_ColorSensorMount",
+     "new": [
+      {
+       "id": "95650",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95650-71"
+      }
+     ]
+    },
+    {
+     "parts": 1,
+     "module": "EV3_ColorSensorMount",
+     "new": [
+      {
+       "id": "4519",
+       "color": "light gray",
+       "count": 1,
+       "picture": "4519-71"
+      }
+     ]
+    },
+    {
+     "parts": 2,
+     "module": "EV3_ColorSensorMount",
+     "new": [
+      {
+       "id": "42003",
+       "color": "red",
+       "count": 2,
+       "picture": "42003-4"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": true,
+    "held_by_base": false
+   },
+   "on_wheels": true,
+   "program": "ev3_rover.py"
+  },
+  {
+   "name": "EV3_DriveBase",
+   "file": "EV3_DriveBase.ldr",
+   "parts": 54,
+   "steps": [
+    {
+     "parts": 5,
+     "module": null,
+     "new": [
+      {
+       "id": "95658",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95658-71"
+      },
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "40490",
+       "color": "black",
+       "count": 2,
+       "picture": "40490"
+      }
+     ]
+    },
+    {
+     "parts": 3,
+     "module": null,
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "95658",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95658-71"
+      }
+     ]
+    },
+    {
+     "parts": 7,
+     "module": null,
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 4,
+       "picture": "2780-0"
+      },
+      {
+       "id": "32526",
+       "color": "black",
+       "count": 1,
+       "picture": "32526-0"
+      },
+      {
+       "id": "32523",
+       "color": "black",
+       "count": 1,
+       "picture": "32523-0"
+      },
+      {
+       "id": "64179",
+       "color": "light gray",
+       "count": 1,
+       "picture": "64179-71"
+      }
+     ]
+    },
+    {
+     "parts": 12,
+     "module": null,
+     "new": [
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2,
+       "picture": "6558"
+      },
+      {
+       "id": "32526",
+       "color": "black",
+       "count": 2,
+       "picture": "32526-0"
+      },
+      {
+       "id": "3673",
+       "color": "light gray",
+       "count": 2,
+       "picture": "3673-71"
+      },
+      {
+       "id": "42610",
+       "color": "light gray",
+       "count": 2,
+       "picture": "42610-71"
+      },
+      {
+       "id": "32525",
+       "color": "red",
+       "count": 2,
+       "picture": "32525-4"
+      }
+     ]
+    },
+    {
+     "parts": 7,
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 2,
+       "picture": "6558"
+      },
+      {
+       "id": "2780",
+       "color": "black",
+       "count": 2,
+       "picture": "2780-0"
+      },
+      {
+       "id": "32316",
+       "color": "black",
+       "count": 2,
+       "picture": "32316-0"
+      },
+      {
+       "id": "95646c01",
+       "color": "white",
+       "count": 1,
+       "picture": "95646c01-15"
+      }
+     ]
+    },
+    {
+     "parts": 6,
+     "module": null,
+     "new": [
+      {
+       "id": "6558",
+       "color": "blue",
+       "count": 4,
+       "picture": "6558"
+      },
+      {
+       "id": "32523",
+       "color": "black",
+       "count": 2,
+       "picture": "32523-0"
+      }
+     ]
+    },
+    {
+     "parts": 14,
+     "module": null,
+     "new": [
+      {
+       "id": "55013",
+       "color": "dark gray",
+       "count": 2,
+       "picture": "55013-72"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 6,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32123b",
+       "color": "yellow",
+       "count": 2,
+       "picture": "32123b-14"
+      },
+      {
+       "id": "56145",
+       "color": "black",
+       "count": 2,
+       "picture": "56145-0"
+      },
+      {
+       "id": "44309",
+       "color": "black",
+       "count": 2,
+       "picture": "44309-0"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": true
+  },
+  {
+   "name": "EV3_ArmLift",
+   "file": "EV3_ArmLift.ldr",
+   "parts": 11,
+   "steps": [
+    {
+     "parts": 1,
+     "module": null,
+     "new": [
+      {
+       "id": "99455",
+       "color": "light gray",
+       "count": 1,
+       "picture": "99455-71"
+      }
+     ]
+    },
+    {
+     "parts": 4,
+     "module": null,
+     "new": [
+      {
+       "id": "87083",
+       "color": "dark gray",
+       "count": 1,
+       "picture": "87083-72"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 2,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32271",
+       "color": "black",
+       "count": 1,
+       "picture": "32271-0"
+      }
+     ]
+    },
+    {
+     "parts": 6,
+     "module": null,
+     "new": [
+      {
+       "id": "55013",
+       "color": "dark gray",
+       "count": 1,
+       "picture": "55013-72"
+      },
+      {
+       "id": "32140",
+       "color": "black",
+       "count": 2,
+       "picture": "32140-0"
+      },
+      {
+       "id": "3713",
+       "color": "red",
+       "count": 1,
+       "picture": "3713-4"
+      },
+      {
+       "id": "32123b",
+       "color": "yellow",
+       "count": 2,
+       "picture": "32123b-14"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "shacl_conforms": false,
+    "collisions": 0,
+    "stands": null,
+    "held_by_base": true
+   },
+   "on_wheels": false
+  },
+  {
+   "name": "EV3_ColorSensorMount",
+   "file": "EV3_ColorSensorMount.ldr",
+   "parts": 4,
+   "steps": [
+    {
+     "parts": 1,
+     "module": null,
+     "new": [
+      {
+       "id": "95650",
+       "color": "light gray",
+       "count": 1,
+       "picture": "95650-71"
+      }
+     ]
+    },
+    {
+     "parts": 1,
+     "module": null,
+     "new": [
+      {
+       "id": "4519",
+       "color": "light gray",
+       "count": 1,
+       "picture": "4519-71"
+      }
+     ]
+    },
+    {
+     "parts": 2,
+     "module": null,
+     "new": [
+      {
+       "id": "42003",
+       "color": "red",
+       "count": 2,
+       "picture": "42003-4"
+      }
+     ]
+    }
+   ],
+   "status": {
+    "shacl_conforms": true,
+    "collisions": 0,
+    "stands": null,
+    "held_by_base": false
+   },
+   "on_wheels": false
   }
  ],
  "names": {
   "14720": "H-beam 5\u00d73",
   "23948": "Axle 11",
+  "2780": "Short pin",
   "32054": "Long pin with stop",
   "32062": "Axle 2",
   "32073": "Axle 5",
+  "32123b": "Half bush",
+  "32140": "Bent beam 2\u00d74",
   "32270": "Gear, 12 teeth",
   "32271": "Bent beam 3\u00d77",
   "32316": "Beam 5",
@@ -942,6 +1784,7 @@
   "32523": "Beam 3",
   "32525": "Beam 11",
   "32526": "Bent beam 3\u00d75",
+  "3673": "Smooth pin",
   "3713": "Bush",
   "37308c01": "Color sensor",
   "3749": "Axle pin",
@@ -950,17 +1793,28 @@
   "39793": "Connector block 3\u00d73",
   "39794": "Frame 11\u00d77",
   "40490": "Beam 9",
+  "42003": "Cross block 1\u00d73",
+  "42610": "Small wheel",
   "44294": "Axle 7",
+  "44309": "Tire",
+  "4519": "Axle 3",
   "45601": "Hub",
   "46372": "Gear, 28 teeth",
   "48989": "Block 1\u00d73 with 4 pins",
   "52629": "Castor ball",
   "54675c01": "Large motor",
   "54696p01c01": "Medium motor",
+  "55013": "Axle 8 with stop",
+  "56145": "Wheel rim",
   "61332": "Short pin",
   "64179": "Frame 7\u00d75",
   "64781": "Gear rack 1\u00d713",
-  "6558": "Long pin"
+  "6558": "Long pin",
+  "87083": "Axle 4 with stop",
+  "95646c01": "EV3 brick",
+  "95650": "Color sensor",
+  "95658": "Large motor",
+  "99455": "Medium motor"
  },
  "library": {
   "1-16chrd.dat": "p/1-16chrd.dat",
@@ -970,7 +1824,11 @@
   "1-16ring2.dat": "p/1-16ring2.dat",
   "1-16tang.dat": "p/1-16tang.dat",
   "1-4chrd.dat": "p/1-4chrd.dat",
+  "1-4con0.dat": "p/1-4con0.dat",
+  "1-4con2.dat": "p/1-4con2.dat",
   "1-4con3.dat": "p/1-4con3.dat",
+  "1-4con7.dat": "p/1-4con7.dat",
+  "1-4con9.dat": "p/1-4con9.dat",
   "1-4cylc.dat": "p/1-4cylc.dat",
   "1-4cyli.dat": "p/1-4cyli.dat",
   "1-4cylo.dat": "p/1-4cylo.dat",
@@ -980,7 +1838,9 @@
   "1-4ering.dat": "p/1-4ering.dat",
   "1-4ndis.dat": "p/1-4ndis.dat",
   "1-4ring1.dat": "p/1-4ring1.dat",
+  "1-4ring10.dat": "p/1-4ring10.dat",
   "1-4ring12.dat": "p/1-4ring12.dat",
+  "1-4ring17.dat": "p/1-4ring17.dat",
   "1-4ring19.dat": "p/1-4ring19.dat",
   "1-4ring2.dat": "p/1-4ring2.dat",
   "1-4ring3.dat": "p/1-4ring3.dat",
@@ -989,36 +1849,64 @@
   "1-4ring6.dat": "p/1-4ring6.dat",
   "1-4ring7.dat": "p/1-4ring7.dat",
   "1-4ring8.dat": "p/1-4ring8.dat",
+  "1-4ring9.dat": "p/1-4ring9.dat",
   "1-8chrd.dat": "p/1-8chrd.dat",
   "1-8cyli.dat": "p/1-8cyli.dat",
   "1-8cylo.dat": "p/1-8cylo.dat",
+  "1-8cyls.dat": "p/1-8cyls.dat",
+  "1-8cyls2.dat": "p/1-8cyls2.dat",
   "1-8edge.dat": "p/1-8edge.dat",
   "1-8ndis.dat": "p/1-8ndis.dat",
   "1-8ring3.dat": "p/1-8ring3.dat",
   "1-8ring8.dat": "p/1-8ring8.dat",
   "1-8ring9.dat": "p/1-8ring9.dat",
+  "1-8sphe.dat": "p/1-8sphe.dat",
+  "10825.dat": "parts/10825.dat",
+  "11013.dat": "parts/11013.dat",
+  "11014p01.dat": "parts/11014p01.dat",
+  "11025p01.dat": "parts/11025p01.dat",
+  "11026.dat": "parts/11026.dat",
+  "11030.dat": "parts/11030.dat",
+  "11032.dat": "parts/11032.dat",
+  "11033.dat": "parts/11033.dat",
+  "11034.dat": "parts/11034.dat",
+  "11035.dat": "parts/11035.dat",
+  "11036.dat": "parts/11036.dat",
+  "11142.dat": "parts/11142.dat",
+  "11143.dat": "parts/11143.dat",
+  "11177.dat": "parts/11177.dat",
+  "11178.dat": "parts/11178.dat",
+  "11186.dat": "parts/11186.dat",
   "14720.dat": "parts/14720.dat",
   "2-4chrd.dat": "p/2-4chrd.dat",
   "2-4con1.dat": "p/2-4con1.dat",
+  "2-4con19.dat": "p/2-4con19.dat",
+  "2-4cylc.dat": "p/2-4cylc.dat",
   "2-4cyli.dat": "p/2-4cyli.dat",
   "2-4cylo.dat": "p/2-4cylo.dat",
   "2-4disc.dat": "p/2-4disc.dat",
   "2-4edge.dat": "p/2-4edge.dat",
   "2-4ndis.dat": "p/2-4ndis.dat",
+  "2-4ring1.dat": "p/2-4ring1.dat",
   "2-4ring16.dat": "p/2-4ring16.dat",
   "2-4ring2.dat": "p/2-4ring2.dat",
   "2-4ring3.dat": "p/2-4ring3.dat",
+  "2-4ring4.dat": "p/2-4ring4.dat",
   "2-4ring5.dat": "p/2-4ring5.dat",
+  "2-4ring6.dat": "p/2-4ring6.dat",
   "2-4ring8.dat": "p/2-4ring8.dat",
   "2-4ring9.dat": "p/2-4ring9.dat",
   "23807.dat": "parts/23807.dat",
   "23816a.dat": "parts/23816a.dat",
   "23948.dat": "parts/23948.dat",
+  "2780.dat": "parts/2780.dat",
+  "3-16chrd.dat": "p/3-16chrd.dat",
   "3-16cyli.dat": "p/3-16cyli.dat",
   "3-16cylo.dat": "p/3-16cylo.dat",
   "3-16cyls.dat": "p/3-16cyls.dat",
   "3-16edge.dat": "p/3-16edge.dat",
   "3-16ndis.dat": "p/3-16ndis.dat",
+  "3-16ring1.dat": "p/3-16ring1.dat",
   "3-16ring3.dat": "p/3-16ring3.dat",
   "3-16ring4.dat": "p/3-16ring4.dat",
   "3-16ring7.dat": "p/3-16ring7.dat",
@@ -1028,9 +1916,11 @@
   "3-4chrd.dat": "p/3-4chrd.dat",
   "3-4cyli.dat": "p/3-4cyli.dat",
   "3-4cylo.dat": "p/3-4cylo.dat",
+  "3-4disc.dat": "p/3-4disc.dat",
   "3-4edge.dat": "p/3-4edge.dat",
   "3-4ndis.dat": "p/3-4ndis.dat",
   "3-4ring3.dat": "p/3-4ring3.dat",
+  "3-4ring5.dat": "p/3-4ring5.dat",
   "3-4ring8.dat": "p/3-4ring8.dat",
   "3-8chrd.dat": "p/3-8chrd.dat",
   "3-8cyli.dat": "p/3-8cyli.dat",
@@ -1042,6 +1932,8 @@
   "32054.dat": "parts/32054.dat",
   "32062.dat": "parts/32062.dat",
   "32073.dat": "parts/32073.dat",
+  "32123b.dat": "parts/32123b.dat",
+  "32140.dat": "parts/32140.dat",
   "32270.dat": "parts/32270.dat",
   "32271.dat": "parts/32271.dat",
   "32316.dat": "parts/32316.dat",
@@ -1049,6 +1941,7 @@
   "32523.dat": "parts/32523.dat",
   "32525.dat": "parts/32525.dat",
   "32526.dat": "parts/32526.dat",
+  "3673.dat": "parts/3673.dat",
   "3713.dat": "parts/3713.dat",
   "37308.dat": "parts/37308.dat",
   "37308c01.dat": "parts/37308c01.dat",
@@ -1057,9 +1950,13 @@
   "39370.dat": "parts/39370.dat",
   "39793.dat": "parts/39793.dat",
   "39794.dat": "parts/39794.dat",
+  "4-4con0.dat": "p/4-4con0.dat",
+  "4-4con1.dat": "p/4-4con1.dat",
   "4-4con2.dat": "p/4-4con2.dat",
   "4-4con3.dat": "p/4-4con3.dat",
   "4-4con4.dat": "p/4-4con4.dat",
+  "4-4con5.dat": "p/4-4con5.dat",
+  "4-4con6.dat": "p/4-4con6.dat",
   "4-4con7.dat": "p/4-4con7.dat",
   "4-4con8.dat": "p/4-4con8.dat",
   "4-4cylc.dat": "p/4-4cylc.dat",
@@ -1070,18 +1967,32 @@
   "4-4ering.dat": "p/4-4ering.dat",
   "4-4ndis.dat": "p/4-4ndis.dat",
   "4-4ring1.dat": "p/4-4ring1.dat",
+  "4-4ring12.dat": "p/4-4ring12.dat",
+  "4-4ring13.dat": "p/4-4ring13.dat",
+  "4-4ring16.dat": "p/4-4ring16.dat",
   "4-4ring2.dat": "p/4-4ring2.dat",
+  "4-4ring22.dat": "p/4-4ring22.dat",
   "4-4ring3.dat": "p/4-4ring3.dat",
   "4-4ring4.dat": "p/4-4ring4.dat",
+  "4-4ring5.dat": "p/4-4ring5.dat",
   "4-4ring6.dat": "p/4-4ring6.dat",
   "4-4ring8.dat": "p/4-4ring8.dat",
   "4-4ring9.dat": "p/4-4ring9.dat",
+  "4-8sphe.dat": "p/4-8sphe.dat",
   "40490.dat": "parts/40490.dat",
+  "42003.dat": "parts/42003.dat",
+  "42610.dat": "parts/42610.dat",
   "44294.dat": "parts/44294.dat",
+  "44309.dat": "parts/44309.dat",
+  "4519.dat": "parts/4519.dat",
   "45601.dat": "parts/45601.dat",
   "46372.dat": "parts/46372.dat",
   "48/1-12chrd.dat": "p/48/1-12chrd.dat",
   "48/1-12edge.dat": "p/48/1-12edge.dat",
+  "48/1-16cyli.dat": "p/48/1-16cyli.dat",
+  "48/1-16edge.dat": "p/48/1-16edge.dat",
+  "48/1-16ring13.dat": "p/48/1-16ring13.dat",
+  "48/1-16ring8.dat": "p/48/1-16ring8.dat",
   "48/1-24chrd.dat": "p/48/1-24chrd.dat",
   "48/1-4chrd.dat": "p/48/1-4chrd.dat",
   "48/1-4con24.dat": "p/48/1-4con24.dat",
@@ -1092,8 +2003,12 @@
   "48/1-4cyli.dat": "p/48/1-4cyli.dat",
   "48/1-4cylo.dat": "p/48/1-4cylo.dat",
   "48/1-4edge.dat": "p/48/1-4edge.dat",
+  "48/1-4ndis.dat": "p/48/1-4ndis.dat",
+  "48/1-4ring13.dat": "p/48/1-4ring13.dat",
   "48/1-4ring17.dat": "p/48/1-4ring17.dat",
   "48/1-4ring20.dat": "p/48/1-4ring20.dat",
+  "48/1-4ring7.dat": "p/48/1-4ring7.dat",
+  "48/1-4ring8.dat": "p/48/1-4ring8.dat",
   "48/1-4ring9.dat": "p/48/1-4ring9.dat",
   "48/1-6chrd.dat": "p/48/1-6chrd.dat",
   "48/1-6con16.dat": "p/48/1-6con16.dat",
@@ -1104,6 +2019,7 @@
   "48/1-6edge.dat": "p/48/1-6edge.dat",
   "48/1-6ndis.dat": "p/48/1-6ndis.dat",
   "48/1-6ring19.dat": "p/48/1-6ring19.dat",
+  "48/1-8aring.dat": "p/48/1-8aring.dat",
   "48/1-8chrd.dat": "p/48/1-8chrd.dat",
   "48/1-8con5.dat": "p/48/1-8con5.dat",
   "48/1-8cyli.dat": "p/48/1-8cyli.dat",
@@ -1111,29 +2027,42 @@
   "48/1-8edge.dat": "p/48/1-8edge.dat",
   "48/1-8ring10.dat": "p/48/1-8ring10.dat",
   "48/1-8ring12.dat": "p/48/1-8ring12.dat",
+  "48/1-8ring8.dat": "p/48/1-8ring8.dat",
   "48/1-8sphe.dat": "p/48/1-8sphe.dat",
   "48/1-8tang.dat": "p/48/1-8tang.dat",
   "48/11-48con28.dat": "p/48/11-48con28.dat",
   "48/11-48cyli.dat": "p/48/11-48cyli.dat",
   "48/11-48ring20.dat": "p/48/11-48ring20.dat",
+  "48/2-4cyli.dat": "p/48/2-4cyli.dat",
+  "48/2-4edge.dat": "p/48/2-4edge.dat",
   "48/3-16edge.dat": "p/48/3-16edge.dat",
   "48/3-16ndis.dat": "p/48/3-16ndis.dat",
   "48/3-4edge.dat": "p/48/3-4edge.dat",
+  "48/4-4con10.dat": "p/48/4-4con10.dat",
+  "48/4-4con19.dat": "p/48/4-4con19.dat",
   "48/4-4cylc.dat": "p/48/4-4cylc.dat",
   "48/4-4cyli.dat": "p/48/4-4cyli.dat",
   "48/4-4cylo.dat": "p/48/4-4cylo.dat",
   "48/4-4disc.dat": "p/48/4-4disc.dat",
   "48/4-4edge.dat": "p/48/4-4edge.dat",
+  "48/4-4ring1.dat": "p/48/4-4ring1.dat",
+  "48/4-4ring17.dat": "p/48/4-4ring17.dat",
   "48/4-4ring18.dat": "p/48/4-4ring18.dat",
+  "48/4-4ring26.dat": "p/48/4-4ring26.dat",
   "48/4-4ring27.dat": "p/48/4-4ring27.dat",
   "48/4-4ring28.dat": "p/48/4-4ring28.dat",
   "48/4-4ring4.dat": "p/48/4-4ring4.dat",
+  "48/4-4ring6.dat": "p/48/4-4ring6.dat",
+  "48/4-4ring7.dat": "p/48/4-4ring7.dat",
   "48/4-4ring9.dat": "p/48/4-4ring9.dat",
   "48/5-24cyli.dat": "p/48/5-24cyli.dat",
   "48/5-24edge.dat": "p/48/5-24edge.dat",
+  "48/5-24ring20.dat": "p/48/5-24ring20.dat",
   "48/5-48cyli.dat": "p/48/5-48cyli.dat",
   "48/5-48cylo.dat": "p/48/5-48cylo.dat",
   "48/5-48edge.dat": "p/48/5-48edge.dat",
+  "48/5-8cyli.dat": "p/48/5-8cyli.dat",
+  "48/5-8edge.dat": "p/48/5-8edge.dat",
   "48/7-48edge.dat": "p/48/7-48edge.dat",
   "48/8-8sphe.dat": "p/48/8-8sphe.dat",
   "48989.dat": "parts/48989.dat",
@@ -1143,9 +2072,17 @@
   "52629.dat": "parts/52629.dat",
   "54675c01.dat": "parts/54675c01.dat",
   "54696p01c01.dat": "parts/54696p01c01.dat",
+  "54725.dat": "parts/54725.dat",
+  "54732b.dat": "parts/54732b.dat",
+  "55013.dat": "parts/55013.dat",
+  "56145.dat": "parts/56145.dat",
+  "56554.dat": "parts/56554.dat",
+  "56555.dat": "parts/56555.dat",
   "61332.dat": "parts/61332.dat",
   "64179.dat": "parts/64179.dat",
   "64781.dat": "parts/64781.dat",
+  "64897.dat": "parts/64897.dat",
+  "64898.dat": "parts/64898.dat",
   "6558.dat": "parts/6558.dat",
   "7-16chrd.dat": "p/7-16chrd.dat",
   "7-16cyli.dat": "p/7-16cyli.dat",
@@ -1167,8 +2104,38 @@
   "8/3-8edge.dat": "p/8/3-8edge.dat",
   "8/4-4cyli.dat": "p/8/4-4cyli.dat",
   "8/4-4cylo.dat": "p/8/4-4cylo.dat",
+  "8/4-4disc.dat": "p/8/4-4disc.dat",
   "8/4-4edge.dat": "p/8/4-4edge.dat",
   "8/4-4ndis.dat": "p/8/4-4ndis.dat",
+  "84728.dat": "parts/84728.dat",
+  "87083.dat": "parts/87083.dat",
+  "95646c01.dat": "parts/95646c01.dat",
+  "95650.dat": "parts/95650.dat",
+  "95656.dat": "parts/95656.dat",
+  "95658.dat": "parts/95658.dat",
+  "97622.dat": "parts/97622.dat",
+  "99141c01.dat": "parts/99141c01.dat",
+  "99141p01.dat": "parts/99141p01.dat",
+  "99145.dat": "parts/99145.dat",
+  "99146.dat": "parts/99146.dat",
+  "99147.dat": "parts/99147.dat",
+  "99148p01.dat": "parts/99148p01.dat",
+  "99376.dat": "parts/99376.dat",
+  "99377.dat": "parts/99377.dat",
+  "99388.dat": "parts/99388.dat",
+  "99396.dat": "parts/99396.dat",
+  "99455.dat": "parts/99455.dat",
+  "99534.dat": "parts/99534.dat",
+  "99535.dat": "parts/99535.dat",
+  "99535c01.dat": "parts/99535c01.dat",
+  "99542.dat": "parts/99542.dat",
+  "99543.dat": "parts/99543.dat",
+  "99550.dat": "parts/99550.dat",
+  "99550c01.dat": "parts/99550c01.dat",
+  "99551.dat": "parts/99551.dat",
+  "99555.dat": "parts/99555.dat",
+  "99617.dat": "parts/99617.dat",
+  "99617c01.dat": "parts/99617c01.dat",
   "axl2ho10.dat": "p/axl2ho10.dat",
   "axl2hol2.dat": "p/axl2hol2.dat",
   "axl2hol8.dat": "p/axl2hol8.dat",
@@ -1176,6 +2143,7 @@
   "axl2hole.dat": "p/axl2hole.dat",
   "axl3hole.dat": "p/axl3hole.dat",
   "axl5ho10.dat": "p/axl5ho10.dat",
+  "axl5hol8.dat": "p/axl5hol8.dat",
   "axl5hol9.dat": "p/axl5hol9.dat",
   "axleend2.dat": "p/axleend2.dat",
   "axleend20.dat": "p/axleend20.dat",
@@ -1184,6 +2152,7 @@
   "axlehol5.dat": "p/axlehol5.dat",
   "axlehol8.dat": "p/axlehol8.dat",
   "axlehol9.dat": "p/axlehol9.dat",
+  "axlehole.dat": "p/axlehole.dat",
   "beamhole.dat": "p/beamhole.dat",
   "box.dat": "p/box.dat",
   "box2-11.dat": "p/box2-11.dat",
@@ -1193,12 +2162,17 @@
   "box3u2p.dat": "p/box3u2p.dat",
   "box3u4a.dat": "p/box3u4a.dat",
   "box3u5p.dat": "p/box3u5p.dat",
+  "box3u7a.dat": "p/box3u7a.dat",
   "box3u8p.dat": "p/box3u8p.dat",
   "box4-1.dat": "p/box4-1.dat",
   "box4-4a.dat": "p/box4-4a.dat",
+  "box4-7a.dat": "p/box4-7a.dat",
   "box4.dat": "p/box4.dat",
+  "box4o4a.dat": "p/box4o4a.dat",
+  "box4o8a.dat": "p/box4o8a.dat",
   "box5-4a.dat": "p/box5-4a.dat",
   "box5.dat": "p/box5.dat",
+  "bump5000.dat": "p/bump5000.dat",
   "bush.dat": "p/bush.dat",
   "bush0.dat": "p/bush0.dat",
   "bush0a.dat": "p/bush0a.dat",
@@ -1225,6 +2199,7 @@
   "npeghol3a.dat": "p/npeghol3a.dat",
   "npeghol4.dat": "p/npeghol4.dat",
   "npeghol4a.dat": "p/npeghol4a.dat",
+  "npeghol6c.dat": "p/npeghol6c.dat",
   "npeghol7.dat": "p/npeghol7.dat",
   "npeghol7a.dat": "p/npeghol7a.dat",
   "npeghol8.dat": "p/npeghol8.dat",
@@ -1232,12 +2207,17 @@
   "npeghole.dat": "p/npeghole.dat",
   "peghole.dat": "p/peghole.dat",
   "peghole5.dat": "p/peghole5.dat",
+  "r04o1000.dat": "p/r04o1000.dat",
   "rect.dat": "p/rect.dat",
   "rect1.dat": "p/rect1.dat",
   "rect2a.dat": "p/rect2a.dat",
   "rect2p.dat": "p/rect2p.dat",
   "rect3.dat": "p/rect3.dat",
   "recte3.dat": "p/recte3.dat",
+  "s/11014s01.dat": "parts/s/11014s01.dat",
+  "s/11025s01.dat": "parts/s/11025s01.dat",
+  "s/11025s02.dat": "parts/s/11025s02.dat",
+  "s/11142s01.dat": "parts/s/11142s01.dat",
   "s/12787s01.dat": "parts/s/12787s01.dat",
   "s/12787s02.dat": "parts/s/12787s02.dat",
   "s/23816s01.dat": "parts/s/23816s01.dat",
@@ -1255,11 +2235,27 @@
   "s/39790s01.dat": "parts/s/39790s01.dat",
   "s/39790s02.dat": "parts/s/39790s02.dat",
   "s/39793s01.dat": "parts/s/39793s01.dat",
+  "s/44309s01.dat": "parts/s/44309s01.dat",
   "s/46372s01.dat": "parts/s/46372s01.dat",
   "s/48989s01.dat": "parts/s/48989s01.dat",
+  "s/54087s00.dat": "parts/s/54087s00.dat",
+  "s/54087s02.dat": "parts/s/54087s02.dat",
+  "s/54087s09.dat": "parts/s/54087s09.dat",
+  "s/54732bs01.dat": "parts/s/54732bs01.dat",
+  "s/56145s01.dat": "parts/s/56145s01.dat",
+  "s/56145s02.dat": "parts/s/56145s02.dat",
+  "s/56145s03.dat": "parts/s/56145s03.dat",
   "s/64179s01.dat": "parts/s/64179s01.dat",
   "s/64781s01.dat": "parts/s/64781s01.dat",
   "s/64781s02.dat": "parts/s/64781s02.dat",
+  "s/99141s01.dat": "parts/s/99141s01.dat",
+  "s/99141s02.dat": "parts/s/99141s02.dat",
+  "s/99141s03.dat": "parts/s/99141s03.dat",
+  "s/99148s01.dat": "parts/s/99148s01.dat",
+  "s/99377s01.dat": "parts/s/99377s01.dat",
+  "s/99385s01.dat": "parts/s/99385s01.dat",
+  "s/99550s01.dat": "parts/s/99550s01.dat",
+  "s/99550s02.dat": "parts/s/99550s02.dat",
   "s/u9363s01.dat": "parts/s/u9363s01.dat",
   "s/u9363s02.dat": "parts/s/u9363s02.dat",
   "s/u9364s01.dat": "parts/s/u9364s01.dat",
@@ -1275,9 +2271,12 @@
   "s/u9402s02.dat": "parts/s/u9402s02.dat",
   "s/u9408s01.dat": "parts/s/u9408s01.dat",
   "t01o3571.dat": "p/t01o3571.dat",
+  "t04i2500.dat": "p/t04i2500.dat",
+  "t04o3333.dat": "p/t04o3333.dat",
   "toothb12.dat": "p/toothb12.dat",
   "toothb28d.dat": "p/toothb28d.dat",
   "toothr.dat": "p/toothr.dat",
+  "u9208.dat": "parts/u9208.dat",
   "u9218.dat": "parts/u9218.dat",
   "u9218c01.dat": "parts/u9218c01.dat",
   "u9265.dat": "parts/u9265.dat",

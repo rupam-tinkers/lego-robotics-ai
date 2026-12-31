@@ -1,5 +1,5 @@
 /**
- * Interactive LDraw viewer for the Stage 3 models.
+ * Interactive LDraw viewer. It shows the model named in #viewer's data-model; robots.js sets it.
  *
  * Everything it loads is in assets/ (see scripts/bundle_ldraw_assets.py). models/manifest.json
  * lists the models with their steps and check results, and says where each library file is.
@@ -13,9 +13,7 @@ const LIBRARY = "./assets/ldraw/";
 const MODELS = "./assets/models/";
 const BACKDROP = 0xf8fafc;
 const FIRST_VIEW = new THREE.Vector3(-1, 0.55, -0.95).normalize();
-/** Models built on their wheels stand on LDraw's y = 0; their drawn cables may hang lower. */
-const ON_WHEELS = new Set(["competition_rover_v3", "DriveBase_2Wheel"]);
-/** Marks new parts. No part in the kit is green. */
+/** Marks new parts. No part in these sets is green. */
 const NEW = new THREE.Color(0x0a9d4b);
 const PICTURES = "./assets/parts/";
 /** Extra layers for the outline: meshes already placed, and meshes the step adds. */
@@ -26,8 +24,8 @@ const stillness = matchMedia("(prefers-reduced-motion: reduce)");
 const root = document.querySelector("#viewer");
 const $ = (name) => root.querySelector(`[data-viewer="${name}"]`);
 const ui = Object.fromEntries(
-  ["stage", "models", "step", "stepName", "stepCount", "reset", "rotate", "edges",
-    "parts", "checks", "scope", "message", "prev", "next", "stepTitle", "stepNote", "newParts"].map((name) => [name, $(name)]),
+  ["stage", "step", "stepName", "stepCount", "reset", "rotate", "edges",
+    "parts", "checks", "message", "prev", "next", "stepTitle", "stepNote", "newParts"].map((name) => [name, $(name)]),
 );
 
 // --- Scene ---------------------------------------------------------------------------
@@ -371,8 +369,9 @@ const bestDirection = (sphere, keepCurrent = true) => {
 const placeLightsAndFloor = () => {
   const box = new THREE.Box3().setFromObject(state.group);
   const { center, radius } = box.getBoundingSphere(new THREE.Sphere());
-  floor.position.y = ON_WHEELS.has(state.model.name) ? 0 : box.min.y;
-  frontMark.visible = ON_WHEELS.has(state.model.name);
+  // Models with wheels stand on LDraw's y = 0; their drawn cables may hang lower.
+  floor.position.y = state.model.on_wheels ? 0 : box.min.y;
+  frontMark.visible = state.model.on_wheels;
   frontMark.rotation.y = Math.PI;
   key.position.set(-0.7, 1.5, -0.8).multiplyScalar(radius * 2).add(center);
   fill.position.set(1, 0.5, 0.9).multiplyScalar(radius * 2).add(center);
@@ -410,15 +409,18 @@ const paint = (part, isNew, isPlaced) => part.traverse((object) => {
 });
 
 const listParts = (entries) => {
-  ui.newParts.replaceChildren(...entries.map(({ id, color, count }) => {
+  ui.newParts.replaceChildren(...entries.map(({ id, color, count, picture: file }) => {
     const item = document.createElement("li");
-    const picture = Object.assign(new Image(68, 51), { src: `${PICTURES}${id}.webp`, alt: "" });
+    const picture = Object.assign(new Image(68, 51), { src: `${PICTURES}${file}.webp`, alt: "" });
     const amount = Object.assign(document.createElement("b"), { textContent: `${count}×` });
     const label = Object.assign(document.createElement("span"), { textContent: `${manifest.names[id]}, ${color}` });
     item.append(amount, picture, label);
     return item;
   }));
 };
+
+/** A model's name on the page, such as "Drive Base" for EV3_DriveBase. */
+const labelOf = (name) => manifest.sets.map(({ models }) => models[name]).find(Boolean) ?? name;
 
 /** building: false shows the finished model in its own colors. */
 const showStep = (step, building = true) => {
@@ -436,10 +438,9 @@ const showStep = (step, building = true) => {
   ui.step.value = step;
   ui.step.style.setProperty("--done", `${((step - 1) / Math.max(1, last - 1)) * 100}%`);
   ui.stepCount.textContent = `Step ${step} / ${last}`;
-  ui.stepName.textContent = module ?? model.name;
-  ui.step.setAttribute("aria-valuetext", `Step ${step} of ${last}, ${module ?? model.name}`);
+  ui.stepName.textContent = labelOf(module ?? model.name);
+  ui.step.setAttribute("aria-valuetext", `Step ${step} of ${last}, ${labelOf(module ?? model.name)}`);
   ui.parts.textContent = visible === parts.length ? `${visible} parts` : `${visible} of ${parts.length} parts`;
-  ui.scope.hidden = visible === parts.length;
   ui.stepTitle.textContent = building
     ? `Step ${step}: add ${added} ${added === 1 ? "part" : "parts"}`
     : `Finished: ${parts.length} parts in ${last} steps`;
@@ -480,20 +481,20 @@ const showEdges = () => {
   state.dirty = true;
 };
 
-const showChecks = ({ shacl_conforms, collisions, stands }) => {
-  // The checks always cover the complete model, whichever step is on screen.
-  const passed = shacl_conforms && collisions === 0 && stands !== false;
-  ui.checks.textContent =
-    `SHACL: ${shacl_conforms ? "CONFORMS" : "VIOLATIONS"} | Collisions: ${collisions}` +
-    (stands === null ? "" : ` | Gravity: ${stands ? "STANDS" : "TIPS OVER"}`);
-  ui.checks.dataset.passed = passed;
+/** The checks always cover the complete model, whichever step is on screen. */
+const showChecks = ({ shacl_conforms, collisions, stands, held_by_base }) => {
+  const results = [
+    held_by_base ? [true, "Motor is held once it is on the drive base"] : [shacl_conforms, shacl_conforms ? "Follows the rules" : "Breaks a rule"],
+    [collisions === 0, collisions === 0 ? "Nothing collides" : `${collisions} collisions`],
+    ...(stands === null ? [] : [[stands, stands ? "Stays upright" : "Tips over"]]),
+  ];
+  ui.checks.textContent = results.map(([passed, text]) => `${passed ? "✓" : "✗"} ${text}`).join("  ");
+  ui.checks.dataset.passed = results.every(([passed]) => passed);
 };
 
 const selectModel = async (model) => {
   state.model = model;
   root.dataset.state = "loading";
-  ui.models.querySelectorAll("button").forEach((button) =>
-    button.setAttribute("aria-pressed", button.dataset.model === model.name));
   showMessage("Loading parts…");
   try {
     const group = await loadModel(model);
@@ -503,7 +504,7 @@ const selectModel = async (model) => {
     scene.add(group);
     ui.step.max = model.steps.length;
     ui.step.disabled = model.steps.length < 2;
-    renderer.domElement.setAttribute("aria-label", `3D model of ${model.name}, ${model.parts} parts`);
+    renderer.domElement.setAttribute("aria-label", `3D model: ${labelOf(model.name)}, ${model.parts} parts`);
     showEdges();
     showStep(model.steps.length, false);
     showChecks(model.status);
@@ -514,7 +515,7 @@ const selectModel = async (model) => {
   } catch (error) {
     if (state.model !== model) return;
     console.error(error);
-    showMessage("This model could not be loaded. Click its name to try again.");
+    showMessage("This model could not be loaded. Reload the page to try again.");
     root.dataset.state = "error";
   }
 };
@@ -576,15 +577,12 @@ const start = async () => {
     root.dataset.state = "error";
     return;
   }
-  for (const model of manifest.models) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.model = model.name;
-    button.textContent = model.name === "competition_rover_v3" ? "Assembled Competition Rover" : model.name;
-    button.addEventListener("click", () => selectModel(model));
-    ui.models.append(button);
-  }
-  await selectModel(manifest.models[0]);
+  const show = () => {
+    const model = manifest.models.find(({ name }) => name === root.dataset.model);
+    if (model && model !== state.model) selectModel(model);
+  };
+  root.addEventListener("modelchange", show);
+  show(); // robots.js may have chosen already, or it will send modelchange.
 };
 
 // Load when the viewer is about to come into view, and stop drawing when it leaves.

@@ -62,66 +62,305 @@ code {
   max-width: 68ch;
 }
 
-/* --- Header --- */
+/* --- Site header, on every page --- */
 
-.masthead {
+.site {
   border-top: 8px solid var(--hub);
-  padding: 48px 0 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 32px 56px;
+.site .wrap,
+.site nav,
+.page-head nav {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px 26px;
 }
 
-.masthead h1 {
-  margin: 0 0 18px;
-  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+.site .wrap {
+  justify-content: space-between;
+  padding-block: 14px;
+}
+
+.site a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.site .brand {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.site nav a {
+  border-bottom: 3px solid transparent;
+  padding-block: 4px;
+}
+
+.site nav a:hover,
+.site nav a[aria-current] {
+  border-color: var(--accent);
+}
+
+h1 {
+  max-width: 24ch;
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
   line-height: 1.08;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.masthead p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 1.15rem;
+.page-head {
+  background: var(--panel);
+  padding: 48px 0 36px;
 }
 
-.hero-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-}
-
-.masthead nav {
-  margin-top: 36px;
-  border-block: 1px solid var(--line);
-  padding-block: 14px;
-}
-
-.masthead nav,
-.divider nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 28px;
+.page-head nav {
   font-weight: 650;
 }
 
-nav .primary {
+/* --- Index: choose a set, then look at its robot --- */
+
+.pick {
+  padding: 44px 0 40px;
+}
+
+.pick p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.sets legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.sets label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 2px 18px;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 48px 10px 10px;
+  cursor: pointer;
+}
+
+.sets label:hover {
+  border-color: var(--muted);
+}
+
+.sets label:has(:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+}
+
+.sets label:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sets input {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.sets input:focus-visible {
+  outline: none;
+}
+
+.sets img {
+  grid-row: 1 / 3;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.sets span {
+  align-self: end;
+  color: var(--muted);
+}
+
+.sets strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.sets em {
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-style: normal;
+}
+
+.sets .built {
+  color: var(--good);
+  font-weight: 650;
+}
+
+.robot {
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+}
+
+.robot h2.title {
+  margin-bottom: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px 28px;
+  margin: 28px 0 20px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.tabs button {
+  flex: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  padding: 10px 0;
+  font: 650 1.02rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs button:focus-visible {
+  outline-offset: -3px;
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.robot .viewer {
+  margin-block: 0 12px;
+}
+
+.part-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+  align-items: baseline;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.part-list img {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 120px;
+  height: 90px;
+  object-fit: contain;
+}
+
+.part-list b {
+  font-size: 1.1rem;
+}
+
+.part-list small {
+  grid-column: 2;
+  color: var(--muted);
+}
+
+.program-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 12px;
+}
+
+.program-bar button {
+  min-width: 9.5em;
+  border: 0;
   border-radius: 8px;
   background: var(--accent);
   color: #fff;
-  padding: 9px 16px;
+  padding: 10px 16px;
+  font: 650 0.95rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.program-bar button:hover {
+  background: var(--ink);
+}
+
+#panel-program pre {
+  max-height: 560px;
+  overflow: auto;
+}
+
+.more {
+  margin-top: 72px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.cards a {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  padding: 18px 20px;
+  font-size: 0.95rem;
+  line-height: 1.5;
   text-decoration: none;
 }
 
-nav .primary:hover {
-  background: var(--ink);
+.cards a:hover {
+  border-color: var(--accent);
+}
+
+.cards strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.1rem;
 }
 
 /* --- The story before the build log --- */
@@ -192,16 +431,6 @@ nav .primary:hover {
   margin-bottom: 0;
 }
 
-.divider {
-  margin-top: 104px;
-  background: var(--panel);
-  padding: 48px 0 44px;
-}
-
-.divider .text {
-  margin: 0 0 18px;
-}
-
 /* --- Shared by all stages --- */
 
 .stage > .wrap:first-child {
@@ -238,7 +467,6 @@ h4 {
 
 .viewer {
   margin-block: 36px 12px;
-  scroll-margin-top: 215px; /* Jumping here keeps the heading and the invitation in view. */
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -256,8 +484,21 @@ h4 {
 }
 
 .viewer-models {
+  gap: 10px 32px;
   border-bottom: 1px solid var(--line);
   min-height: 61px;
+}
+
+.viewer-models div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viewer-models span {
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .viewer-controls {
@@ -316,6 +557,10 @@ h4 {
 
 .viewer-message[hidden] {
   display: none;
+}
+
+.telemetry [data-viewer="checks"] {
+  white-space: pre-wrap;
 }
 
 .telemetry {
@@ -825,7 +1070,6 @@ footer p {
 }
 
 @media (max-width: 800px) {
-  .hero,
   .tool {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -840,10 +1084,22 @@ footer p {
 }
 
 @media (max-width: 640px) {
+  .site nav {
+    gap: 4px 18px;
+    font-size: 0.94rem;
+  }
+
+  .tabs {
+    gap: 4px 16px;
+  }
+
+  .tabs button {
+    font-size: 0.94rem;
+  }
+
   .viewer {
     display: flex;
     flex-direction: column;
-    scroll-margin-top: 310px;
   }
 
   /* Below the buttons, so a longer note doesn't push them around. */
@@ -861,13 +1117,12 @@ footer p {
     gap: 10px;
   }
 
-  .viewer-models {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+  .viewer-models span {
+    flex-basis: 100%;
   }
 
-  .viewer-models button {
-    flex: none;
+  .sets label {
+    grid-template-columns: 92px minmax(0, 1fr);
   }
 
   .bom {

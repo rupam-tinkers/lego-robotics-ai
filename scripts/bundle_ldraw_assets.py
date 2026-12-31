@@ -1,4 +1,4 @@
-"""Bundle everything docs/index.html needs to show the Stage 3 models without an LDraw installation.
+"""Bundle everything docs/index.html needs to show the robots without an LDraw installation.
 
     /opt/homebrew/Caskroom/miniconda/base/envs/lego-ai/bin/python scripts/bundle_ldraw_assets.py
 
@@ -6,12 +6,14 @@ Reads the sibling checkouts and ~/.ldraw (or $LDRAW_DIR) and writes only to docs
 
 * ldraw/          LDConfig.ldr, the LDraw licence files, and every part, subpart and primitive the
                   models use, with lowercase paths (GitHub Pages is case-sensitive)
-* models/         the final rover, the five sub-assemblies, and manifest.json for the viewer
+* parts/          pictures of the parts in the models' colors, rendered in Blender if missing
+* models/         every set's robot and modules, the robots' starter programs, and manifest.json
 * stage3/         the Blender and SimStudio pictures (real_build_result/ is left alone)
 
-manifest.json holds the library file index, short part names, and each model's part count, check
-results and steps with the parts they add. The results are not typed in by hand: the rover's come from its saved report, the
-sub-assemblies' from running lego-kg-mcp's assemble_and_collide on each of them.
+manifest.json holds the library file index, short part names, the sets with their models, and each
+model's part count, check results and steps with the parts they add. The results are not typed in by
+hand: the SPIKE Prime rover's come from its saved report, all others from running lego-kg-mcp's
+assemble_and_collide. To show another set, add it to SETS and give it a card in docs/index.html.
 """
 
 import asyncio
@@ -24,6 +26,8 @@ import tempfile
 from collections import Counter
 from pathlib import Path
 
+from build_kg_explorer import read_parts, render_pictures
+
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 LDRAW = Path(os.environ.get("LDRAW_DIR", "~/.ldraw")).expanduser()
@@ -33,6 +37,32 @@ MODULES = WORKSPACE / "lego-subassemblies-ldr"
 ASSETS = ROOT / "docs" / "assets"
 
 ROVER = "competition_rover_v3"
+EV3_ROVER = "ev3_rover"
+
+# What the page shows for each set: its robot first, then the modules the robot is made of or can be
+# changed with. The GearBox uses only parts that are in both sets.
+SETS = [
+    {"id": "spike", "kit": "45678-1", "models": {
+        ROVER: "SPIKE Prime Rover", "DriveBase_2Wheel": "Drive Base", "RackPinionLift": "Rack Lift",
+        "ColorSensorMount": "Color Sensor", "GearBox_3to1": "Gearbox 3:1", "SimpleGrabber": "Grabber"}},
+    {"id": "ev3", "kit": "31313-1", "models": {
+        EV3_ROVER: "EV3 Rover", "EV3_DriveBase": "Drive Base", "EV3_ArmLift": "Arm Lift",
+        "EV3_ColorSensorMount": "Color Sensor", "GearBox_3to1": "Gearbox 3:1"}},
+]
+EV3_ROVER_REQUEST = {
+    "base_module": "EV3_DriveBase",
+    "attachments": [
+        {"module": "EV3_ArmLift", "from_port": "rear_right", "to_module": "EV3_DriveBase", "to_port": "rear_left"},
+        {"module": "EV3_ColorSensorMount", "from_port": "rear_left", "to_module": "EV3_DriveBase", "to_port": "front_lower_left"},
+    ],
+    "output_filename": f"{EV3_ROVER}.ldr",
+}
+# How far each lift may turn from the middle of its travel, in degrees.
+LIFT_LIMIT = {ROVER: 90, EV3_ROVER: 50}
+# Models that stand on their wheels at LDraw's y = 0 and have a front.
+ON_WHEELS = {ROVER, EV3_ROVER, "DriveBase_2Wheel", "EV3_DriveBase"}
+# Its motor is held by the pins that join it to the drive base, so alone it breaks the two-pin rule.
+HELD_BY_BASE = {"EV3_ArmLift"}
 
 # Plain names for parts whose LDraw title doesn't help a builder pick them out of the box.
 PLAIN_NAMES = {
@@ -51,6 +81,19 @@ PLAIN_NAMES = {
     "Beam 5×3 H-shaped with Ball Socket": "Castor holder",
     "Cross Block 1×3 (Pin/Pin/Pin) with 4 Pins": "Block 1×3 with 4 pins",
     "Wheel 14×48 with 4 Spokes": "Wheel",
+    "Pin with Friction and Slots": "Short pin",
+    "Pin": "Smooth pin",
+    "Bush 1/2 Smooth with Axle Hole Semi-Reduced": "Half bush",
+    "Cross Block 1×3 (Axle/Pin/Pin)": "Cross block 1×3",
+    "Wheel Rim 8×11.2 with Centre Groove": "Small wheel",
+    "Wheel Rim 20×30 with 6 Dual Spokes and External Ribs": "Wheel rim",
+    "Tyre 22/ 30×30 ZR": "Tire",
+    "Axle 4 with Stop": "Axle 4 with stop",
+    "Axle 8 with Stop": "Axle 8 with stop",
+    "Electric Mindstorms EV3 with Rechargeable Battery": "EV3 brick",
+    "Electric Mindstorms EV3 Medium Motor": "Medium motor",
+    "Electric Mindstorms EV3 Large Motor": "Large motor",
+    "Electric Mindstorms EV3 Colour Sensor": "Color sensor",
 }
 PLAIN_COLORS = {"light bluish grey": "light gray", "dark bluish grey": "dark gray", "medium azure": "azure"}
 
@@ -150,24 +193,46 @@ def steps(name: str, text: str, colors: dict[str, str]) -> list[dict]:
     return found
 
 
-async def check_modules(names: list[str]) -> dict[str, dict]:
-    """Run the assembly checks on each sub-assembly on its own."""
+async def ask_server(scratch: Path) -> tuple[dict[str, dict], dict[str, str]]:
+    """Check every model with its own set, build the EV3 rover, and write both starter programs."""
     sys.dont_write_bytecode = True  # The sibling repositories are read-only here.
     sys.path.insert(0, str(MCP))
     import server
     from fastmcp import Client
 
-    results = {}
-    with tempfile.TemporaryDirectory() as scratch:
-        server.OUTPUT_DIR = Path(scratch)
-        async with Client(server.mcp) as client:
-            # The modules are made from SPIKE Prime parts. The server assumes no set by itself.
-            await client.call_tool("load_inventory", {"mode": "single_kit", "kit_ids": ["45678-1"]})
-            for name in names:
-                request = {"base_module": name, "attachments": [], "output_filename": f"{name}.ldr",
-                           "run_gravity_check": False}
-                results[name] = (await client.call_tool("assemble_and_collide", request)).data
-    return results
+    server.OUTPUT_DIR = scratch
+    results, programs = {}, {}
+    async with Client(server.mcp) as client:
+
+        async def call(tool: str, **arguments) -> dict:
+            return (await client.call_tool(tool, arguments)).data
+
+        for lego_set in SETS:
+            await call("load_inventory", mode="single_kit", kit_ids=[lego_set["kit"]])
+            buildable = {m["name"] for m in (await call("list_subassemblies"))["subassemblies"] if m["buildable"]}
+            for name in lego_set["models"]:
+                if name == ROVER:
+                    path = str((DEMO / f"{ROVER}.ldr").resolve())
+                elif name == EV3_ROVER:
+                    results[name] = await call("assemble_and_collide", **EV3_ROVER_REQUEST)
+                    if not results[name]["ok"]:
+                        sys.exit(f"The EV3 rover does not pass: {results[name]['problems']}")
+                    path = results[name]["ldr_path"]
+                else:
+                    if name not in buildable:
+                        sys.exit(f"Set {lego_set['kit']} does not have the parts for {name}.")
+                    results[name] = await call("assemble_and_collide", base_module=name, attachments=[],
+                                               output_filename=f"{name}.ldr", run_gravity_check=False)
+                    continue
+                program = await call("generate_pybricks_stub", design=path, attachment_limit_deg=LIFT_LIMIT[name])
+                if not program["ok"]:
+                    sys.exit(f"No starter program for {name}: {program['error']}")
+                programs[name] = program["code"]
+    for name in HELD_BY_BASE:
+        broken = {violation["source_shape"].removeprefix("lrsh:") for violation in results[name]["shacl"]["violations"]}
+        if broken != {"MotorDualAnchorShape"}:
+            sys.exit(f"{name} breaks other rules than the one that joining it to the base fixes: {broken}")
+    return results, programs
 
 
 def status(result: dict) -> dict:
@@ -177,41 +242,59 @@ def status(result: dict) -> dict:
 
 
 def main() -> None:
-    # The page shows SPIKE Prime only: the EV3 modules have no part pictures in docs/assets/parts/ yet.
-    names = [n for n in json.loads((MODULES / "ports.json").read_text()) if not n.startswith("EV3_")]
-    sources = {ROVER: DEMO / f"{ROVER}.ldr"} | {n: MODULES / "subassemblies" / f"{n}.ldr" for n in names}
     report = json.loads((DEMO / "v3_report.json").read_text())["response"]
     if not report["ok"] or not report["ldr_path"].endswith(f"{ROVER}.ldr"):
         sys.exit("v3_report.json is not a passing report for the rover.")
-    checks = {ROVER: report} | asyncio.run(check_modules(names))
-
-    files = copy_library(list(sources.values()))
+    names = list(dict.fromkeys(name for lego_set in SETS for name in lego_set["models"]))
+    with tempfile.TemporaryDirectory() as scratch:
+        checks, programs = asyncio.run(ask_server(Path(scratch)))
+        ev3_rover = (Path(scratch) / f"{EV3_ROVER}.ldr").read_text()
+    checks[ROVER] = report
 
     shutil.rmtree(ASSETS / "models", ignore_errors=True)
     (ASSETS / "models").mkdir(parents=True)
+    sources = {name: ASSETS / "models" / f"{name}.ldr" for name in names}
+    for name, path in sources.items():
+        if name == EV3_ROVER:
+            path.write_text(ev3_rover)
+        else:
+            shutil.copyfile((DEMO if name == ROVER else MODULES / "subassemblies") / path.name, path)
+    for name, code in programs.items():
+        (ASSETS / "models" / f"{name}.py").write_text(code)
+
+    files = copy_library(list(sources.values()))
+
     models = []
     colors = color_names()
     for name, source in sources.items():
-        shutil.copyfile(source, ASSETS / "models" / source.name)
         building = steps(name, source.read_text(), colors)
         models.append({"name": name, "file": source.name, "parts": sum(s["parts"] for s in building),
-                       "steps": building, "status": status(checks[name])})
-    used = sorted({part["id"] for model in models for step in model["steps"] for part in step["new"]})
-    if unpictured := [part for part in used if not (ASSETS / "parts" / f"{part}.webp").exists()]:
-        sys.exit(f"No picture in docs/assets/parts/ for: {', '.join(unpictured)}. Run build_kg_explorer.py first.")
-    manifest = {"models": models, "names": {part: part_name(f"{part}.dat", files) for part in used}, "library": files}
+                       "steps": building, "status": status(checks[name]) | {"held_by_base": name in HELD_BY_BASE},
+                       "on_wheels": name in ON_WHEELS} | ({"program": f"{name}.py"} if name in programs else {}))
+    # The explorer has one picture per part, in its SPIKE Prime color. Other colors get their own.
+    explorer = {part["ldraw"]: str(part["color"]) for part in read_parts()}
+    codes = {name: code for code, name in colors.items()}
+    pictures = {}
+    for part in (part for model in models for step in model["steps"] for part in step["new"]):
+        code = codes[part["color"]]
+        part["picture"] = part["id"] if explorer.get(part["id"]) == code else f"{part['id']}-{code}"
+        pictures[part["picture"]] = {"ldraw": part["id"], "color": code, "picture": part["picture"]}
+    asyncio.run(render_pictures(list(pictures.values())))
+    used = sorted({part["ldraw"] for part in pictures.values()})
+    names = {part: part_name(f"{part}.dat", files) for part in used}
+    manifest = {"sets": SETS, "models": models, "names": names, "library": files}
     (ASSETS / "models" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
     # Only the pictures themselves: stage3/real_build_result/ holds photos added by hand.
     (ASSETS / "stage3").mkdir(parents=True, exist_ok=True)
     for old in (ASSETS / "stage3").glob("*.png"):
         old.unlink()
-    pictures = sorted(DEMO.glob("*.png"))
-    for picture in pictures:
+    renders = sorted(DEMO.glob("*.png"))
+    for picture in renders:
         shutil.copyfile(picture, ASSETS / "stage3" / picture.name)
 
     size = sum(p.stat().st_size for p in (ASSETS / "ldraw").rglob("*") if p.is_file())
-    print(f"{len(files)} LDraw files ({size / 1e6:.1f} MB), {len(models)} models, {len(pictures)} pictures")
+    print(f"{len(files)} LDraw files ({size / 1e6:.1f} MB), {len(models)} models, {len(renders)} pictures")
     for model in models:
         print(f"  {model['name']}: {model['parts']} parts, {len(model['steps'])} steps, {model['status']}")
 
