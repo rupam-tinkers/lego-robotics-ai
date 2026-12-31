@@ -177,7 +177,8 @@ def status(result: dict) -> dict:
 
 
 def main() -> None:
-    names = list(json.loads((MODULES / "ports.json").read_text()))
+    # The page shows SPIKE Prime only: the EV3 modules have no part pictures in docs/assets/parts/ yet.
+    names = [n for n in json.loads((MODULES / "ports.json").read_text()) if not n.startswith("EV3_")]
     sources = {ROVER: DEMO / f"{ROVER}.ldr"} | {n: MODULES / "subassemblies" / f"{n}.ldr" for n in names}
     report = json.loads((DEMO / "v3_report.json").read_text())["response"]
     if not report["ok"] or not report["ldr_path"].endswith(f"{ROVER}.ldr"):
