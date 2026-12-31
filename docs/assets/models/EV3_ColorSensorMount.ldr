@@ -1,0 +1,13 @@
+0 MINDSTORMS EV3 Downward Color Sensor Mount
+0 Name: EV3_ColorSensorMount.ldr
+0 Author: rupam-tinkers
+0 !LDRAW_ORG Unofficial_Model
+0 BFC CERTIFY CCW
+
+1 71 0 -94 10 -1 0 0 0 0 -1 0 -1 0 95650.dat
+0 STEP
+1 71 0 -94 10 1 0 0 0 1 0 0 0 1 4519.dat
+0 STEP
+1 4 -20 -74 10 1 0 0 0 1 0 0 0 1 42003.dat
+1 4 20 -74 10 1 0 0 0 1 0 0 0 1 42003.dat
+0 STEP

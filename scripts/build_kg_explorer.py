@@ -44,6 +44,7 @@ HEAD = """<meta charset="utf-8">
         {icon}
         <link rel="stylesheet" href="./css/kg_explorer.css">"""
 HEADER = """<header id="kg-header">
+      <a href="../index.html" target="_top">Back to the robots</a>
       <h1>LEGO SPIKE Prime 45678-1 Knowledge Graph</h1>
       <p>Boxes are classes, dots are kit parts (sized by quantity), diamonds are port types. Click one for details.</p>
       <button type="button" id="kg-pan" aria-pressed="false" hidden>Pan and Zoom</button>
@@ -86,10 +87,13 @@ def crop(png: bytes) -> Image.Image:
 
 
 async def render_pictures(parts: list[dict]) -> None:
-    """Render every missing picture. Parts without an LDraw model are skipped."""
+    """Render every missing picture. Parts without an LDraw model are skipped.
+
+    A picture is named after its part, or after the entry's "picture" if it has one.
+    """
     library = {path.name.lower() for path in (LDRAW / "parts").glob("*.dat")}
     modelled = [part for part in parts if f"{part['ldraw']}.dat".lower() in library]
-    todo = [part for part in modelled if not (PICTURES / f"{part['ldraw']}.webp").exists()]
+    todo = [part for part in modelled if not (PICTURES / f"{part.get('picture', part['ldraw'])}.webp").exists()]
     without = [part["ldraw"] for part in parts if part not in modelled]
     print(f"Pictures: {len(todo)} to render, {len(modelled) - len(todo)} kept. No LDraw model: {', '.join(without)}")
     if not todo:
@@ -109,7 +113,7 @@ async def render_pictures(parts: list[dict]) -> None:
             )
             notes = [item.text for item in result.content if item.type == "text"]
             png = next(base64.b64decode(item.data) for item in result.content if item.type == "image")
-            crop(png).save(PICTURES / f"{part['ldraw']}.webp", quality=82, method=6)
+            crop(png).save(PICTURES / f"{part.get('picture', part['ldraw'])}.webp", quality=82, method=6)
             print(f"  {count}/{len(todo)} {part['ldraw']}", *notes, flush=True)
 
 
