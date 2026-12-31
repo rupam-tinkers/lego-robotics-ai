@@ -20,6 +20,7 @@ const kgExplorer = (() => {
 
   const details = JSON.parse(document.querySelector("#kg-parts").textContent);
   const embedded = window.parent !== window;
+  document.body.classList.toggle("kg-embedded", embedded); // The page around it has its own menu.
   const element = (tag, properties = {}, ...children) => {
     const made = Object.assign(document.createElement(tag), properties);
     made.append(...children);

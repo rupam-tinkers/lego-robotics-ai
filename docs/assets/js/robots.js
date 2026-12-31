@@ -6,6 +6,8 @@
  */
 const viewer = document.querySelector("#viewer");
 const $ = (name) => document.querySelector(`[data-robot="${name}"]`);
+/** Each set's parts map (see SETS in scripts/build_kg_explorer.py). */
+const MAPS = { spike: "./assets/kg_explorer.html", ev3: "./assets/kg_explorer_ev3.html" };
 const radios = [...document.querySelectorAll('input[name="set"]')];
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 const address = new URLSearchParams(location.search);
@@ -82,6 +84,7 @@ const showSet = (id) => {
   radios.forEach((radio) => (radio.checked = radio.value === id));
   document.querySelectorAll("[data-set]").forEach((element) => (element.hidden = element.dataset.set !== id));
   document.querySelectorAll("video").forEach((video) => video.pause());
+  document.querySelectorAll('[data-robot="map"]').forEach((link) => (link.href = MAPS[id]));
   listModels(models);
   showModel(robot);
   listParts(modelNamed[robot]);
