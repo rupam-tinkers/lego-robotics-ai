@@ -8,7 +8,7 @@ Reads the sibling checkouts and ~/.ldraw (or $LDRAW_DIR) and writes only to docs
                   models use, with lowercase paths (GitHub Pages is case-sensitive)
 * parts/          pictures of the parts in the models' colors, rendered in Blender if missing
 * models/         every set's robot and modules, the robots' starter programs, and manifest.json
-* stage3/         the Blender and SimStudio pictures (real_build_result/ is left alone)
+* stage3/         the Blender and SimStudio pictures (the real_build_result_*/ folders are left alone)
 
 manifest.json holds the library file index, short part names, the sets with their models, and each
 model's part count, check results and steps with the parts they add. The results are not typed in by
@@ -284,7 +284,7 @@ def main() -> None:
     manifest = {"sets": SETS, "models": models, "names": names, "library": files}
     (ASSETS / "models" / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
 
-    # Only the pictures themselves: stage3/real_build_result/ holds photos added by hand.
+    # Only the pictures themselves: the stage3/real_build_result_*/ folders hold photos added by hand.
     (ASSETS / "stage3").mkdir(parents=True, exist_ok=True)
     for old in (ASSETS / "stage3").glob("*.png"):
         old.unlink()

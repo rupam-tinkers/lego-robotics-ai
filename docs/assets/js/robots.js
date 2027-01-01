@@ -130,3 +130,5 @@ $("copy").addEventListener("click", async () => {
 const asked = address.get("set");
 showSet(manifest.sets.some(({ id }) => id === asked) ? asked : radios.find((radio) => radio.checked).value);
 showTab(document.getElementById(`tab-${address.get("show")}`) ?? tabs[0]);
+// A link into a tab (#cables) can only scroll there once the tab is shown.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
