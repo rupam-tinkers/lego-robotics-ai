@@ -65,7 +65,7 @@
               <input type="radio" name="set" value="ev3" />
               <img src="./assets/ev3_rover.webp" width="590" height="490" alt="" />
               <span><strong>MINDSTORMS EV3</strong> Set 31313</span>
-              <em>New, not built yet</em>
+              <em class="built">Built with real bricks, not driven yet</em>
             </label>
           </fieldset>
         </div>
@@ -83,9 +83,9 @@
           <div data-set="ev3" hidden>
             <h2 class="title">EV3 Rover</h2>
             <p class="text">
-              Two driving wheels, a color sensor at the front and an arm with two hooks at the back. It passed
-              every check on the computer, but nobody has built it yet. The model has no cables, so you'll
-              need to find a route for them.
+              Two driving wheels, a color sensor at the front and an arm with two hooks at the back. We built
+              this one too, and it went together as designed. It hasn't run a program yet. The model has no cables;
+              <a href="./index.html?set=ev3&amp;show=photos#cables">see how we added ours</a>.
             </p>
           </div>
 
@@ -165,28 +165,90 @@
             <div data-set="spike">
               <div class="split">
                 <figure>
-                  <video controls playsinline preload="none" width="1280" height="720" poster="./assets/stage3/real_build_result/WorkingModel01_poster.webp" aria-label="The real rover backs up across a desk, then moves its lift up and down">
-                    <source src="./assets/stage3/real_build_result/WorkingModel01.mp4" type="video/mp4" />
+                  <video controls playsinline preload="none" width="1280" height="720" poster="./assets/stage3/real_build_result_spike_Prime/WorkingModel01_poster.webp" aria-label="The real rover backs up across a desk, then moves its lift up and down">
+                    <source src="./assets/stage3/real_build_result_spike_Prime/WorkingModel01.mp4" type="video/mp4" />
                   </video>
                   <figcaption>The rover backs up, then runs its lift. This program was made in LEGO's SPIKE app.</figcaption>
                 </figure>
                 <figure>
-                  <img src="./assets/stage3/real_build_result/13_real_vs_model_right_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the side with the lift on the left" />
+                  <img src="./assets/stage3/real_build_result_spike_Prime/13_real_vs_model_right_side.webp" width="1280" height="720" loading="lazy" alt="The real rover on the left and its 3D model on the right, both seen from the side with the lift on the left" />
                   <figcaption>The real rover next to its 3D model.</figcaption>
                 </figure>
               </div>
               <p><a href="./story.html#real-build">See all photos and what we learned</a></p>
             </div>
-            <div class="text" data-set="ev3" hidden>
-              <p><strong>Nobody has built the EV3 rover yet.</strong> These are the things only a real build can show:</p>
-              <ul>
-                <li>whether the cables reach, and where they fit</li>
-                <li>how much the arm can lift</li>
-                <li>whether the building steps are clear</li>
-              </ul>
-              <p>
-                If you build it, <a href="https://github.com/rupam-tinkers/lego-robotics-ai/issues">tell us how it went</a>.
+            <div data-set="ev3" hidden>
+              <p class="text">
+                <strong>The EV3 rover went together as designed, and it's solid and stable.</strong> It hasn't run a
+                program yet, so there is no video. That comes next, with Pybricks.
               </p>
+              <div class="photos">
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/13_finished_rover_front_view.webp"><img class="from-top" src="./assets/stage3/real_build_result_EV3/13_finished_rover_front_view.webp" width="720" height="1280" loading="lazy" alt="The finished EV3 rover from above its front: color sensor at the bottom, EV3 brick in the middle and the two hooks at the top" /></a>
+                  <figcaption><strong>Front.</strong> The color sensor is at the bottom, the hooks at the top.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/17_finished_rover_left_side.webp"><img class="from-top" src="./assets/stage3/real_build_result_EV3/17_finished_rover_left_side.webp" width="720" height="1280" loading="lazy" alt="The finished EV3 rover from its left: color sensor on the left, red beam beside the brick, wheel and arm on the right" /></a>
+                  <figcaption><strong>Left side.</strong> The arm is on this side.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/16_finished_rover_right_side.webp"><img class="from-top" src="./assets/stage3/real_build_result_EV3/16_finished_rover_right_side.webp" width="720" height="1280" loading="lazy" alt="The finished EV3 rover from its right: wheel and arm motor on the left, color sensor at the bottom right" /></a>
+                  <figcaption><strong>Right side.</strong> A red beam ties the brick to the base on each side.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/15_finished_rover_rear_and_arm.webp"><img src="./assets/stage3/real_build_result_EV3/15_finished_rover_rear_and_arm.webp" width="720" height="1280" loading="lazy" alt="The back of the EV3 rover: the arm motor in front of both wheels, and the raised arm with two black hooks" /></a>
+                  <figcaption><strong>Back.</strong> The arm motor, and the arm with its two hooks.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/14_finished_rover_underside.webp"><img src="./assets/stage3/real_build_result_EV3/14_finished_rover_underside.webp" width="720" height="1280" loading="lazy" alt="The EV3 rover from below: two driving wheels at the top, two small gray wheels and the color sensor at the bottom" /></a>
+                  <figcaption><strong>Underside.</strong> Two driving wheels, two small wheels and the color sensor.</figcaption>
+                </figure>
+              </div>
+              <h3 class="photos-title" id="cables">Adding the cables</h3>
+              <div class="text">
+                <p>
+                  The 3D model doesn't show cables, so their route is up to you. All ports are easy to reach. The tricky
+                  part is the back, where the motor cables end and the arm moves. Here is a way that works, with left
+                  and right as seen from behind the robot:
+                </p>
+                <ol>
+                  <li>
+                    Plug the arm motor into port A, the left driving motor into B, the right one into C and the color
+                    sensor into 1. The starter program expects these ports.
+                  </li>
+                  <li>
+                    Run the cables of the driving motors along the right side, between the brick and the motors and
+                    behind the red beam. The arm is on the left.
+                  </li>
+                  <li>Loop the spare cable at the front. Keep it off the floor and out of the color sensor's view.</li>
+                  <li>Before you run a program, move the arm by hand all the way up and down. No cable should catch on it.</li>
+                </ol>
+              </div>
+              <div class="photos landscape">
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/19_cables_motor_ports_at_the_back.webp"><img src="./assets/stage3/real_build_result_EV3/19_cables_motor_ports_at_the_back.webp" width="1280" height="720" loading="lazy" alt="The EV3 rover from behind its right side: three cables in the motor ports, and one in the arm motor above the wheel" /></a>
+                  <figcaption><strong>Back.</strong> Three motor cables in ports A, B and C. The arm is on the other side.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/18_cables_right_side.webp"><img src="./assets/stage3/real_build_result_EV3/18_cables_right_side.webp" width="1280" height="720" loading="lazy" alt="The right side of the EV3 rover: cables run between the brick and the motors, behind the red beam" /></a>
+                  <figcaption><strong>Right side.</strong> The cables run to the front between the brick and the motors, behind the red beam.</figcaption>
+                </figure>
+                <figure>
+                  <a href="./assets/stage3/real_build_result_EV3/20_cables_sensor_port_at_the_front.webp"><img src="./assets/stage3/real_build_result_EV3/20_cables_sensor_port_at_the_front.webp" width="1280" height="720" loading="lazy" alt="The front of the EV3 rover: one cable in sensor port 1, and spare cable looped above the color sensor" /></a>
+                  <figcaption><strong>Front.</strong> The color sensor is in port 1. The spare cable is looped up off the floor.</figcaption>
+                </figure>
+              </div>
+              <div class="text">
+                <p>These are the things we still need to find out:</p>
+                <ul>
+                  <li>whether it drives straight and the starter program works</li>
+                  <li>how much the arm can lift</li>
+                </ul>
+                <p>
+                  <a href="./story.html#ev3-build">See the building steps in photos</a>. If you build it too,
+                  <a href="https://github.com/rupam-tinkers/lego-robotics-ai/issues">tell us how it went</a>.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -196,7 +258,7 @@
         <div class="wrap">
           <h2 class="title">How it works</h2>
           <div class="cards">
-            <a href="./story.html"><strong>The Story</strong> Why AI is bad at building machines, what helps, and how the first real build went.</a>
+            <a href="./story.html"><strong>The Story</strong> Why AI is bad at building machines, what helps, and how the real builds went.</a>
             <a href="./build-log.html"><strong>Build Log</strong> The technical details: parts graph, rules, physics and the failures.</a>
             <a href="./assets/kg_explorer.html" data-robot="map"><strong>Parts Map</strong> Every part in your set, what it does and what it connects to.</a>
             <a href="https://github.com/rupam-tinkers/lego-robotics-kg#readme"><strong>Have Another Set?</strong> The code can load any LEGO set by its number. See how on GitHub.</a>

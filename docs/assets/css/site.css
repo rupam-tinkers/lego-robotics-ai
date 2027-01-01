@@ -750,6 +750,18 @@ video {
   object-fit: cover;
 }
 
+.photos.landscape {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.photos.landscape img {
+  aspect-ratio: 16 / 9;
+}
+
+.photos .from-top {
+  object-position: top;
+}
+
 .crop img {
   aspect-ratio: 5 / 2;
   object-fit: cover;
@@ -1080,6 +1092,10 @@ footer p {
 
   .photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photos.landscape {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
